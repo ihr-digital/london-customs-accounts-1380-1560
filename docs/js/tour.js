@@ -72,7 +72,12 @@ const Tour = (() => {
     // popover sits above it. The current step's control is shown through a "spot": a frame
     // over it that dims the rest of the page and takes no pointer events itself, so the
     // control is visible but, being under the veil, not clickable.
-    let veil = null, spot = null;
+    //
+    // THE POPOVER HANGS ON THE TOUR'S OWN ELEMENT, never on the control it describes.
+    // Bootstrap allows one component per element, and the page's controls may already
+    // hold a tooltip: #viewTabs hosts the delegated ones (main.js), and any button gets
+    // one when hovered or clicked. `mark` is an invisible box laid over the control.
+    let veil = null, spot = null, mark = null;
     function _veilOn() {
         if (veil) return;
         veil = document.createElement("div");
@@ -80,16 +85,26 @@ const Tour = (() => {
         veil.setAttribute("aria-hidden", "true");
         spot = document.createElement("div");
         spot.className = "tour-spot";
-        document.body.append(veil, spot);
+        mark = document.createElement("div");
+        mark.className = "tour-anchor";
+        mark.setAttribute("aria-hidden", "true");
+        Object.assign(mark.style, {position: "fixed", pointerEvents: "none"});
+        document.body.append(veil, spot, mark);
         document.querySelectorAll(".tooltip").forEach(t => t.remove());   // any already showing
     }
     function _veilOff() {
         if (veil) veil.remove();
         if (spot) spot.remove();
-        veil = spot = null;
+        if (mark) mark.remove();
+        veil = spot = mark = null;
     }
     function _placeSpot() {
         if (!spot) return;
+        if (anchor) {
+            const a = anchor.getBoundingClientRect();
+            Object.assign(mark.style, {top: `${a.top}px`, left: `${a.left}px`,
+                                       width: `${a.width}px`, height: `${a.height}px`});
+        }
         if (!anchor || !anchor.classList.contains("tour-target")) { spot.style.display = "none"; return; }
         const r = anchor.getBoundingClientRect();
         Object.assign(spot.style, {display: "block", top: `${r.top - 6}px`, left: `${r.left - 6}px`,
@@ -143,7 +158,7 @@ const Tour = (() => {
             el.scrollIntoView({block: "nearest"});
         }
         _placeSpot();
-        pop = new bootstrap.Popover(el, {
+        pop = new bootstrap.Popover(mark, {
             title: done ? step.doneTitle : step.title, content: _content(step, ready, done), html: true, sanitize: false,
             trigger: "manual", placement: ready ? "auto" : "bottom", customClass: "tour-popover",
             container: "body"});
@@ -183,7 +198,7 @@ const Tour = (() => {
     $(document).on("click", "#tourBtn", function (e) { e.preventDefault(); $(this).tooltip("hide"); stop(); start(); });
     // When loading finishes, a step shown beside the tabs can move to its real control.
     $(window).on("resize", () => { if (pop) pop.update(); _placeSpot(); });
-    window.addEventListener("scroll", () => { if (spot) _placeSpot(); }, true);
+    window.addEventListener("scroll", () => { if (spot) _placeSpot(); if (pop) pop.update(); }, true);
     $(() => {
         const table = document.getElementById("ladingTable");
         if (!table) return;
