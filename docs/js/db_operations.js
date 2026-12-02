@@ -1173,6 +1173,23 @@ db.version(125).stores({
     }
 });
 
+// Version 126 -- 23 cargos read as footnotes restored with lettered numbers; each stored
+// cargo now carries its position (IHR issue #6).
+db.version(126).stores({
+    ladings: "lading_id, customs_year, volume, primary_date, text, customs_type",
+    cargos: "++id, lading_id, cargo",
+    ladingText: "lading_id",
+    provenance: "lading_id"
+}).upgrade(async (trans) => {
+    console.warn("DB v126 — clearing ladings and cargos: lost cargos restored, cargo numbers");
+    try {
+        await trans.table("ladings").clear();
+        await trans.table("cargos").clear();
+    } catch (error) {
+        console.error("Error clearing data on v126 upgrade:", error);
+    }
+});
+
 async function checkDbHealth() {
     try {
         // Quick probe: can we query the ladings table?
@@ -1326,11 +1343,13 @@ async function preloadAllLadings() {
                             texts: v.cargos.map(c => (c.text || '').toLowerCase()),
                         });
                         cargosToBulkAdd.push(...v.cargos.map((cargo, index) => {
-                            const paddedIndex = String(index + 1).padStart(4, '0');
-                            const cargoId = `${v.lading_id}-${paddedIndex}`;
+                            // `seq` where position is not the number: a cargo found later
+                            // takes a lettered one (process/cargo_ids.py)
+                            const cargoId = `${v.lading_id}-${cargo.seq || String(index + 1).padStart(4, '0')}`;
                             return {
                                 lading_id: v.lading_id,
                                 id: cargoId,
+                                idx: index,   // position: what data/records is keyed by
                                 cargo: cargo.text,
                                 annotations: cargo.annotations || [],
                             };

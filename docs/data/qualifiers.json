@@ -6,7 +6,8 @@
       "label": "abhortorum",
       "lang": "mul",
       "forms": [
-        "abhortorum"
+        "abhortorum",
+        "pynt"
       ],
       "gloss": "Unknown qualifier for untanned leather",
       "memo": "Unknown qualifier for tawed leather. Only appears once in 1450: 2-10-E-0124",
@@ -3341,6 +3342,14 @@
       ],
       "gloss": "Florence, a woollen woven fabric"
     },
+    "floret": {
+      "label": "floret",
+      "lang": "mul",
+      "forms": [
+        "floret"
+      ],
+      "gloss": "(mace as a flower / a small flower (OED s.v. mace n.1 1; floret n.1 2)"
+    },
     "florett": {
       "label": "florett",
       "lang": "mul",
@@ -3348,6 +3357,14 @@
         "florett"
       ],
       "gloss": ""
+    },
+    "florey": {
+      "label": "florey",
+      "lang": "mul",
+      "forms": [
+        "florey"
+      ],
+      "gloss": "florey: a blue pigment of the scum collected from the woad/indigo dye-vat (OED s.v. florey)"
     },
     "floribus": {
       "label": "floribus",
@@ -3365,11 +3382,20 @@
       ],
       "gloss": "i.e. folding or flick knives on hinges. "
     },
+    "fole": {
+      "label": "fole",
+      "lang": "mul",
+      "forms": [
+        "fole"
+      ],
+      "gloss": "from Foça [AAT place:wd:Q1921294])"
+    },
     "for baskets": {
       "label": "for baskets",
       "lang": "mul",
       "forms": [
-        "pro baskettis"
+        "pro baskettis",
+        "pro baskettes"
       ],
       "gloss": "for baskets ('bundellis roddes pro baskettis': basket rods)",
       "memo": "Added 7 Oct 2026 from Eliot Benbow's notes on Maria's form gaps.",
@@ -3797,7 +3823,8 @@
         "goldesmythes",
         "goldsmith",
         "goldsmiths",
-        "pro goldsmythes"
+        "pro goldsmythes",
+        "pro aurifabris"
       ],
       "gloss": "for goldsmiths' use (occupational)"
     },
@@ -3863,6 +3890,14 @@
         "specific": "300128438",
         "label": "green (color)"
       }
+    },
+    "greet": {
+      "label": "greet",
+      "lang": "mul",
+      "forms": [
+        "greet"
+      ],
+      "gloss": "large, both as a larger size of object and as a larger packing measure. "
     },
     "grey": {
       "label": "grey",
@@ -3997,7 +4032,8 @@
         "hearre",
         "de here",
         "heare",
-        "heer"
+        "heer",
+        "herin"
       ],
       "gloss": "made of hair (haircloth)"
     },
@@ -4139,6 +4175,14 @@
         "servorum"
       ],
       "gloss": "deer-skin (hart, hind)"
+    },
+    "hatter": {
+      "label": "hatter",
+      "lang": "mul",
+      "forms": [
+        "hatter"
+      ],
+      "gloss": "For the use of hatmakers. "
     },
     "hazebrouck": {
       "label": "Hazebrouck",
@@ -4318,6 +4362,14 @@
         ],
         "hasPolygon": false
       }
+    },
+    "hollow": {
+      "label": "hollow",
+      "lang": "mul",
+      "forms": [
+        "hollow"
+      ],
+      "gloss": "meaning unknown. "
     },
     "honigrye": {
       "label": "honigrye",
@@ -6459,6 +6511,14 @@
       ],
       "gloss": "plucked (of pelts)"
     },
+    "popey": {
+      "label": "popey",
+      "lang": "mul",
+      "forms": [
+        "popey"
+      ],
+      "gloss": "some sort of silk, exact meaning unknown."
+    },
     "pople": {
       "label": "pople",
       "lang": "mul",
@@ -6615,6 +6675,15 @@
       ],
       "gloss": "printing paper (counted in reams; OED s.v. printing)"
     },
+    "pro animalibus": {
+      "label": "pro animalibus",
+      "lang": "mul",
+      "forms": [
+        "pro animalibus",
+        "pro bestes"
+      ],
+      "gloss": "for the treatment of animals."
+    },
     "pro chymenes": {
       "label": "pro chymenes",
       "lang": "mul",
@@ -6622,6 +6691,22 @@
         "pro chymenes"
       ],
       "gloss": "i.e. chimney/stove tiles - heavily imported from the Low Countries and Hanseatic League in England in the 16th century. "
+    },
+    "pro cirotecis": {
+      "label": "pro cirotecis",
+      "lang": "mul",
+      "forms": [
+        "pro cirotecis"
+      ],
+      "gloss": "for gloves. "
+    },
+    "pro cistis": {
+      "label": "pro cistis",
+      "lang": "mul",
+      "forms": [
+        "pro cistis"
+      ],
+      "gloss": "for chests. "
     },
     "pro combs": {
       "label": "pro combs",
@@ -6673,6 +6758,14 @@
       ],
       "gloss": "for Greyhounds. "
     },
+    "pro lineres": {
+      "label": "pro lineres",
+      "lang": "mul",
+      "forms": [
+        "pro lineres"
+      ],
+      "gloss": "for lining. "
+    },
     "pro navibus": {
       "label": "pro navibus",
       "lang": "mul",
@@ -6682,6 +6775,14 @@
       ],
       "gloss": "for ships. "
     },
+    "pro patinmakers": {
+      "label": "pro patinmakers",
+      "lang": "mul",
+      "forms": [
+        "pro patinmakers"
+      ],
+      "gloss": "for patten makers. "
+    },
     "pro pictoribus": {
       "label": "pro pictoribus",
       "lang": "mul",
@@ -6690,13 +6791,54 @@
       ],
       "gloss": "for painters. "
     },
+    "pro popingaiis": {
+      "label": "pro popingaiis",
+      "lang": "mul",
+      "forms": [
+        "pro popingaiis"
+      ],
+      "gloss": "for feeding parrots (i.e. birdseed)"
+    },
     "pro poticarys": {
       "label": "pro poticarys",
       "lang": "mul",
       "forms": [
-        "pro poticarys"
+        "pro poticarys",
+        "pro poticaries"
       ],
       "gloss": "for the use of Apothecaries. "
+    },
+    "pro retibus": {
+      "label": "pro retibus",
+      "lang": "mul",
+      "forms": [
+        "pro retibus"
+      ],
+      "gloss": "for fisherman's nets. "
+    },
+    "pro shethers": {
+      "label": "pro shethers",
+      "lang": "mul",
+      "forms": [
+        "pro shethers"
+      ],
+      "gloss": "for sheathmakers. "
+    },
+    "pro stauro": {
+      "label": "pro stauro",
+      "lang": "mul",
+      "forms": [
+        "pro stauro"
+      ],
+      "gloss": "meaning unknown. "
+    },
+    "pro vino": {
+      "label": "pro vino",
+      "lang": "mul",
+      "forms": [
+        "pro vino"
+      ],
+      "gloss": "for drinking/serving wine. "
     },
     "provens": {
       "label": "provens",
@@ -7617,7 +7759,8 @@
         "schepe",
         "sheepskin",
         "shepe",
-        "shepys"
+        "shepys",
+        "shep"
       ],
       "gloss": "made of sheepskin"
     },
@@ -8231,6 +8374,14 @@
       ],
       "gloss": "sweet / mild-tasting (of oil, wine, or oranges)"
     },
+    "swethiswerk": {
+      "label": "swethiswerk",
+      "lang": "mul",
+      "forms": [
+        "swethiswerk"
+      ],
+      "gloss": "of Swedish origin. "
+    },
     "sword": {
       "label": "sword",
       "lang": "mul",
@@ -8278,7 +8429,8 @@
         "taylers",
         "tayllours",
         "taylour",
-        "taylours"
+        "taylours",
+        "pro sissores"
       ],
       "gloss": "for/used by tailors",
       "aat": {
@@ -8912,7 +9064,8 @@
         "velutati",
         "veluti",
         "veluto",
-        "velutum"
+        "velutum",
+        "welvett"
       ],
       "gloss": "made of velvet",
       "aat": {
@@ -9006,6 +9159,14 @@
         "vittrye canvas"
       ],
       "gloss": "vitry — a light, durable canvas originally made in Vitré, Brittany; the name does not reliably imply provenance"
+    },
+    "vivus": {
+      "label": "vivus",
+      "lang": "mul",
+      "forms": [
+        "vivus"
+      ],
+      "gloss": "i.e. live cattle. "
     },
     "wabbok": {
       "label": "wabbok",
@@ -9260,7 +9421,8 @@
         "wiker",
         "wycker",
         "wyker",
-        "wykers"
+        "wykers",
+        "wekers"
       ],
       "gloss": "made of wicker",
       "aat": {
@@ -9511,6 +9673,14 @@
         "wosted"
       ],
       "gloss": "clearly some kind of worsted inkle, but exact meaning unknown"
+    },
+    "woxen": {
+      "label": "woxen",
+      "lang": "mul",
+      "forms": [
+        "woxen"
+      ],
+      "gloss": "fully grown stockfish (OED s.v. waxen ppl. a. 2b)"
     },
     "wrack": {
       "label": "wrack",

@@ -1929,5 +1929,15 @@
     "memo": "Should be sifted and added to appropriate concepts: \"wymble irons\" \"stirrup irons\" \"piercer irons\" etc.",
     "reviewer": "EliotBenbow",
     "updated": "2026-11-09T16:56:08.759Z"
+  },
+  "rawqual:peces": {
+    "memo": "Sample cargo refers to the concept/measure \"piece.\" However the parser annotations do seem to refer to a qualifier. EB 10/11/2026 .",
+    "reviewer": "EliotBenbow",
+    "updated": "2026-11-10T15:08:14.358Z"
+  },
+  "rawqual:pro cellariis": {
+    "memo": "Question meaning - possibly for saddlers [sellariis]? EB 10/11/2026.",
+    "reviewer": "EliotBenbow",
+    "updated": "2026-11-10T15:30:10.791Z"
   }
 }

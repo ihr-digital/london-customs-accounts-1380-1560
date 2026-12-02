@@ -17,6 +17,8 @@ const CargoRecord = (() => {
         return m && ROMAN[+m[1]] ? `${ROMAN[+m[1]]}-${m[2]}` : null;
     }
 
+    // A cargo's position in its lading, from an identifier that counts positions. Lettered
+    // and renumbered cargos do not, so a stored cargo carries `idx` and that is used first.
     function indexOf(cargoId) {
         const m = /-(\d{4})$/.exec(cargoId || '');
         return m ? String(+m[1] - 1) : null;   // the id counts from 1, the record from 0
@@ -33,7 +35,7 @@ const CargoRecord = (() => {
     }
 
     async function forCargo(cargo) {
-        const vol = volumeOf(cargo.lading_id), idx = indexOf(cargo.id);
+        const vol = volumeOf(cargo.lading_id), idx = cargo.idx != null ? String(cargo.idx) : indexOf(cargo.id);
         if (!vol || idx === null) return null;
         const doc = await volume(vol);
         return ((doc.ladings || {})[cargo.lading_id] || {})[idx] || null;

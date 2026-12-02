@@ -240,11 +240,11 @@
         if (!h) return null;
         if (h.startsWith('group/')) return { type: 'group', slug: h.slice(6) };
         if (h.startsWith('glossary/')) return { type: 'glossary', key: h.slice(9) };
-        if (/^\d+-\d+-[A-Z]-\d{4}-\d{4}$/.test(h)) {
+        if (/^\d+-\d+-[A-Z]-\d{4}(?:-[A-Z]+)?-\d{4}[A-Z]?$/.test(h)) {
             const ladingId = h.slice(0, h.lastIndexOf('-'));
             return { type: 'cargo', ladingId, cargoSeq: h.slice(h.lastIndexOf('-') + 1), fullId: h };
         }
-        if (/^\d+-\d+-[A-Z]-\d{4}$/.test(h)) return { type: 'lading', id: h };
+        if (/^\d+-\d+-[A-Z]-\d{4}(?:-[A-Z]+)?$/.test(h)) return { type: 'lading', id: h };
         return null;
     }
 
@@ -501,7 +501,7 @@
 
         for (let i = 0; i < cargos.length; i++) {
             const c = cargos[i];
-            const seq = String(i + 1).padStart(4, '0');
+            const seq = c.seq || String(i + 1).padStart(4, '0');
             const cargoId = `${lading.lading_id}-${seq}`;
             const cargoUri = `${BASE}/${cargoId}`;
             const isHighlight = highlight === cargoId;
@@ -512,7 +512,7 @@
             html += `<div class="card${isHighlight ? ' card-highlight' : ''}" id="${cargoId}">`;
 
             html += '<div class="cargo-header">';
-            html += `<span class="cargo-num"><a href="#${cargoId}">#${i + 1}</a></span>`;
+            html += `<span class="cargo-num"><a href="#${cargoId}">#${seq.replace(/^0+(?=\d)/, '')}</a></span>`;
             if (merchant) html += `<span class="cargo-merchant">${escHtml(merchant)}</span>`;
             html += `<span class="cargo-pid"><a href="${cargoUri}">${cargoUri}</a></span>`;
             html += '</div>';

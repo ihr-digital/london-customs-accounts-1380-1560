@@ -27,6 +27,8 @@ import logging
 import re
 from pathlib import Path
 
+from process.cargo_ids import cargo_number
+
 logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s [%(levelname)s] %(message)s",
@@ -234,9 +236,9 @@ def _build_cargo_commodities(annotations):
     return commodities or None
 
 
-def _build_cargo(cargo, lading_id, seq):
+def _build_cargo(cargo, lading_id, index):
     """Build a JSON-LD cargo node."""
-    cargo_id = f"{BASE_URI}/{lading_id}-{seq:04d}"
+    cargo_id = f"{BASE_URI}/{lading_id}-{cargo_number(cargo, index)}"
     annotations = cargo.get("annotations", [])
 
     node = {
@@ -312,7 +314,7 @@ def build_lading_jsonld(lading):
     # Cargos
     if cargos_raw:
         doc["cargo"] = [
-            _build_cargo(c, lading_id, i + 1)
+            _build_cargo(c, lading_id, i)
             for i, c in enumerate(cargos_raw)
         ]
 

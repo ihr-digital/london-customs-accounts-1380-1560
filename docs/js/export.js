@@ -129,9 +129,10 @@ function buildCitation() {
                 const cargosByLading = new Map();
                 cargoRows.forEach(c => {
                     if (!cargosByLading.has(c.lading_id)) cargosByLading.set(c.lading_id, []);
-                    // Back to the shape the source data had: {text, annotations}.
+                    // The shape the source data had, with the identifier: position no
+                    // longer gives the number.
                     cargosByLading.get(c.lading_id).push({
-                        text: c.cargo, annotations: c.annotations || []
+                        id: c.id, text: c.cargo, annotations: c.annotations || []
                     });
                 });
                 const withCargos = jsonData.map(v => ({
@@ -260,13 +261,12 @@ function convertToCSV(ladings) {
             pdf_link: v.pdf_link,
         };
         const cargos = v.cargos || [];
-        (cargos.length ? cargos : [null]).forEach((cargo, i) => {
-            const seq = String(i + 1).padStart(4, '0');
+        (cargos.length ? cargos : [null]).forEach(cargo => {
             const row = cargo ? {
                 ...common,
-                cargo_number: i + 1,
+                cargo_number: cargo.id.slice(v.lading_id.length + 1).replace(/^0+(?=\d)/, ''),
                 cargo_text: cargo.text,
-                cargo_uri: `${MLCA_BASE}${v.lading_id}-${seq}`,
+                cargo_uri: MLCA_BASE + cargo.id,
                 matches_filter: matches(v, cargo) ? 'yes' : 'no',
             } : common;
             rows.push(CSV_COLUMNS.map(column => row[column]));

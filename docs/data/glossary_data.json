@@ -46597,7 +46597,7 @@
             }
           ],
           "d_from_id": true,
-          "raw": "fole"
+          "ref": "fole"
         },
         {
           "p": "grund",
@@ -55317,8 +55317,8 @@
           "d": "gallon-size"
         },
         {
-          "raw": "pynt",
-          "d": "pint-size"
+          "d": "pint-size",
+          "ref": "abhortorum"
         },
         {
           "raw": "de diversis veres",
@@ -57956,7 +57956,7 @@
           "d": "for working flax"
         },
         {
-          "raw": "herin|heryn",
+          "raw": "heryn",
           "d": "hairbrush"
         },
         {
@@ -61711,7 +61711,7 @@
         },
         {
           "d": "instruments for raising a nap on hats (Cobb 181)",
-          "raw": "hatter"
+          "ref": "hatter"
         },
         {
           "d": "for carding lambswool",
@@ -70254,7 +70254,7 @@
         },
         {
           "d": "earthenware drinking pot for wine",
-          "raw": "pro vino"
+          "ref": "pro vino"
         },
         {
           "d": "broken",
@@ -74831,7 +74831,7 @@
         },
         {
           "d": "for (fisherman's) nets",
-          "raw": "pro retibus"
+          "ref": "pro retibus"
         },
         {
           "d": "of Bruges manufacture",
@@ -79018,7 +79018,7 @@
         },
         {
           "d": "for linings",
-          "raw": "pro lineres"
+          "ref": "pro lineres"
         },
         {
           "d": "the fur of the pole cat (MED s.v. ficheux; Veale 219) | made of the fur of the pole cat (MED s.v. ficheux; Veale 219)",
@@ -84153,7 +84153,7 @@
       "q": [
         {
           "d": "",
-          "raw": "wekers"
+          "ref": "wicker"
         },
         {
           "d": "made of wicker, as an article of commerce",
@@ -93803,7 +93803,7 @@
         },
         {
           "d": "for chests",
-          "raw": "pro cistis"
+          "ref": "pro cistis"
         },
         {
           "raw": "de stele",
@@ -112040,7 +112040,7 @@
           "d": "cast"
         },
         {
-          "raw": "pro poticaries|pro potecariis",
+          "raw": "pro potecariis",
           "d": "for the use of apothecaries"
         },
         {
@@ -112052,8 +112052,8 @@
           "d": "for treacle"
         },
         {
-          "raw": "pro aurifabris",
-          "d": "for the use of goldsmiths"
+          "d": "for the use of goldsmiths",
+          "ref": "goldsmith"
         },
         {
           "ref": "goldsmith",
@@ -117707,7 +117707,11 @@
         },
         {
           "d": "for making baskets",
-          "raw": "pro baskettes|pro baskettis"
+          "raw": "pro baskettis"
+        },
+        {
+          "ref": "for baskets",
+          "d": "for making baskets"
         },
         {
           "d": "black rod",
@@ -125533,7 +125537,11 @@
           "d": "raw silk of some sort, exact meaning unknown"
         },
         {
-          "raw": "popey|poppey|poppey crudum",
+          "raw": "poppey|poppey crudum",
+          "d": "some sort of silk, exact meaning unknown"
+        },
+        {
+          "ref": "popey",
           "d": "some sort of silk, exact meaning unknown"
         },
         {
@@ -128431,7 +128439,7 @@
         },
         {
           "d": "fully grown stockfish (OED s.v. waxen ppl. a. 2b)",
-          "raw": "woxen"
+          "ref": "woxen"
         },
         {
           "d": "not bound together, not forming a bundle or package (OED s.v. loose a. and adv. 1i)",
@@ -131929,7 +131937,7 @@
         },
         {
           "d": "meaning unknown",
-          "raw": "pro stauro"
+          "ref": "pro stauro"
         },
         {
           "p": "flandrflandr",
@@ -135924,11 +135932,11 @@
         },
         {
           "d": "",
-          "raw": "pro bestes"
+          "ref": "pro animalibus"
         },
         {
           "d": "for the treatment of animals",
-          "raw": "pro animalibus"
+          "ref": "pro animalibus"
         },
         {
           "d": "",
@@ -150754,8 +150762,8 @@
           "d": "canvas (textile material) [AAT 300014078]"
         },
         {
-          "raw": "welvett",
-          "d": "velvet (fabric weave) [AAT 300133711]"
+          "d": "velvet (fabric weave) [AAT 300133711]",
+          "ref": "velvet"
         },
         {
           "raw": "stele rynge",
@@ -156407,7 +156415,7 @@
         },
         {
           "d": "meaning unknown",
-          "raw": "hollow"
+          "ref": "hollow"
         },
         {
           "d": "made of worsted",
@@ -160578,7 +160586,7 @@
         },
         {
           "d": ", as a large packing unit (measure?) of of rods | large bundle, a unit of packing for dry goods of no particular size",
-          "raw": "greet"
+          "ref": "greet"
         },
         {
           "d": ", as a large packing unit (measure?) of of rods | large bundle, a unit of packing for dry goods of no particular size",
@@ -161127,7 +161135,7 @@
         },
         {
           "d": "for sheath-makers",
-          "raw": "pro shethers"
+          "ref": "pro shethers"
         },
         {
           "d": "for making a mirror",
@@ -163086,7 +163094,7 @@
         },
         {
           "d": "",
-          "raw": "vivus"
+          "ref": "vivus"
         },
         {
           "raw": "quarterium"
@@ -164669,7 +164677,7 @@
       "q": [
         {
           "d": "",
-          "raw": "vivus"
+          "ref": "vivus"
         }
       ],
       "x": [],
@@ -181138,7 +181146,7 @@
         },
         {
           "d": "meaning unknown",
-          "raw": "pro stauro"
+          "ref": "pro stauro"
         },
         {
           "d": "a nail used to hold parts of medieval armor (OED s.v. arming vbl.n. 1b) together, here the body-armor for foot soldiers (OED s.v. brigander1)",
@@ -193822,7 +193830,7 @@
         },
         {
           "d": "patinmaker's knife",
-          "raw": "pro patinmakers"
+          "ref": "pro patinmakers"
         },
         {
           "d": "large",
@@ -201615,7 +201623,7 @@
       "q": [
         {
           "d": "meaning unknown",
-          "raw": "pro stauro"
+          "ref": "pro stauro"
         },
         {
           "d": "small",
@@ -204711,7 +204719,7 @@
         },
         {
           "d": "scissors",
-          "raw": "pro sissores"
+          "ref": "tailor"
         },
         {
           "p": "andil",
@@ -210998,7 +211006,11 @@
           "d": "from the Azores (the 'ile of Surr/Surrey' = Terceira; Jones 724, 963; formerly mis-read as Syria/the Levant)"
         },
         {
-          "raw": "florey|florie|florye|flory",
+          "raw": "florie|florye|flory",
+          "d": "florey: a blue pigment of the scum collected from the woad/indigo dye-vat (OED s.v. florey)"
+        },
+        {
+          "ref": "florey",
           "d": "florey: a blue pigment of the scum collected from the woad/indigo dye-vat (OED s.v. florey)"
         },
         {
@@ -211212,7 +211224,7 @@
       "q": [
         {
           "d": "",
-          "raw": "pro stauro"
+          "ref": "pro stauro"
         }
       ],
       "x": [],
@@ -215381,7 +215393,7 @@
         {
           "p": "sep",
           "d": "",
-          "raw": "shep"
+          "ref": "sheep"
         },
         {
           "p": "kolerd",
@@ -222338,7 +222350,11 @@
           "d": "quart"
         },
         {
-          "raw": "pynt|pyent|peynt|pyntes",
+          "raw": "pyent|peynt|pyntes",
+          "d": "pint (see also pint pot)"
+        },
+        {
+          "ref": "abhortorum",
           "d": "pint (see also pint pot)"
         },
         {
@@ -225875,7 +225891,7 @@
         },
         {
           "d": "large",
-          "raw": "greet"
+          "ref": "greet"
         },
         {
           "d": "",
@@ -227430,7 +227446,7 @@
       "q": [
         {
           "d": "mace as a flower / a small flower (OED s.v. mace n.1 1; floret n.1 2)",
-          "raw": "floret"
+          "ref": "floret"
         },
         {
           "d": "'garbled' — refuse mace, mixed with extraneous matter, of lowest quality (OED s.v. garble n.)",
@@ -233551,7 +233567,7 @@
         },
         {
           "d": "for gloves",
-          "raw": "pro cirotecis"
+          "ref": "pro cirotecis"
         },
         {
           "d": "of French origin",
@@ -233714,7 +233730,7 @@
         },
         {
           "d": "of Swedish origin",
-          "raw": "swethiswerk"
+          "ref": "swethiswerk"
         },
         {
           "d": "tails",
@@ -260314,7 +260330,11 @@
           "raw": "de melone"
         },
         {
-          "raw": "pro popingaiis|pro popaga|pro papegay",
+          "raw": "pro popaga|pro papegay",
+          "d": "seed for feeding parrots, bird seed"
+        },
+        {
+          "ref": "pro popingaiis",
           "d": "seed for feeding parrots, bird seed"
         }
       ],
