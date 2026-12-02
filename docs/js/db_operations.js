@@ -1156,6 +1156,23 @@ db.version(124).stores({
     }
 });
 
+// Version 125 -- footnote markers restored to headings and cargos, and the note texts
+// re-read from the transcripts (IHR issue #3).
+db.version(125).stores({
+    ladings: "lading_id, customs_year, volume, primary_date, text, customs_type",
+    cargos: "++id, lading_id, cargo",
+    ladingText: "lading_id",
+    provenance: "lading_id"
+}).upgrade(async (trans) => {
+    console.warn("DB v125 — clearing ladings and cargos: footnote markers restored");
+    try {
+        await trans.table("ladings").clear();
+        await trans.table("cargos").clear();
+    } catch (error) {
+        console.error("Error clearing data on v125 upgrade:", error);
+    }
+});
+
 async function checkDbHealth() {
     try {
         // Quick probe: can we query the ladings table?
@@ -1182,6 +1199,13 @@ async function checkDbHealth() {
 
         return false;
     }
+}
+
+function _mergeFootnoteMarks(item) {
+    if (!item || !item.footnote_marks) return;
+    item.annotations = (item.annotations || []).concat(
+        item.footnote_marks.map(m => ({...m, type: "footnote"})));
+    delete item.footnote_marks;
 }
 
 async function preloadAllLadings() {
@@ -1240,6 +1264,10 @@ async function preloadAllLadings() {
                 const provenanceToBulkPut = [];
                 ladings.forEach(v => {
                     v.volume = ref;
+                    // Footnote markers travel apart from the annotations in the files (the
+                    // pipeline reads those as readings of the text); the renderer wants
+                    // them together.
+                    [v.label, ...(v.cargos || [])].forEach(_mergeFootnoteMarks);
 
                     if (v.label) {
                         v.text = v.label.text;

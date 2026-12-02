@@ -125,6 +125,7 @@ function buildCitation() {
                 // file still carries what it always carried.
                 const cargoRows = await db.cargos
                     .where('lading_id').anyOf(jsonData.map(v => v.lading_id)).toArray();
+                cargoRows.sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0);
                 const cargosByLading = new Map();
                 cargoRows.forEach(c => {
                     if (!cargosByLading.has(c.lading_id)) cargosByLading.set(c.lading_id, []);
@@ -156,7 +157,8 @@ function buildCitation() {
                 let blob, filename;
 
                 if (action === 'export-csv') {
-                    const csvData = convertToCSV(exportData);
+                    // withCargos, not exportData: matches_filter reads the annotations
+                    const csvData = convertToCSV(withCargos);
                     blob = new Blob(['\uFEFF' + csvData], {type: 'text/csv;charset=utf-8;'});
                     filename = 'LCA_export.csv';
                 } else { // export-json
@@ -191,70 +193,87 @@ function buildCitation() {
     });
 }
 
-function flattenObject(obj, prefix = '', result = {}) {
-    for (const [key, value] of Object.entries(obj)) {
-        const newKey = prefix ? `${prefix}.${key}` : key;
-        if (value && typeof value === 'object' && !Array.isArray(value)) {
-            flattenObject(value, newKey, result);
-        } else {
-            result[newKey] = value;
+// The CSV is one row per cargo (one row for a lading with none), in fixed columns.
+// It used to flatten whatever the lading object held, unquoted lists included: rows ran
+// to 240 cells under 15 headers (IHR issue #2). Add a column here by name; never dump
+// the object.
+const CSV_COLUMNS = ['lading_id', 'cargo_number', 'date', 'customs_type', 'direction', 'volume',
+    'edition_page', 'matches_filter', 'cargo_text', 'heading', 'cargo_uri', 'lading_uri', 'pdf_link'];
+
+function _csvCell(value) {
+    return '"' + String(value == null ? '' : value).replace(/"/g, '""') + '"';
+}
+
+// Which cargos of a filtered lading meet the filter themselves? The table filters by
+// LADING, so the export carries every cargo of a matching lading; this column lets the
+// reader narrow it. A match in the heading (a master, a ship, a word) counts for every
+// cargo under it. Within one kind of choice any will do; different kinds must all hold.
+function _cargoMatcher() {
+    const query = (filterState.searchQuery || '').trim();
+    const byId = /^\d+-\d+-[A-Z]-\d{4}(?:-[A-Z]+)?$/i.test(query);
+    let words = null;
+    if (query && !byId) {
+        try {
+            const ast = parse(tokenize(query));
+            words = text => evaluate(ast, text);
+        } catch (e) {
+            words = text => text.includes(query.toLowerCase());
         }
     }
-    return result;
+    const pids = new Set((filterState.personFilter || []).map(p => String(p.pid)));
+    const groups = new Set(filterState.groupFilter || []);
+    // pp: and s: are read from the heading, so they cannot tell one cargo from another
+    const terms = (filterState.termFilter || []).map(t => t.id).filter(id => !/^(pp|s):/.test(id));
+    const hasPerson = anns => (anns || []).some(a => a.pid != null && pids.has(String(a.pid)));
+
+    return (lading, cargo) => {
+        if (pids.size && !hasPerson(lading.annotations) && !hasPerson(cargo.annotations)) return false;
+        if (groups.size && !_collectLadingGroups([cargo]).some(g => groups.has(g))) return false;
+        if (terms.length) {
+            const have = new Set(_collectLadingTerms([cargo]));
+            _collectLadingGroups([cargo]).forEach(g => have.add('g:' + g));
+            if (!terms.some(id => have.has(id))) return false;
+        }
+        if (words && !words(`${lading.text} ${lading.customs_type} ${lading.lading_id}`.toLowerCase())
+                  && !words((cargo.text || '').toLowerCase())) return false;
+        return true;
+    };
 }
 
 function convertToCSV(ladings) {
     if (!Array.isArray(ladings) || ladings.length === 0) return '';
 
     const MLCA_BASE = 'https://w3id.org/mlca/';
-    const rows = [];
-    const allKeys = new Set();
+    const matches = _cargoMatcher();
+    const rows = [CSV_COLUMNS];
 
-    for (const lading of ladings) {
-        const {cargos = [], ...ladingData} = lading;
-        const {footnotes, ...ladingClean} = ladingData;
-
-        // Add persistent identifier URI for the lading
-        ladingClean.uri = MLCA_BASE + ladingClean.lading_id;
-
-        if (!Array.isArray(cargos) || cargos.length === 0) {
-            // Handle lading with no cargos
-            const combined = flattenObject({lading: ladingClean});
-            rows.push(combined);
-            Object.keys(combined).forEach(k => allKeys.add(k));
-            continue;
-        }
-
-        for (let i = 0; i < cargos.length; i++) {
-            const cargo = {...cargos[i]};
-            // Add persistent identifier URI for the cargo
-            const cargoSeq = String(i + 1).padStart(4, '0');
-            cargo.uri = MLCA_BASE + ladingClean.lading_id + '-' + cargoSeq;
-
-            const combined = flattenObject({
-                lading: ladingClean,
-                cargo: cargo
-            });
-            rows.push(combined);
-            Object.keys(combined).forEach(k => allKeys.add(k));
-        }
+    for (const v of ladings) {
+        const common = {
+            lading_id: v.lading_id,
+            date: (v.date?.dates || []).join('; '),
+            customs_type: v.customs_type,
+            direction: v.export === true ? 'export' : v.export === false ? 'import' : 'indeterminate',
+            volume: v.volume,
+            edition_page: v.page?.number,
+            heading: v.text,
+            lading_uri: MLCA_BASE + v.lading_id,
+            pdf_link: v.pdf_link,
+        };
+        const cargos = v.cargos || [];
+        (cargos.length ? cargos : [null]).forEach((cargo, i) => {
+            const seq = String(i + 1).padStart(4, '0');
+            const row = cargo ? {
+                ...common,
+                cargo_number: i + 1,
+                cargo_text: cargo.text,
+                cargo_uri: `${MLCA_BASE}${v.lading_id}-${seq}`,
+                matches_filter: matches(v, cargo) ? 'yes' : 'no',
+            } : common;
+            rows.push(CSV_COLUMNS.map(column => row[column]));
+        });
     }
 
-    const keys = Array.from(allKeys);
-    const header = keys.join(',');
-    const lines = rows.map(row => {
-        return keys.map(key => {
-            let val = row[key];
-            if (val == null) return '';
-            if (typeof val === 'string') {
-                val = val.replace(/"/g, '""'); // escape double quotes
-                return `"${val}"`;
-            }
-            return val;
-        }).join(',');
-    });
-
-    return [header, ...lines].join('\n');
+    return rows.map(row => row.map(_csvCell).join(',')).join('\r\n');
 }
 
 // --------------------------------------------------------------------------
@@ -287,6 +306,7 @@ const PDF_PRINT_CSS = `
     .pdf-date { font-weight: 600; }
     .pdf-lid { color: #adb5bd; }
     .pdf-hidden-note, .pdf-no-cargos { font-style: italic; color: #adb5bd; }
+    .pdf-body .footnote-list { display: block !important; }
     .pdf-body .lading-text { display: block; margin: 2px 0; line-height: 1.5; }
     /* styles.css hides .cargos-list by default (the app toggles it) — force it open for the PDF */
     .pdf-body .cargos-list { display: block !important; margin: 6px 0 0; padding-left: 18px; list-style: none; }
@@ -363,6 +383,7 @@ async function exportFilteredPDF(ladings) {
                 </div>
                 <div class="lading-text">${applyOffsetAnnotations(v.text || '', v.annotations, v.footnotes || [])}</div>
                 ${cargosHtml}
+                ${filterState.annotationMode === 'footnotes' ? footnoteListHTML(v.footnotes) : ''}
             </div>`;
     });
 

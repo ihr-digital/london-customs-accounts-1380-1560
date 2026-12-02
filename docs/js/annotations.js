@@ -242,17 +242,73 @@ function _toSourceWords(text, annotations, resolved) {
     return {text, anns, marks};
 }
 
+// Note texts are plain text from the transcripts; escape them wherever they are shown.
+function _noteText(footnotes, label) {
+    return (footnotes && footnotes[label]) || "No note recorded";
+}
+
+// The Footnotes view (IHR issue #3): the words a note covers are tinted, and the note's
+// letter stands after them. The letter is drawn by CSS from data-label, so it is not part
+// of the element's text -- search highlighting and copying see the source words only.
+function _renderFootnotes(text, annotations, footnotes) {
+    const esc = s => $('<div>').text(s).html();
+    const clamp = x => Math.max(0, Math.min(x, text.length));
+    const marks = (annotations || [])
+        .filter(a => a.type === "footnote" && typeof a.start === "number" && typeof a.end === "number")
+        .map(a => ({start: clamp(a.start), end: clamp(a.end), label: String(a.label)}));
+    if (!marks.length) return text;
+    const title = list => _escAttr(list.map(m => `${m.label}: ${_noteText(footnotes, m.label)}`).join(" | "));
+    const refs = at => {
+        const seen = new Set();
+        return marks.filter(m => m.end === at && !seen.has(m.label) && seen.add(m.label))
+            .map(m => `<sup class="footnote-ref" data-label="${_escAttr(m.label)}" `
+                + `data-bs-toggle="tooltip" title="${title([m])}"></sup>`).join("");
+    };
+    const points = [...new Set([0, text.length, ...marks.flatMap(m => [m.start, m.end])])].sort((a, b) => a - b);
+    let html = refs(0);
+    for (let i = 0; i + 1 < points.length; i++) {
+        const [p, q] = [points[i], points[i + 1]];
+        // narrowest first, so a word's own note leads one that covers the whole entry
+        const covering = marks.filter(m => m.start <= p && m.end >= q)
+            .sort((a, b) => (a.end - a.start) - (b.end - b.start));
+        const segment = esc(text.substring(p, q));
+        html += covering.length
+            ? `<span class="anno footnote" data-bs-toggle="tooltip" title="${title(covering)}">${segment}</span>`
+            : segment;
+        html += refs(q);
+    }
+    return html;
+}
+
+// Every note of a lading, listed under it; shown only in the Footnotes view (styles.css).
+function footnoteListHTML(footnotes) {
+    if (!footnotes || Array.isArray(footnotes)) return "";
+    const order = label => {
+        const [letters, block] = label.split(".");
+        return [Number(block || 1), letters.length, letters];
+    };
+    const labels = Object.keys(footnotes).sort((a, b) => {
+        const x = order(a), y = order(b);
+        return (x[0] - y[0]) || (x[1] - y[1]) || x[2].localeCompare(y[2]);
+    });
+    if (!labels.length) return "";
+    const esc = s => $('<div>').text(s).html();
+    return '<dl class="footnote-list">' + labels.map(l =>
+        `<div><dt>${esc(l)}</dt><dd>${esc(footnotes[l])}</dd></div>`).join("") + '</dl>';
+}
+
 function applyOffsetAnnotations(text, annotations, footnotes, mode=filterState.annotationMode) {
+    if (mode === "footnotes") return _renderFootnotes(text, annotations, footnotes);
     const seen = new Set();
     const ops = [];
-    const resolved = mode === "footnotes" ? [] : _resolvedSpans(annotations);
+    const resolved = _resolvedSpans(annotations);
     let sourceMarks = [];
     if (resolved.length && filterState.showSourceWords) {
         const swapped = _toSourceWords(text, annotations, resolved);
         text = swapped.text; annotations = swapped.anns; sourceMarks = swapped.marks;
     }
     (annotations || [])
-        .filter(a => mode === "footnotes" ? a.type === "footnote" : a.type !== "footnote")
+        .filter(a => a.type !== "footnote")
         .filter(a => a.type !== "back_reference") // Exclude back_reference annotations - they're metadata only
         .filter(a => typeof a.start === "number" && typeof a.end === "number")
         .filter(a => a.text !== "") // Filter out empty .text annotations: this is a bugfix which might later safely be removed
@@ -353,6 +409,7 @@ function applyOffsetAnnotations(text, annotations, footnotes, mode=filterState.a
 async function handleAnnotationModeChange(mode) {
     showGenericSpinner();
     filterState.annotationMode = mode;
+    $("#ladingTable").toggleClass("mode-footnotes", mode === "footnotes");
 
     try {
         const ladingTextPromises = $("#ladingTable tbody tr span.lading-text").map(async function () {
@@ -377,6 +434,8 @@ async function handleAnnotationModeChange(mode) {
         }).get();
 
         await Promise.all([...ladingTextPromises, ...cargoListPromises]);
+        // The note lists change row heights; the virtual table has to measure again.
+        if (typeof VT !== "undefined" && VT) measureWindow();
     } catch (error) {
         console.error("Error during annotation mode change:", error);
     } finally {

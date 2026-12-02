@@ -128,12 +128,13 @@ function ladingRowHtml(v, shortToColour, isSingleLading) {
                         <button class="btn btn-sm btn-success toggleCargosBtn me-1 ${isSingleLading ? 'single-lading-auto-click' : ''}"
                                 data-bs-toggle="tooltip"
                                 title="Click to toggle display of cargos for this lading"
-                                data-footnotes='${JSON.stringify(v.footnotes || [])}'>
+                                data-footnotes="${_escAttr(JSON.stringify(v.footnotes || []))}">
                             cargos
                         </button>
                         <span class="lading-text">${applyOffsetAnnotations(v.text || "", v.annotations, v.footnotes || [])}</span>
                     </div>
                     <ul class="cargos-list mt-2" style="display: none;"></ul>
+                    ${footnoteListHTML(v.footnotes)}
                 </td>
             </tr>
         `;
@@ -468,6 +469,7 @@ function restoreExpanded() {
 }
 
 function renderTable(data, undatedHeldBack = 0) {
+    $("#ladingTable").toggleClass("mode-footnotes", filterState.annotationMode === "footnotes");
     // 1. Clear tbody once
     $ladingTableTbody.empty();
 
