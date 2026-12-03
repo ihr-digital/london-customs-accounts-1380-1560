@@ -4485,7 +4485,17 @@
         "india",
         "yndea"
       ],
-      "memo": "Promoted from a curator place->provenance mask; set geo via the WHG picker."
+      "memo": "Promoted from a curator place->provenance mask; set geo via the WHG picker.",
+      "geo": {
+        "id": "Q668",
+        "wikidata": "https://www.wikidata.org/entity/Q668",
+        "label": "India",
+        "dataset": "wikidata",
+        "point": [
+          80.22651,
+          21.78675
+        ]
+      }
     },
     "ingrain": {
       "label": "ingrain",

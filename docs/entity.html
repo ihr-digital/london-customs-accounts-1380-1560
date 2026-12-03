@@ -526,6 +526,16 @@
             const anns = c.annotations || [];
             const merchant = extractMerchant(anns);
 
+            // A ship's heading inside the lading. Where it was once listed as a cargo it
+            // keeps the anchor of that number.
+            const ship = c.ship_heading;
+            if (ship && ship.text !== cargos[i - 1]?.ship_heading?.text) {
+                const anchor = ship.was_cargo ? ` id="${lading.lading_id}-${ship.was_cargo}"` : '';
+                html += `<div class="lading-label"${anchor}>`
+                    + applyAnnotations(ship.text, ship.annotations || [], footnotes, ship.number_signs) + '</div>';
+                html += suppliedHtml(footnotes, ship.footnote_marks);
+            }
+
             html += `<div class="card${isHighlight ? ' card-highlight' : ''}" id="${cargoId}">`;
 
             html += '<div class="cargo-header">';

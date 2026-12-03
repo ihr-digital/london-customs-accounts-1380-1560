@@ -5346,7 +5346,7 @@
       },
       "heading_counts": {
        "vessel": 136,
-       "cargos": 1010,
+       "cargos": 1027,
        "cargos naming their own ship": 0
       },
       "example_heading": {
@@ -6007,7 +6007,7 @@
       },
       "heading_counts": {
        "vessel": 42,
-       "cargos": 367,
+       "cargos": 368,
        "cargos naming their own ship": 0
       },
       "example_heading": {
@@ -6271,7 +6271,7 @@
       },
       "heading_counts": {
        "vessel": 83,
-       "cargos": 910,
+       "cargos": 922,
        "cargos naming their own ship": 0
       },
       "example_heading": {
@@ -6602,7 +6602,7 @@
       },
       "heading_counts": {
        "vessel": 92,
-       "cargos": 855,
+       "cargos": 864,
        "cargos naming their own ship": 0
       },
       "example_heading": {
@@ -8598,8 +8598,8 @@
       "value": "date",
       "heading_counts": {
        "date only": 91,
-       "cargos": 1986,
-       "cargos naming their own ship": 1905
+       "cargos": 1974,
+       "cargos naming their own ship": 1893
       },
       "example_heading": {
        "quote": "Post festum Pasche anno 36to regni regis Henrici Octavi 5 Apr. 1545 — nono Aprilis",

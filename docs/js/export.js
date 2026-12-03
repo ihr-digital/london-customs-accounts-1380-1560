@@ -133,7 +133,8 @@ function buildCitation() {
                     // longer gives the number.
                     cargosByLading.get(c.lading_id).push({
                         id: c.id, text: c.cargo, annotations: c.annotations || [],
-                        ...(c.number_signs ? {number_signs: c.number_signs} : {})
+                        ...(c.number_signs ? {number_signs: c.number_signs} : {}),
+                        ...(c.ship_heading ? {ship_heading: c.ship_heading} : {})
                     });
                 });
                 await AccountsMeta.load();
@@ -144,13 +145,17 @@ function buildCitation() {
                     ? withCargos // If annotations are included, export raw data
                     : withCargos.map(entry => {
                         // Destructure to remove specific fields and keep the rest
-                        const {annotations, footnotes, date_list, primary_date, ...rest} = entry;
+                        const {annotations, footnotes, date_list, primary_date, ship_headings, ...rest} = entry;
 
                         return {
                             ...rest,
                             // Recursively remove annotations from cargos if present
                             cargos: Array.isArray(rest.cargos)
-                                ? rest.cargos.map(({annotations: cargoAnnotations, ...cargoRest}) => cargoRest)
+                                ? rest.cargos.map(({annotations: cargoAnnotations, ...cargoRest}) => {
+                                    if (!cargoRest.ship_heading) return cargoRest;
+                                    const {annotations: shipAnnotations, ...heading} = cargoRest.ship_heading;
+                                    return {...cargoRest, ship_heading: heading};
+                                })
                                 : rest.cargos // Keep cargos as is if not an array or no annotations
                         };
                     });
@@ -256,15 +261,23 @@ function _cargoMatcher() {
     const heading = (filterState.termFilter || []).some(t => /^(pp|s):/.test(t.id));
 
     return (lading, cargo) => {
-        if (heading && _namesAnotherMaster(cargo.annotations, lading.annotations)) return false;
-        if (pids.size && !hasPerson(lading.annotations) && !hasPerson(cargo.annotations)) return false;
+        // the heading this cargo stands under: a ship's heading inside the lading, if any
+        const over = cargo.ship_heading ? cargo.ship_heading.annotations : lading.annotations;
+        if (heading && _namesAnotherMaster(cargo.annotations, over)) return false;
+        // where a lading has several ships, a ship or port filter picks out the cargos of each
+        if (heading && lading.ship_headings) {
+            const have = TermSearch.headingTerms({lading_id: cargo.id, annotations: over || []});
+            if (!filterState.termFilter.some(t => /^(pp|s):/.test(t.id) && have.has(t.id))) return false;
+        }
+        // `over`, not the lading's heading: its master did not carry a cargo under another's
+        if (pids.size && !hasPerson(over) && !hasPerson(cargo.annotations)) return false;
         if (groups.size && !_collectLadingGroups([cargo]).some(g => groups.has(g))) return false;
         if (terms.length) {
             const have = new Set(_collectLadingTerms([cargo]));
             _collectLadingGroups([cargo]).forEach(g => have.add('g:' + g));
             if (!terms.some(id => have.has(id))) return false;
         }
-        if (words && !words(`${lading.text} ${lading.customs_type} ${lading.lading_id}`.toLowerCase())
+        if (words && !words(`${lading.text} ${cargo.ship_heading?.text || ''} ${lading.customs_type} ${lading.lading_id}`.toLowerCase())
                   && !words((cargo.text || '').toLowerCase())) return false;
         return true;
     };
@@ -343,8 +356,17 @@ function convertToCSV(ladings) {
         (cargos.length ? cargos : [null]).forEach(cargo => {
             const row = cargo ? {
                 ...common,
+                // a ship's heading inside the lading may state its own day
+                ...(cargo.ship_heading?.date ? {
+                    date: DateText.iso(cargo.ship_heading.date).join('; '),
+                    date_precision: cargo.ship_heading.date.precision,
+                    date_stated: cargo.ship_heading.date.stated,
+                } : {}),
                 cargo_number: cargo.id.slice(v.lading_id.length + 1).replace(/^0+(?=\d)/, ''),
                 cargo_text: NumberSigns.plain(cargo.text, cargo.number_signs),
+                heading: [common.heading, cargo.ship_heading
+                    && NumberSigns.plain(cargo.ship_heading.text, cargo.ship_heading.number_signs)]
+                    .filter(Boolean).join(' | '),
                 supplied_note: [cargo.supplied_note, common.supplied_note].filter(Boolean).join(' | '),
                 cargo_uri: MLCA_BASE + cargo.id,
                 matches_filter: matches(v, cargo) ? 'yes' : 'no',
@@ -443,9 +465,9 @@ async function exportFilteredPDF(ladings) {
 
         let cargosHtml = '';
         if (shown.length) {
-            cargosHtml = '<ul class="cargos-list">' + shown.map(c => {
+            cargosHtml = '<ul class="cargos-list">' + shown.map((c, i) => {
                 const cls = filterActive ? ' class="cargo-group-match"' : '';
-                return `<li${cls}><span class="cargo-text-content">${applyOffsetAnnotations(c.cargo || '', c.annotations, v.footnotes || [], c.number_signs)}</span>${suppliedMarkerHTML(v.footnotes, c.annotations)}</li>`;
+                return `<li${cls}>${shipHeadingHTML(c, shown[i - 1], v.footnotes || [])}<span class="cargo-text-content">${applyOffsetAnnotations(c.cargo || '', c.annotations, v.footnotes || [], c.number_signs)}</span>${suppliedMarkerHTML(v.footnotes, c.annotations)}</li>`;
             }).join('') + '</ul>';
         } else if (allCargos.length && filterActive) {
             cargosHtml = '<div class="pdf-no-cargos">(cargos present but none match the active filter)</div>';

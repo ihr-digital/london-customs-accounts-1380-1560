@@ -1207,6 +1207,23 @@ db.version(127).stores({
     }
 });
 
+// Version 128 -- duty lines rejoined to their entries, IV-19 ship headings, "inde" no
+// longer indigo, person links separated (IHR issue #6).
+db.version(128).stores({
+    ladings: "lading_id, customs_year, volume, primary_date, text, customs_type",
+    cargos: "++id, lading_id, cargo",
+    ladingText: "lading_id",
+    provenance: "lading_id"
+}).upgrade(async (trans) => {
+    console.warn("DB v128 — clearing ladings and cargos: rejoined lines, ship headings, links");
+    try {
+        await trans.table("ladings").clear();
+        await trans.table("cargos").clear();
+    } catch (error) {
+        console.error("Error clearing data on v128 upgrade:", error);
+    }
+});
+
 async function checkDbHealth() {
     try {
         // Quick probe: can we query the ladings table?
@@ -1301,7 +1318,13 @@ async function preloadAllLadings() {
                     // Footnote markers travel apart from the annotations in the files (the
                     // pipeline reads those as readings of the text); the renderer wants
                     // them together.
-                    [v.label, ...(v.cargos || [])].forEach(_mergeFootnoteMarks);
+                    [v.label, ...(v.cargos || []),
+                        ...(v.cargos || []).map(c => c.ship_heading)].forEach(_mergeFootnoteMarks);
+                    // Ship headings inside the lading (`ship_heading` on each cargo under one):
+                    // kept on the lading for the ship and port terms and the map.
+                    const subHeadings = new Map((v.cargos || []).filter(c => c.ship_heading)
+                        .map(c => [c.ship_heading.text, c.ship_heading.annotations || []]));
+                    if (subHeadings.size) v.ship_headings = [...subHeadings.values()].flat();
 
                     if (v.label) {
                         v.text = v.label.text;
@@ -1359,7 +1382,8 @@ async function preloadAllLadings() {
                         // when each cargo was fetched and tested separately.
                         searchToBulkAdd.push({
                             lading_id: v.lading_id,
-                            texts: v.cargos.map(c => (c.text || '').toLowerCase()),
+                            texts: v.cargos.map(c => ((c.ship_heading ? c.ship_heading.text + ' ' : '')
+                                                      + (c.text || '')).toLowerCase()),
                         });
                         cargosToBulkAdd.push(...v.cargos.map((cargo, index) => {
                             // `seq` where position is not the number: a cargo found later
@@ -1372,6 +1396,7 @@ async function preloadAllLadings() {
                                 cargo: cargo.text,
                                 annotations: cargo.annotations || [],
                                 ...(cargo.number_signs ? {number_signs: cargo.number_signs} : {}),
+                                ...(cargo.ship_heading ? {ship_heading: cargo.ship_heading} : {}),
                             };
                         }));
                     }
@@ -1573,7 +1598,7 @@ async function backfillSearchText() {
         await db.cargos.each(c => {
             let a = byLading.get(c.lading_id);
             if (!a) byLading.set(c.lading_id, a = []);
-            a.push((c.cargo || "").toLowerCase());
+            a.push(((c.ship_heading ? c.ship_heading.text + " " : "") + (c.cargo || "")).toLowerCase());
         });
         const rows = [];
         for (const [lading_id, texts] of byLading) rows.push({lading_id, texts});

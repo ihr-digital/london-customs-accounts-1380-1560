@@ -292,6 +292,17 @@ def _build_cargo(cargo, lading_id, index):
     if masters:
         node["master"] = masters[0] if len(masters) == 1 else masters
 
+    # The ship of a heading inside the lading, over this cargo and its neighbours
+    vessel = _build_vessel((cargo.get("ship_heading") or {}).get("annotations", []))
+    if vessel:
+        node["vessel"] = vessel
+
+    # ... and its own day, where it states another than the lading's
+    heading_date = (cargo.get("ship_heading") or {}).get("date")
+    if heading_date:
+        dates = _dates(heading_date)
+        node["date"] = dates[0] if len(dates) == 1 else dates
+
     # Merchant
     merchant_gn = _first_text(annotations, "forename")
     merchant_sn = _first_text(annotations, "surname")

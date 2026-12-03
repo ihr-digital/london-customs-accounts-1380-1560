@@ -6,6 +6,14 @@
 const openRecords = new Map();
 
 // --- Function to render the list of cargos ---
+// The ship's heading inside a lading (`ship_heading`), shown over the first cargo under it
+// that is listed; `previous` is the cargo listed before.
+function shipHeadingHTML(c, previous, footnotes) {
+    const h = c.ship_heading;
+    if (!h || h.text === previous?.ship_heading?.text) return '';
+    return `<div class="ship-heading">${applyOffsetAnnotations(h.text, h.annotations, footnotes, h.number_signs)}${suppliedMarkerHTML(footnotes, h.annotations)}</div>`;
+}
+
 function renderCargosList(cargosListElement, cargos) {
     cargosListElement.empty(); // Clear existing cargos
     const footnotes = cargosListElement.data("footnotes") || [];
@@ -23,9 +31,10 @@ function renderCargosList(cargosListElement, cargos) {
     const groupSel = new Set(filterState.groupFilter || []);
     const groupFiltering = groupSel.size > 0;
 
-    cargos.forEach(c => {
+    cargos.forEach((c, i) => {
         const listItem = $(`
             <li data-cargo="${c.id}">
+                ${shipHeadingHTML(c, cargos[i - 1], footnotes)}
                 <i class="fas fa-clipboard copy-icon text-muted me-1" title="Copy cargo text"></i>
                 <i class="fas fa-table record-icon text-muted me-1" title="Show what the tools read out of this cargo: goods, quantity, measure, concept"></i>
                 <span class="cargo-text-content">${applyOffsetAnnotations(c.cargo || "", c.annotations, footnotes, c.number_signs)}</span>${suppliedMarkerHTML(footnotes, c.annotations)}
@@ -59,7 +68,7 @@ function renderCargosList(cargosListElement, cargos) {
                 const record = await CargoRecord.forCargo(c);
                 const lading = await db.ladings.get(c.lading_id);
                 await AccountsMeta.load();
-                keep(CargoRecord.render(record, c, footnotes, lading?.date));
+                keep(CargoRecord.render(record, c, footnotes, c.ship_heading?.date || lading?.date));
             } catch (err) {
                 keep('<div class="cr-none">the record for this volume could not be loaded</div>');
                 console.error('cargo record:', err);

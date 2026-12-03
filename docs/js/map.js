@@ -1050,8 +1050,8 @@ function placesIn(ladings) {
             // reading the file's shape instead of the page's is why the first
             // version of this matched nothing at all while looking as though it
             // worked. The fallback keeps both shapes usable.
-            const annotations = lading.annotations
-                || (lading.label && lading.label.annotations) || [];
+            const annotations = [...(lading.annotations
+                || (lading.label && lading.label.annotations) || []), ...(lading.ship_headings || [])];
             for (const a of annotations) {
                 if (a.type !== 'place') continue;
                 const id = mapFilter.forms[a.text] || mapFilter.forms[(a.text || '').toLowerCase()];

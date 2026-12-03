@@ -1108,3 +1108,9 @@ sup.footnote-ref::after {
 }
 .cargo-record .cr-account { margin-top: 6px; color: #55707f; font-size: 0.78rem; }
 .cargo-record ol.cr-carriers { margin: 0 0 6px; padding-left: 20px; color: #2f4858; }
+
+/* a ship's heading inside a lading, over the cargos that came in that ship */
+.ship-heading {
+    font-style: italic;
+    margin: 0.35rem 0 0.15rem;
+}

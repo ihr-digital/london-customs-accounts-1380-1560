@@ -46,7 +46,8 @@ const TermSearch = (() => {
         // The loader (db_operations.js) moves the heading's annotations from `label` to
         // `annotations` and deletes `label`; reading `label` found no ship or port at all
         // (harness `terms`, 29 Sep: page 0 against 190 ladings for the ship Mary).
-        for (const a of (v.annotations || (v.label || {}).annotations || [])) {
+        // `ship_headings`: those inside the lading (db_operations.js)
+        for (const a of [...(v.annotations || (v.label || {}).annotations || []), ...(v.ship_headings || [])]) {
             if (a.type === "place") {
                 const key = headingPlaces[normNFC(a.text)];
                 if (key) out.add("pp:" + key);
