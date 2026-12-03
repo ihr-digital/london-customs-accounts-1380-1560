@@ -1224,6 +1224,23 @@ db.version(128).stores({
     }
 });
 
+// Version 129 -- "nucibus de Ynde" is nux vomica; IV-20's mid-line heading of 29 December
+// (IHR issue #6).
+db.version(129).stores({
+    ladings: "lading_id, customs_year, volume, primary_date, text, customs_type",
+    cargos: "++id, lading_id, cargo",
+    ladingText: "lading_id",
+    provenance: "lading_id"
+}).upgrade(async (trans) => {
+    console.warn("DB v129 — clearing ladings and cargos: nux vomica, a date heading");
+    try {
+        await trans.table("ladings").clear();
+        await trans.table("cargos").clear();
+    } catch (error) {
+        console.error("Error clearing data on v129 upgrade:", error);
+    }
+});
+
 async function checkDbHealth() {
     try {
         // Quick probe: can we query the ladings table?
