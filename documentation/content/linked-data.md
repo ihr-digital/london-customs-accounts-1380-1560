@@ -29,6 +29,10 @@ Defined in `docs/api/context.json`:
 - Per-glossary-entry documents under `docs/api/glossary/{term}.json`
 - A single `context.json` (the only JSON-LD file that is committed)
 
+A lading document gives the heading's ship name, ship type and master under `vessel`; a
+cargo that names a master of its own carries `master` (a list where it names several).
+The `text` of a heading or cargo is published with the edition's number signs in place.
+
 Glossary entries carry:
 
 - Commodity-type identifiers (AAT or Wikidata) as SKOS mapping relations:

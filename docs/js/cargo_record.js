@@ -73,25 +73,66 @@ const CargoRecord = (() => {
         return inner + status + place + from;
     }
 
-    function render(record) {
-        if (!record) return '<div class="cr-none">No record for this cargo.</div>';
+    // The edition's sign after a quantity (number_signs), as printed.
+    const signOf = q => esc((q || {}).sign || '');
+
+    const shipName = ship => !ship ? ''
+        : esc(ship.name) + (ship.from ? ' <span class="cr-from">(heading)</span>' : '');
+
+    // A cargo shipped in more than one vessel: each "de navi ..." clause in order. The
+    // goods rows say which one they stand under.
+    function carriers(list) {
+        if (!list || !list.length) return '';
+        return '<ol class="cr-carriers">' + list.map(c => {
+            const parts = [
+                c.master ? `<span class="cr-role">master</span> ${person(c.master)}` : '',
+                c.ship ? `<span class="cr-role">ship</span> ${shipName(c.ship)}` : '',
+            ].filter(Boolean);
+            if (!parts.length) {
+                parts.push(c.as === 'lading heading' ? 'the ship of the lading heading'
+                    : c.as === 'back-reference' ? 'a ship named earlier' : 'master not read');
+            }
+            return `<li>${parts.join(' · ')}</li>`;
+        }).join('') + '</ol>';
+    }
+
+    // What the edition says about the account this cargo is in, and any note that part of
+    // the cargo was supplied from another source.
+    function accountNotes(cargo, footnotes, date) {
+        if (!cargo) return '';
+        const info = AccountsMeta.forLading(cargo.lading_id);
+        const lines = !info ? [] : [esc(AccountsMeta.unitText(info))].concat(AccountsMeta.sourceLines(info)
+            .map(l => `<span class="cr-role">${l.label.toLowerCase()}</span> ${esc(l.value)}`));
+        const shown = DateText.show(date);
+        if (shown) {
+            const meaning = date.inferred ? DateText.INFERRED : info ? AccountsMeta.dateText(info) : '';
+            lines.unshift(`<span class="cr-role">date</span> ${esc(shown)}`
+                + (meaning ? `. ${esc(meaning)}` : ''));
+        }
+        AccountsMeta.suppliedNotes(footnotes, cargo.annotations).forEach(note =>
+            lines.push(`<span class="supplied-marker">${AccountsMeta.SUPPLIED_LABEL}</span> ${esc(note)}`));
+        return lines.length ? `<div class="cr-account">${lines.map(l => `<div>${l}</div>`).join('')}</div>` : '';
+    }
+
+    function render(record, cargo, footnotes, date) {
+        if (!record) return '<div class="cr-none">No record for this cargo.</div>' + accountNotes(cargo, footnotes, date);
         const f = record.frame || {};
         const frame = [
             f.merchant ? `<span class="cr-role">merchant</span> ${person(f.merchant)}` : '',
             f.master ? `<span class="cr-role">master</span> ${person(f.master)}` : '',
-            f.ship ? `<span class="cr-role">ship</span> ${esc(f.ship.name)}`
-                     + (f.ship.from ? ' <span class="cr-from">(heading)</span>' : '') : '',
+            f.ship ? `<span class="cr-role">ship</span> ${shipName(f.ship)}` : '',
         ].filter(Boolean).join(' · ');
 
         const rows = (record.rows || []).map(r => {
-            const qty = r.quantity ? esc(r.quantity.value != null ? r.quantity.value : r.quantity.w) : '';
+            const qty = r.quantity
+                ? esc(String(r.quantity.value != null ? r.quantity.value : r.quantity.w).trim()) + signOf(r.quantity) : '';
             const measure = r.measure ? esc(r.measure.key || r.measure.w) : '<span class="cr-none">counted</span>';
             // The container it travelled in, where the cargo named one: "1 cista cum 29
             // peciis tele lini" is ONE lot of cloth in a chest, not a chest and some cloth.
             const container = (r.container || []).map(c =>
-                `${esc((c.quantity || {}).w || '')} ${esc(c.w)}`.trim()).join(', ');
+                `${esc(((c.quantity || {}).w || '').trim())}${signOf(c.quantity)} ${esc(c.w)}`.trim()).join(', ');
             const pair = (word, list) => (list || []).map(a =>
-                `<span class="cr-extra">${word} ${esc((a.quantity || {}).w || '')} ${esc((a.measure || {}).w || '')}</span>`);
+                `<span class="cr-extra">${word} ${esc(((a.quantity || {}).w || '').trim())}${signOf(a.quantity)} ${esc((a.measure || {}).w || '')}</span>`);
             // "17 pannis, 4 vergis": the yards are more of the same lot; "continentibus 1800
             // ulnas" what it contains; "ponderantibus 18,000 lb." what it weighs
             const extras = [...pair('also', r.also), ...pair('containing', r.content), ...pair('weighing', r.equiv)];
@@ -108,7 +149,8 @@ const CargoRecord = (() => {
             const materials = (concept.materials || []).length
                 ? `<div class="cr-materials">material: ${(concept.materials || []).map(idLink).join(', ')}</div>` : '';
             return `<tr>
-                <td class="cr-goods">${esc((r.span || {}).w)}${quals ? `<div class="cr-quals">${quals}</div>` : ''}</td>
+                <td class="cr-goods">${esc((r.span || {}).w)}${r.carrier !== undefined
+                    ? ` <span class="cr-from" title="the numbered ship above">(ship ${r.carrier + 1})</span>` : ''}${quals ? `<div class="cr-quals">${quals}</div>` : ''}</td>
                 <td class="cr-qty">${qty}${extra ? `<div>${extra}</div>` : ''}</td>
                 <td class="cr-measure">${measure}${container
                     ? `<div class="cr-container" title="the container the accounts name for this lot">in ${container}</div>` : ''}</td>
@@ -119,10 +161,12 @@ const CargoRecord = (() => {
 
         return `<div class="cargo-record">
             ${frame ? `<div class="cr-frame">${frame}</div>` : ''}
+            ${carriers(record.carriers)}
             ${rows ? `<table class="cr-rows"><thead><tr><th>goods</th><th>quantity</th><th>measure</th><th>concept</th></tr></thead><tbody>${rows}</tbody></table>`
                    : '<div class="cr-none">No commodity rows were read in this cargo.</div>'}
             <div class="cr-foot">read from the ${esc(record.from || 'published spans')}; a place on goods is recorded as
                 <em>undecided</em> until a curator says whether it is the origin</div>
+            ${accountNotes(cargo, footnotes, date)}
         </div>`;
     }
 

@@ -1099,3 +1099,12 @@ sup.footnote-ref::after {
     text-underline-offset: 3px;
     cursor: help;
 }
+
+/* The edition's number signs and notes on an account (edition.js, IHR issue #6) */
+.number-sign { cursor: help; }
+.supplied-marker {
+    display: inline-block; font-size: 0.72rem; color: #8a6d3b; background: #fcf8e3;
+    border: 1px solid #f0e3b0; border-radius: 3px; padding: 0 4px; white-space: nowrap;
+}
+.cargo-record .cr-account { margin-top: 6px; color: #55707f; font-size: 0.78rem; }
+.cargo-record ol.cr-carriers { margin: 0 0 6px; padding-left: 20px; color: #2f4858; }

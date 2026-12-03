@@ -20,7 +20,6 @@ var datelessLadings = [];
 // General constants
 // MAX_TABLE_ROWS is gone: the table no longer builds rows it will not show, so
 // there is nothing to cap. The whole filtered set is browsable.
-const abbrIsoDow = [null, 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
 var customsTypes = [
     {"label": "Wool Custom", "colour": "rgba(228,188,88,0.8)"},

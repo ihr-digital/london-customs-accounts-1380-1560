@@ -132,12 +132,12 @@ function buildCitation() {
                     // The shape the source data had, with the identifier: position no
                     // longer gives the number.
                     cargosByLading.get(c.lading_id).push({
-                        id: c.id, text: c.cargo, annotations: c.annotations || []
+                        id: c.id, text: c.cargo, annotations: c.annotations || [],
+                        ...(c.number_signs ? {number_signs: c.number_signs} : {})
                     });
                 });
-                const withCargos = jsonData.map(v => ({
-                    ...v, cargos: cargosByLading.get(v.lading_id) || []
-                }));
+                await AccountsMeta.load();
+                const withCargos = jsonData.map(v => _withAccountNotes(v, cargosByLading.get(v.lading_id) || []));
 
                 // Filter to remove annotations/footnotes/internal fields if not requested
                 const exportData = includeAnnotations
@@ -194,12 +194,36 @@ function buildCitation() {
     });
 }
 
+// What the edition says about a lading's account (edition.js), added to each exported
+// lading; and `supplied_note` on a heading or cargo whose footnote says words in it were
+// supplied from another source. The text stays as stored: JSON carries number_signs.
+function _withAccountNotes(v, cargos) {
+    const info = AccountsMeta.forLading(v.lading_id);
+    const noted = (item, marks) => {
+        const notes = AccountsMeta.suppliedNotes(v.footnotes, marks);
+        return notes.length ? {...item, supplied_note: notes.join(' | ')} : item;
+    };
+    return noted({
+        ...v,
+        ...(info ? {
+            date_basis: info.dateBasis,
+            lading_unit: info.unit,
+            witnesses: info.witnesses.map(w => ({sigil: w.sigil, document_type: w.document_type,
+                                                 shelf_mark: w.shelf_mark})),
+            text_from: info.textFrom
+        } : {}),
+        cargos: cargos.map(c => noted(c, c.annotations))
+    }, v.annotations);
+}
+
 // The CSV is one row per cargo (one row for a lading with none), in fixed columns.
 // It used to flatten whatever the lading object held, unquoted lists included: rows ran
 // to 240 cells under 15 headers (IHR issue #2). Add a column here by name; never dump
 // the object.
 const CSV_COLUMNS = ['lading_id', 'cargo_number', 'date', 'customs_type', 'direction', 'volume',
-    'edition_page', 'matches_filter', 'cargo_text', 'heading', 'cargo_uri', 'lading_uri', 'pdf_link'];
+    'edition_page', 'matches_filter', 'cargo_text', 'heading', 'cargo_uri', 'lading_uri', 'pdf_link',
+    'date_basis', 'lading_unit', 'witnesses', 'text_from', 'supplied_note',
+    'date_precision', 'date_stated'];
 
 function _csvCell(value) {
     return '"' + String(value == null ? '' : value).replace(/"/g, '""') + '"';
@@ -227,7 +251,12 @@ function _cargoMatcher() {
     const terms = (filterState.termFilter || []).map(t => t.id).filter(id => !/^(pp|s):/.test(id));
     const hasPerson = anns => (anns || []).some(a => a.pid != null && pids.has(String(a.pid)));
 
+    // A ship or ship's-port filter is read from the heading. A cargo that names a master of
+    // its own, other than the heading's, did not necessarily travel in that ship.
+    const heading = (filterState.termFilter || []).some(t => /^(pp|s):/.test(t.id));
+
     return (lading, cargo) => {
+        if (heading && _namesAnotherMaster(cargo.annotations, lading.annotations)) return false;
         if (pids.size && !hasPerson(lading.annotations) && !hasPerson(cargo.annotations)) return false;
         if (groups.size && !_collectLadingGroups([cargo]).some(g => groups.has(g))) return false;
         if (terms.length) {
@@ -241,6 +270,48 @@ function _cargoMatcher() {
     };
 }
 
+// The rule of process/cargo_records.py same_master, kept in step with it: every part of
+// the name both give must agree (loosely, spelling varies), and there must be at least one.
+const MASTER_PARTICLE = /^(?:(?:van|de|del|den|der|le|la|atte?)\s+)+/i;
+
+// Python's difflib.SequenceMatcher(None, a, b).ratio() for short strings.
+function _sequenceRatio(a, b) {
+    const matched = (alo, ahi, blo, bhi) => {
+        let besti = alo, bestj = blo, size = 0;
+        let run = new Map();
+        for (let i = alo; i < ahi; i++) {
+            const next = new Map();
+            for (let j = blo; j < bhi; j++) {
+                if (a[i] !== b[j]) continue;
+                const k = (run.get(j - 1) || 0) + 1;
+                next.set(j, k);
+                if (k > size) { besti = i - k + 1; bestj = j - k + 1; size = k; }
+            }
+            run = next;
+        }
+        return size ? size + matched(alo, besti, blo, bestj) + matched(besti + size, ahi, bestj + size, bhi) : 0;
+    };
+    return a.length + b.length ? 2 * matched(0, a.length, 0, b.length) / (a.length + b.length) : 1;
+}
+
+function _sameMaster(own, heading) {
+    const part = (anns, kind) => ((anns || []).find(a => a.type === `master-${kind}`)?.text || '')
+        .trim().replace(MASTER_PARTICLE, '').replace(/^[ .…\[\]]+|[ .…\[\]]+$/g, '').toLowerCase();
+    const verdicts = [];
+    for (const kind of ['forename', 'surname']) {
+        const a = part(own, kind), b = part(heading, kind);
+        if (!a || !b) continue;
+        verdicts.push(kind === 'forename' ? a.slice(0, 3) === b.slice(0, 3)
+            : a.slice(0, 4) === b.slice(0, 4) || _sequenceRatio(a, b) >= 0.7);
+    }
+    return verdicts.length > 0 && verdicts.every(Boolean);
+}
+
+function _namesAnotherMaster(own, heading) {
+    return (own || []).some(a => a.type === 'master-forename' || a.type === 'master-surname')
+        && !_sameMaster(own, heading);
+}
+
 function convertToCSV(ladings) {
     if (!Array.isArray(ladings) || ladings.length === 0) return '';
 
@@ -251,21 +322,30 @@ function convertToCSV(ladings) {
     for (const v of ladings) {
         const common = {
             lading_id: v.lading_id,
-            date: (v.date?.dates || []).join('; '),
+            date: DateText.iso(v.date).join('; '),
+            date_precision: v.date?.precision,
+            date_stated: v.date?.stated,
             customs_type: v.customs_type,
             direction: v.export === true ? 'export' : v.export === false ? 'import' : 'indeterminate',
             volume: v.volume,
             edition_page: v.page?.number,
-            heading: v.text,
+            heading: NumberSigns.plain(v.text, v.number_signs),
             lading_uri: MLCA_BASE + v.lading_id,
             pdf_link: v.pdf_link,
+            date_basis: v.date_basis,
+            lading_unit: v.lading_unit,
+            witnesses: AccountsMeta.witnessesText(AccountsMeta.forLading(v.lading_id)),
+            text_from: Array.isArray(v.text_from) ? v.text_from.join('; ') : v.text_from,
+            // a note on the heading bears on every cargo under it
+            supplied_note: v.supplied_note ? 'Heading: ' + v.supplied_note : '',
         };
         const cargos = v.cargos || [];
         (cargos.length ? cargos : [null]).forEach(cargo => {
             const row = cargo ? {
                 ...common,
                 cargo_number: cargo.id.slice(v.lading_id.length + 1).replace(/^0+(?=\d)/, ''),
-                cargo_text: cargo.text,
+                cargo_text: NumberSigns.plain(cargo.text, cargo.number_signs),
+                supplied_note: [cargo.supplied_note, common.supplied_note].filter(Boolean).join(' | '),
                 cargo_uri: MLCA_BASE + cargo.id,
                 matches_filter: matches(v, cargo) ? 'yes' : 'no',
             } : common;
@@ -329,6 +409,8 @@ async function exportFilteredPDF(ladings) {
     const filterActive = groupSel.size > 0 || pidSel.size > 0 || termSel.size > 0;
     const shortToColour = customsTypes.reduce((a, t) => (a[t.short] = t.colour, a), {});
 
+    await AccountsMeta.load();
+
     // One query for every cargo in the filtered set, grouped by lading.
     const cargoRows = await db.cargos.where('lading_id').anyOf(ladings.map(v => v.lading_id)).toArray();
     const cargosByLading = new Map();
@@ -349,9 +431,8 @@ async function exportFilteredPDF(ladings) {
 
     let body = '';
     ladings.forEach(v => {
-        const date = v.date?.dates ? formatDate(v.date.dates[0]) : '';
-        const dowNum = v.date?.dow?.[0];
-        const dow = dowNum ? `${abbrIsoDow[dowNum]}, ` : '';
+        const date = DateText.show(v.date);
+        const dateTitle = v.date?.inferred ? ` title="${DateText.INFERRED}"` : '';
         const typeInitial = v.customs_type ? ((customsTypes.find(t => t.short === v.customs_type) || {}).initial || v.customs_type.charAt(0).toUpperCase()) : '';
         const badge = `<span class="pdf-type-badge" style="background-color:${shortToColour[v.customs_type] || 'rgba(0,0,0,0.5)'};" title="${_pdfEsc(upperFirst(v.customs_type))}">${_pdfEsc(typeInitial)}</span>`;
         const dir = (v.export === undefined || v.export === null) ? '⇄ indeterminate' : (v.export ? '→ export' : '← import');
@@ -364,7 +445,7 @@ async function exportFilteredPDF(ladings) {
         if (shown.length) {
             cargosHtml = '<ul class="cargos-list">' + shown.map(c => {
                 const cls = filterActive ? ' class="cargo-group-match"' : '';
-                return `<li${cls}><span class="cargo-text-content">${applyOffsetAnnotations(c.cargo || '', c.annotations, v.footnotes || [])}</span></li>`;
+                return `<li${cls}><span class="cargo-text-content">${applyOffsetAnnotations(c.cargo || '', c.annotations, v.footnotes || [], c.number_signs)}</span>${suppliedMarkerHTML(v.footnotes, c.annotations)}</li>`;
             }).join('') + '</ul>';
         } else if (allCargos.length && filterActive) {
             cargosHtml = '<div class="pdf-no-cargos">(cargos present but none match the active filter)</div>';
@@ -376,12 +457,12 @@ async function exportFilteredPDF(ladings) {
             <div class="pdf-lading">
                 <div class="pdf-lading-head">
                     ${badge}
-                    <span class="pdf-date">${_pdfEsc(dow + date)}</span>
+                    <span class="pdf-date"${dateTitle}>${_pdfEsc(date)}</span>
                     <span>${_pdfEsc(dir)}</span>
                     <span class="pdf-lid">#${_pdfEsc(v.lading_id)}${v.page?.number ? ' · p.' + _pdfEsc(v.page.number) : ''}</span>
                     ${hiddenNote}
                 </div>
-                <div class="lading-text">${applyOffsetAnnotations(v.text || '', v.annotations, v.footnotes || [])}</div>
+                <div class="lading-text">${applyOffsetAnnotations(v.text || '', v.annotations, v.footnotes || [], v.number_signs)}${suppliedMarkerHTML(v.footnotes, v.annotations)}</div>
                 ${cargosHtml}
                 ${filterState.annotationMode === 'footnotes' ? footnoteListHTML(v.footnotes) : ''}
             </div>`;

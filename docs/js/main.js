@@ -23,6 +23,7 @@ async function init() {
     await backfillSearchText(); // no-op unless the search index is missing
     await backfillProvenance(); // no-op unless the provenance index is missing
     await loadDatelessLadings(); // loadDatelessLadings is from db_operations.js
+    await AccountsMeta.load(); // edition.js: rows carry what their dates and numbers mean
     // THE TABLE DOES NOT WAIT FOR THE PERSON INDEX (person_index.js), which used to
     // hold a first visit at a 0% bar for 7.8 minutes. Only a person filter already in
     // force -- from the URL or saved state -- needs it before the first filter; then

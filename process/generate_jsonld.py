@@ -187,13 +187,53 @@ def _first_text(annotations, ann_type):
 # Lading → JSON-LD
 # ---------------------------------------------------------------------------
 
+def _printed(item):
+    """The text of a heading or cargo with the edition's number signs in place
+    (`number_signs`, [[offset, sign], ...]; see process/restore_number_signs.py)."""
+    text = item["text"]
+    for at, sign in sorted(item.get("number_signs") or [], reverse=True):
+        text = text[:at] + sign + text[at:]
+    return text
+
+
+def _masters(annotations):
+    """The masters named, in order: a forename opens one, and so does a surname where the
+    one before already has a surname (or there is none before)."""
+    masters, current = [], None
+    for a in _find_annotations(annotations, "master-forename", "master-surname"):
+        key = "givenName" if a["type"] == "master-forename" else "familyName"
+        if current is None or key == "givenName" or key in current:
+            current = {}
+            masters.append(current)
+        current[key] = a.get("text")
+    unique = []
+    for m in masters:
+        if m not in unique:
+            unique.append(m)
+    return unique
+
+
+# Dates given only to the month or year are stored with 01 for the missing parts
+# (process/clean_dates.py): publish what is stated, typed as such.
+_PARTIAL_DATES = {"month": (7, "xsd:gYearMonth"), "year": (4, "xsd:gYear")}
+
+
+def _dates(date_info):
+    dates = date_info.get("dates") or []
+    partial = _PARTIAL_DATES.get(date_info.get("precision"))
+    if partial:
+        length, kind = partial
+        return [{"@value": d[:length], "@type": kind} for d in dates]
+    return dates
+
+
 def _build_vessel(label_annotations):
     """Extract vessel info from lading label annotations."""
     vessel = {}
     ship_type = _first_text(label_annotations, "ship-type")
     if ship_type:
         vessel["shipType"] = ship_type
-    ship_name = _first_text(label_annotations, "ship-name")
+    ship_name = _first_text(label_annotations, "ship")
     if ship_name:
         vessel["shipName"] = ship_name
     master_gn = _first_text(label_annotations, "master-forename")
@@ -244,8 +284,13 @@ def _build_cargo(cargo, lading_id, index):
     node = {
         "@id": cargo_id,
         "@type": "Cargo",
-        "text": cargo["text"],
+        "text": _printed(cargo),
     }
+
+    # The master(s) the cargo itself names; the heading's is under the lading's vessel.
+    masters = _masters(annotations)
+    if masters:
+        node["master"] = masters[0] if len(masters) == 1 else masters
 
     # Merchant
     merchant_gn = _first_text(annotations, "forename")
@@ -284,7 +329,7 @@ def build_lading_jsonld(lading):
 
     # Date
     date_info = lading.get("date", {})
-    dates = date_info.get("dates", [])
+    dates = _dates(date_info)
     if dates:
         doc["date"] = dates[0] if len(dates) == 1 else dates
 
@@ -304,7 +349,7 @@ def build_lading_jsonld(lading):
 
     # Label text
     if label.get("text"):
-        doc["text"] = label["text"]
+        doc["text"] = _printed(label)
 
     # Vessel
     vessel = _build_vessel(label.get("annotations", []))

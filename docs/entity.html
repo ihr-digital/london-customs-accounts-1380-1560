@@ -132,6 +132,11 @@
 
         /* ── Cargo text (annotated inline) ── */
         .cargo-text { margin: .35rem 0; line-height: 1.7; }
+        .number-sign { cursor: help; }
+        .supplied-marker { font-size: .8rem; color: #8a6d3b; margin: .2rem 0; }
+        .account-notes { font-size: .82rem; color: var(--muted); margin: .4rem 0 .8rem; }
+        .account-notes div { display: flex; gap: .5rem; }
+        .account-notes dt { flex: 0 0 6rem; font-weight: 600; }
 
         /* ── Offset annotation spans (mirroring styles.css) ── */
         .anno { border-radius: .2rem; padding: 0 .15rem; transition: background-color .2s ease; cursor: default; }
@@ -197,27 +202,16 @@
     </div>
 
     <script src="js/qualifiers.js"></script>
+    <script src="js/edition.js"></script>
     <script>
     const BASE = 'https://w3id.org/mlca';
     const ROMAN = { '1': 'I', '2': 'II', '3': 'III', '4': 'IV', '5': 'V' };
-    const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-    const DOW = [null,'Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
 
     // ── Helpers ──
 
     function ladingIdToVolume(ladingId) {
         const p = ladingId.split('-');
         return (ROMAN[p[0]] || p[0]) + '-' + p[1];
-    }
-
-    function formatDate(iso) {
-        if (!iso) return '—';
-        const [y, m, d] = iso.split('-').map(Number);
-        return `${d} ${MONTHS[m - 1]} ${y}`;
-    }
-
-    function formatDow(num) {
-        return num ? DOW[num] : null;
     }
 
     function groupSlug(name) {
@@ -338,7 +332,31 @@
         return String(ann.label ?? ann.type ?? '');
     }
 
-    function applyAnnotations(text, annotations, footnotes) {
+    // The edition's number signs are drawn inline; annotation offsets stay in stored text.
+    function applyAnnotations(text, annotations, footnotes, signs) {
+        const placed = NumberSigns.place(text, annotations, signs);
+        return NumberSigns.html(drawAnnotations(placed.text, placed.annotations, footnotes), placed.entries);
+    }
+
+    // The page has no footnote list, so the note is shown with the marker.
+    function suppliedHtml(footnotes, marks) {
+        return AccountsMeta.suppliedNotes(footnotes, marks).map(note =>
+            `<div class="supplied-marker">${AccountsMeta.SUPPLIED_LABEL}: ${escHtml(note)}</div>`).join('');
+    }
+
+    function accountHtml(ladingId, inferred) {
+        const info = AccountsMeta.forLading(ladingId);
+        if (!info) return '';
+        const lines = [
+            { label: 'Date', value: inferred ? DateText.INFERRED : AccountsMeta.dateText(info) },
+            { label: 'Numbering', value: AccountsMeta.unitText(info) },
+            ...AccountsMeta.sourceLines(info)
+        ];
+        return '<dl class="account-notes">' + lines.map(l =>
+            `<div><dt>${l.label}</dt><dd>${escHtml(l.value)}</dd></div>`).join('') + '</dl>';
+    }
+
+    function drawAnnotations(text, annotations, footnotes) {
         const seen = new Set();
         const anns = (annotations || [])
             .filter(a => a.type !== 'footnote' && a.type !== 'back_reference')
@@ -428,12 +446,8 @@
         const footnotes = lading.footnotes || {};
 
         // Dates
-        const dates = lading.date?.dates || [];
-        const dows  = lading.date?.dow || [];
-        const dateStr = dates.map((d, i) => {
-            const dow = formatDow(dows[i]);
-            return (dow ? dow + ', ' : '') + formatDate(d);
-        }).join('; ') || '—';
+        const dateStr = escHtml(DateText.show(lading.date, 'all')) || '—';
+        const dateTitle = lading.date?.inferred ? ` title="${DateText.INFERRED}"` : '';
 
         const dir = lading.export === true ? 'Export'
                   : lading.export === false ? 'Import'
@@ -482,7 +496,7 @@
 
         // Condensed metadata line: date · type badge · direction icon · pdf icon
         html += '<div class="meta-line">';
-        html += `<span>${dateStr}</span>`;
+        html += `<span class="lading-date"${dateTitle}>${dateStr}</span>`;
         html += `<span class="sep">·</span>`;
         html += `<span class="type-badge" style="background:${typeBg}" title="Customs type: ${escAttr(lading.customs_type || '—')}">${escHtml(lading.customs_type || '—')}</span>`;
         html += `<span class="dir-icon" title="${dir}">${dirIcon}</span>`;
@@ -491,11 +505,14 @@
         }
         html += '</div>';
 
+        html += accountHtml(lading.lading_id, lading.date?.inferred);
+
         // Label text — prominent, with annotations
         const labelHtml = label?.text
-            ? applyAnnotations(label.text, label.annotations || [], footnotes)
+            ? applyAnnotations(label.text, label.annotations || [], footnotes, label.number_signs)
             : '';
         html += `<div class="lading-label">${labelHtml}</div>`;
+        html += suppliedHtml(footnotes, label?.footnote_marks);
 
         html += `<h2>Cargos (${cargos.length})</h2>`;
 
@@ -518,8 +535,9 @@
             html += '</div>';
 
             // Annotated cargo text (inline colour-coded badges)
-            const cargoHtml = applyAnnotations(c.text || '', anns, footnotes);
+            const cargoHtml = applyAnnotations(c.text || '', anns, footnotes, c.number_signs);
             html += `<div class="cargo-text">${cargoHtml}</div>`;
+            html += suppliedHtml(footnotes, c.footnote_marks);
 
             html += '</div>';
         }
@@ -655,6 +673,7 @@
 
     async function main() {
         const entity = parseHash();
+        await AccountsMeta.load();
         try { if (window.MLCAQualifiers) await MLCAQualifiers.load(); } catch (e) { /* qualifier store optional */ }
         const $loading = document.getElementById('loading');
         const $error   = document.getElementById('error');

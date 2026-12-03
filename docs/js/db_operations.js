@@ -1190,6 +1190,23 @@ db.version(126).stores({
     }
 });
 
+// Version 127 -- headings and cargos carry the edition's number signs, `number_signs`
+// (IHR issue #6).
+db.version(127).stores({
+    ladings: "lading_id, customs_year, volume, primary_date, text, customs_type",
+    cargos: "++id, lading_id, cargo",
+    ladingText: "lading_id",
+    provenance: "lading_id"
+}).upgrade(async (trans) => {
+    console.warn("DB v127 — clearing ladings and cargos: the edition's number signs");
+    try {
+        await trans.table("ladings").clear();
+        await trans.table("cargos").clear();
+    } catch (error) {
+        console.error("Error clearing data on v127 upgrade:", error);
+    }
+});
+
 async function checkDbHealth() {
     try {
         // Quick probe: can we query the ladings table?
@@ -1289,6 +1306,8 @@ async function preloadAllLadings() {
                     if (v.label) {
                         v.text = v.label.text;
                         v.annotations = v.label.annotations || [];
+                        // the edition's number signs, offsets into `text` (edition.js)
+                        if (v.label.number_signs) v.number_signs = v.label.number_signs;
                         delete v.label;
                     }
 
@@ -1352,6 +1371,7 @@ async function preloadAllLadings() {
                                 idx: index,   // position: what data/records is keyed by
                                 cargo: cargo.text,
                                 annotations: cargo.annotations || [],
+                                ...(cargo.number_signs ? {number_signs: cargo.number_signs} : {}),
                             };
                         }));
                     }

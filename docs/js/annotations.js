@@ -297,7 +297,22 @@ function footnoteListHTML(footnotes) {
         `<div><dt>${esc(l)}</dt><dd>${esc(footnotes[l])}</dd></div>`).join("") + '</dl>';
 }
 
-function applyOffsetAnnotations(text, annotations, footnotes, mode=filterState.annotationMode) {
+// `signs` are the item's number_signs (edition.js): drawn inline, the stored offsets kept.
+function applyOffsetAnnotations(text, annotations, footnotes, signs, mode=filterState.annotationMode) {
+    const placed = NumberSigns.place(text, annotations, signs);
+    return NumberSigns.html(_drawAnnotations(placed.text, placed.annotations, footnotes, mode), placed.entries);
+}
+
+// "Partly supplied from another source", after a heading or cargo whose footnote says so.
+// It stands outside the text span, so searching and copying see the source words only.
+function suppliedMarkerHTML(footnotes, marks) {
+    const notes = AccountsMeta.suppliedNotes(footnotes, marks);
+    if (!notes.length) return "";
+    return ` <span class="supplied-marker" data-bs-toggle="tooltip" title="${_escAttr(_escAttr(notes.join(" | ")))}">`
+        + `${AccountsMeta.SUPPLIED_LABEL}</span>`;
+}
+
+function _drawAnnotations(text, annotations, footnotes, mode) {
     if (mode === "footnotes") return _renderFootnotes(text, annotations, footnotes);
     const seen = new Set();
     const ops = [];
@@ -417,7 +432,7 @@ async function handleAnnotationModeChange(mode) {
             const ladingId = $lading.parents("tr").data("id");
             const lading = await db.ladings.get(ladingId);
             if (lading) {
-                $lading.html(applyOffsetAnnotations(lading.text || "", lading.annotations, lading.footnotes || []));
+                $lading.html(applyOffsetAnnotations(lading.text || "", lading.annotations, lading.footnotes || [], lading.number_signs));
             }
             highlightMatches($lading, filterState.searchQuery);
         }).get();

@@ -1,5 +1,10 @@
 // chart_and_table.js
 
+// The record panels a reader has open: cargo id -> the panel's HTML. The virtual table
+// replaces rows on any redraw -- including the one set off when opening a panel makes a
+// short table taller -- so an open panel is put back from here, in the same frame.
+const openRecords = new Map();
+
 // --- Function to render the list of cargos ---
 function renderCargosList(cargosListElement, cargos) {
     cargosListElement.empty(); // Clear existing cargos
@@ -20,24 +25,43 @@ function renderCargosList(cargosListElement, cargos) {
 
     cargos.forEach(c => {
         const listItem = $(`
-            <li>
+            <li data-cargo="${c.id}">
                 <i class="fas fa-clipboard copy-icon text-muted me-1" title="Copy cargo text"></i>
                 <i class="fas fa-table record-icon text-muted me-1" title="Show what the tools read out of this cargo: goods, quantity, measure, concept"></i>
-                <span class="cargo-text-content">${applyOffsetAnnotations(c.cargo || "", c.annotations, footnotes)}</span>
+                <span class="cargo-text-content">${applyOffsetAnnotations(c.cargo || "", c.annotations, footnotes, c.number_signs)}</span>${suppliedMarkerHTML(footnotes, c.annotations)}
                 <div class="cargo-record-slot"></div>
             </li>
         `);
 
-        // The record is fetched per volume on first use (see cargo_record.js) and the
-        // panel is built once, so a second click just hides it.
+        // The record is fetched per volume on first use (see cargo_record.js); a second
+        // click closes the panel.
+        if (openRecords.has(c.id)) {
+            listItem.find(".cargo-record-slot").html(openRecords.get(c.id)).show();
+        }
         listItem.find(".record-icon").on('click', async function () {
-            const slot = listItem.find(".cargo-record-slot");
-            if (slot.children().length) { slot.toggle(); return; }
-            slot.html('<div class="cr-none">reading…</div>').show();
+            // by id, not by element: the row may have been redrawn since
+            const show = html => $ladingTableTbody.find(`li[data-cargo="${c.id}"] .cargo-record-slot`)
+                .html(html).toggle(!!html);
+            if (openRecords.has(c.id)) {
+                openRecords.delete(c.id);
+                show('');
+                return;
+            }
+            const keep = html => {
+                if (!openRecords.has(c.id)) return;      // closed while loading
+                openRecords.set(c.id, html);
+                show(html);
+                if (VT) measureWindow();
+            };
+            openRecords.set(c.id, '<div class="cr-none">reading…</div>');
+            show(openRecords.get(c.id));
             try {
-                slot.html(CargoRecord.render(await CargoRecord.forCargo(c)));
+                const record = await CargoRecord.forCargo(c);
+                const lading = await db.ladings.get(c.lading_id);
+                await AccountsMeta.load();
+                keep(CargoRecord.render(record, c, footnotes, lading?.date));
             } catch (err) {
-                slot.html('<div class="cr-none">the record for this volume could not be loaded</div>');
+                keep('<div class="cr-none">the record for this volume could not be loaded</div>');
                 console.error('cargo record:', err);
             }
         });
@@ -51,7 +75,7 @@ function renderCargosList(cargosListElement, cargos) {
             .data('original-icon-class', 'fa-clipboard')
             .data('original-color-class', 'text-muted')
             .on('click', function() {
-                copyToClipboard(`${upperFirst(type)} ${c.id} [${date}]: "${c.cargo}"` || "", $(this));
+                copyToClipboard(`${upperFirst(type)} ${c.id} [${date}]: "${NumberSigns.plain(c.cargo, c.number_signs)}"` || "", $(this));
             });
 
         cargosListElement.append(listItem);
@@ -79,14 +103,26 @@ const $resultCountSpan = $("#resultCount");
 // is not.
 function ladingRowHtml(v, shortToColour, isSingleLading) {
 
-        const date = v.date?.dates ? formatDate(v.date.dates[0]) : "";
-        const dowNum = v.date?.dow?.[0];
-        const dow = dowNum ? `${abbrIsoDow[dowNum]}, ` : "";
+        const date = DateText.show(v.date);
+        // What this account's date and numbering mean, and where its text comes from.
+        const account = AccountsMeta.forLading(v.lading_id);
+        const escHtml = s => $('<div>').text(s).html();
+        const accountLines = !account ? '' : [escHtml(AccountsMeta.unitText(account))]
+            .concat(AccountsMeta.sourceLines(account)
+                .map(l => `<strong>${l.label}:</strong> ${escHtml(l.value)}`))
+            .map(l => '<br>' + l).join('').replace(/"/g, '&quot;');
+        const dateLine = !date ? '' : `<br><strong>Date:</strong> ${escHtml(date).replace(/"/g, '&quot;')}`
+            + (v.date?.inferred ? ` (${DateText.INFERRED})` : '');
         const tooltipText = `
-            <strong>Lading ID:</strong> ${v.lading_id}<br>
-            <strong>Page:</strong> ${v.page?.number || 'N/A'}
+            <strong>Lading ID:</strong> ${v.lading_id}${dateLine}<br>
+            <strong>Page:</strong> ${v.page?.number || 'N/A'}${accountLines}
             ${v.pdf_link ? '<br><em>Click to open PDF</em>' : '<br><em>(No PDF link available)</em>'}
         `;
+        // limits the project supplied are not what the account's dates otherwise record
+        const dateNote = v.date?.inferred ? DateText.INFERRED
+            : date && account ? AccountsMeta.dateText(account) : '';
+        const dateTitle = dateNote
+            ? ` data-bs-toggle="tooltip" title="${_escAttr(_escAttr(dateNote))}"` : '';
         const typeInitial = v.customs_type ? ((customsTypes.find(t => t.short === v.customs_type) || {}).initial || v.customs_type.charAt(0).toUpperCase()) : '';
 
         const exporting = (v.export === undefined || v.export === null) ?
@@ -101,11 +137,11 @@ function ladingRowHtml(v, shortToColour, isSingleLading) {
 
         // Build the HTML string for the row
         let tableHtml = `
-            <tr data-id="${v.lading_id}" data-date="${date}" data-type="${v.customs_type}">
+            <tr data-id="${v.lading_id}" data-date="${_escAttr(date)}" data-type="${v.customs_type}">
                 <td class="text-end">
                     <div class="justify-content-between align-items-center w-100">
-                        <div class="align-items-center">
-                            ${dow}${date}
+                        <div class="align-items-center lading-date"${dateTitle}>
+                            ${escHtml(date)}
                         </div>
                     </div>
                 </td>
@@ -131,7 +167,7 @@ function ladingRowHtml(v, shortToColour, isSingleLading) {
                                 data-footnotes="${_escAttr(JSON.stringify(v.footnotes || []))}">
                             cargos
                         </button>
-                        <span class="lading-text">${applyOffsetAnnotations(v.text || "", v.annotations, v.footnotes || [])}</span>
+                        <span class="lading-text">${applyOffsetAnnotations(v.text || "", v.annotations, v.footnotes || [], v.number_signs)}</span>${suppliedMarkerHTML(v.footnotes, v.annotations)}
                     </div>
                     <ul class="cargos-list mt-2" style="display: none;"></ul>
                     ${footnoteListHTML(v.footnotes)}

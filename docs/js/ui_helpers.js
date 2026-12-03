@@ -12,16 +12,6 @@ function hideGenericSpinner() {
 // on `undefined.split`, which killed renderTable mid-loop — and since #resultCount is
 // written on renderTable's first line, the page was left claiming "(1 lading)" over an
 // empty table with the failure only in the console (#41).
-function formatDate(dateString) {
-    if (!dateString) return "";
-    const [year, month_number, day] = String(dateString).split('-').map(Number);
-    if (!year || !month_number || !day) return "";   // the 0000-01-01 placeholder
-    const monthNames = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-    const month = monthNames[month_number - 1];
-    if (!month) return "";
-    return `${day} ${month} ${year}`;
-}
-
 function getCustomYear(date) {
     if (!date) return null;
     const [year, month, day] = date.split('-').map(Number);
@@ -36,7 +26,7 @@ function renderCargosList($container, cargos) {
     $container.empty();
     const footnotes = $container.data("footnotes") || [];
     cargos.forEach(cargo => {
-        const annotatedText = applyOffsetAnnotations(cargo.cargo || "", cargo.annotations, footnotes || []);
+        const annotatedText = applyOffsetAnnotations(cargo.cargo || "", cargo.annotations, footnotes || [], cargo.number_signs);
         const $cargoItem = $("<li></li>").html(annotatedText);
         $container.append($cargoItem);
     });
@@ -113,7 +103,19 @@ function collectRegexes(ast, list = []) {
 function highlightMatches($container, searchQuery) {
     if (!searchQuery.trim()) return;
 
-    const originalText = $container.text();
+    // The edition's number signs are not part of the transcribed words: a search that
+    // matches across one must still be marked, so they are left out of the offsets.
+    const walker = document.createTreeWalker($container[0], NodeFilter.SHOW_TEXT, {
+        acceptNode: node => node.parentElement.closest(".number-sign")
+            ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT
+    });
+    const textNodes = [];
+    let originalText = "";
+    while (walker.nextNode()) {
+        const node = walker.currentNode;
+        textNodes.push({node, start: originalText.length, end: originalText.length + node.textContent.length});
+        originalText += node.textContent;
+    }
     const lowerText = originalText.toLowerCase();
 
     // Build regex AST from the search query
@@ -144,17 +146,6 @@ function highlightMatches($container, searchQuery) {
     });
 
     if (!matchIndexes.length) return;
-
-    const walker = document.createTreeWalker($container[0], NodeFilter.SHOW_TEXT);
-    const textNodes = [];
-    let totalOffset = 0;
-
-    while (walker.nextNode()) {
-        const node = walker.currentNode;
-        const length = node.textContent.length;
-        textNodes.push({ node, start: totalOffset, end: totalOffset + length });
-        totalOffset += length;
-    }
 
     function findOffset(offset) {
         for (const { node, start, end } of textNodes) {

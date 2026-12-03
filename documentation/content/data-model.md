@@ -65,6 +65,25 @@ plus the merchant / master / ship **frame** (with `pid`s). Concepts and identifi
 from `glossary_data.json` when the records are built, so re-run `cargo_records --write` after any
 glossary change.
 
+## Fields from the edition
+
+A lading heading or cargo may carry `number_signs`, `[[at, sign], ...]`: the edition's sign
+is printed between `text[at-1]` and `text[at]` (`process/restore_number_signs.py`). The text
+itself does not hold it, so annotation offsets are unaffected. A cargo record repeats the
+field, and a quantity the sign ends carries `sign`; nothing is converted.
+
+A cargo naming two or more vessels has `carriers` in its record (one per clause: start
+offset, master, ship where known), its rows carry the index as `carrier`, and its `frame`
+names no single master or ship.
+
+`docs/data/accounts_meta.json` (`process/accounts_meta.py`) records for each account what
+the dates mean, what a numbered entry is, the witnesses and which the text follows, each
+with a quotation from the source. `books[reference].accounts[section]`; `overrides` apply to
+ranges of bracketed numbers. See [Reading the accounts](using-the-table.md#reading-the-accounts).
+
+Cargo identifiers are `<lading_id>-<number>`; the number is the cargo's position unless the
+cargo carries `seq` (`process/cargo_ids.py`).
+
 ## Person identifiers
 
 Every forename, surname and master annotation in a lading carries a `pid`, the id of a person
