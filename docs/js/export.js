@@ -13,7 +13,7 @@ const exportButtonOptions = [
     },
     {
         iconClass: "fas fa-file-csv",
-        title: "Export as CSV",
+        title: "Export as CSV, one row per cargo, with masters, ships and merchants. Fetches about 9 MB from the published tables",
         action: "export-csv"
     },
     {
@@ -22,9 +22,21 @@ const exportButtonOptions = [
         action: "export-json"
     },
     {
+        iconClass: "fas fa-table",
+        title: "Goods table (CSV): one row per commodity per cargo, matching cargos only. Fetches about 16 MB from the published tables",
+        action: "export-goods"
+    },
+    {
         iconClass: "fas fa-file-pdf",
         title: "Download as PDF (keeps colour formatting; hides cargos irrelevant to an active Commodities/People filter)",
         action: "export-pdf"
+    },
+    {
+        // a link, not a download: the whole corpus as tables, and how to use them
+        iconClass: "fas fa-database",
+        title: "Full data tables, and using them in Python / Jupyter",
+        action: "data-help",
+        href: "documentation/content/python-jupyter.html"
     }
 ];
 
@@ -36,6 +48,14 @@ function initializeExportButtons() {
     exportButtonOptions.forEach(option => {
         // Initialize data-data-export only for the JSON button
         const dataAttribute = option.action === 'export-json' ? `data-data-export='[]'` : '';
+
+        if (option.href) {
+            buttonsHtml += `
+            <a class="export" href="${option.href}" target="_blank" rel="noopener"
+               data-bs-toggle="tooltip" title="${option.title}" aria-label="${option.title}"
+               data-action="${option.action}"><i class="${option.iconClass}"></i></a>`;
+            return;
+        }
 
         buttonsHtml += `
             <span tabindex="0"
@@ -85,6 +105,12 @@ function buildCitation() {
 }
 
     $exportButtonsContainer.on('click contextmenu', '.export', async function (event) {
+        // a plain link keeps its ordinary click and context menu
+        if (this.tagName === 'A') {
+            $(this).tooltip('hide');
+            return;
+        }
+
         // Prevent default browser context menu for right-clicks
         if (event.type === 'contextmenu') {
             event.preventDefault();
@@ -164,7 +190,8 @@ function buildCitation() {
 
                 if (action === 'export-csv') {
                     // withCargos, not exportData: matches_filter reads the annotations
-                    const csvData = convertToCSV(withCargos);
+                    const names = await _cargoNames(withCargos);
+                    const csvData = convertToCSV(withCargos, names);
                     blob = new Blob(['\uFEFF' + csvData], {type: 'text/csv;charset=utf-8;'});
                     filename = 'LCA_export.csv';
                 } else { // export-json
@@ -181,6 +208,12 @@ function buildCitation() {
                 document.body.removeChild(a);
                 URL.revokeObjectURL(url);
                 break;
+
+            case 'export-goods': {
+                const filtered = $exportButtonsContainer.find('[data-action="export-json"]').data('data-export');
+                await exportGoodsTable(Array.isArray(filtered) ? filtered : []);
+                break;
+            }
 
             case 'export-pdf': {
                 // Same filtered dataset as CSV/JSON (stashed on the JSON span).
@@ -210,6 +243,8 @@ function _withAccountNotes(v, cargos) {
     };
     return noted({
         ...v,
+        // `export` is simply absent where the direction is not known; say so
+        direction: v.export === true ? 'export' : v.export === false ? 'import' : 'unknown',
         ...(info ? {
             date_basis: info.dateBasis,
             lading_unit: info.unit,
@@ -229,6 +264,46 @@ const CSV_COLUMNS = ['lading_id', 'cargo_number', 'date', 'customs_type', 'direc
     'edition_page', 'matches_filter', 'cargo_text', 'heading', 'cargo_uri', 'lading_uri', 'pdf_link',
     'date_basis', 'lading_unit', 'witnesses', 'text_from', 'supplied_note',
     'date_precision', 'date_stated'];
+
+// Who and what each cargo travelled with, copied from data/tables/cargos.csv.gz (built by
+// process/build_tables.py) rather than worked out again here. Appended after the columns
+// above, so that anything reading those by position still works.
+const CSV_NAME_COLUMNS = ['master_names', 'master_name_ids', 'master_source',
+    'ship_names', 'home_port', 'home_port_basis', 'merchant_names'];
+
+// cargo id -> {column: value}. If the tables cannot be read the CSV is still written,
+// with these columns empty, and the reader is told: empty must not pass for "not named".
+async function _cargoNames(ladings) {
+    const names = new Map();
+    const wanted = new Set(ladings.flatMap(v => (v.cargos || []).map(c => c.id)));
+    if (!wanted.size) return names;
+    try {
+        _exportStatus('CSV: reading masters, ships and merchants (about 9 MB)…');
+        const resp = await fetch(GOODS_TABLES + 'datapackage.json', {cache: 'no-cache'});
+        if (!resp.ok) throw new Error(`the published tables are not available here (HTTP ${resp.status})`);
+        const build = (await resp.json()).build || {};
+        let at = null;
+        await _readWanted(`${GOODS_TABLES}cargos.csv.gz?v=${encodeURIComponent(build.stamp || '')}`,
+            'cargo_id', id => id, wanted,
+            header => {
+                at = CSV_NAME_COLUMNS.map(name => header.indexOf(name));
+                if (at.includes(-1)) throw new Error('cargos.csv lacks an expected column');
+            },
+            (id, f) => names.set(id, Object.fromEntries(CSV_NAME_COLUMNS.map((name, i) => [name, f[at[i]]]))));
+        const notes = [];
+        const missing = wanted.size - names.size;
+        if (missing) notes.push(`${missing.toLocaleString()} cargos are not in the published tables, so their master, ship and merchant columns are empty.`);
+        if (build.data_version && db.verno && build.data_version !== db.verno) {
+            notes.push(`The tables are data version ${build.data_version} and this page holds version ${db.verno}; reload the page and export again.`);
+        }
+        _exportStatus(notes.length ? 'CSV: ' + notes.join(' ') : 'CSV: done.', notes.length ? 0 : 4000);
+    } catch (e) {
+        console.error('csv names:', e);
+        names.clear();
+        _exportStatus(`CSV saved WITHOUT masters, ships and merchants (those columns are empty): ${e.message}`, 0);
+    }
+    return names;
+}
 
 function _csvCell(value) {
     return '"' + String(value == null ? '' : value).replace(/"/g, '""') + '"';
@@ -325,12 +400,13 @@ function _namesAnotherMaster(own, heading) {
         && !_sameMaster(own, heading);
 }
 
-function convertToCSV(ladings) {
+function convertToCSV(ladings, names = new Map()) {
     if (!Array.isArray(ladings) || ladings.length === 0) return '';
 
     const MLCA_BASE = 'https://w3id.org/mlca/';
     const matches = _cargoMatcher();
-    const rows = [CSV_COLUMNS];
+    const columns = [...CSV_COLUMNS, ...CSV_NAME_COLUMNS];
+    const rows = [columns];
 
     for (const v of ladings) {
         const common = {
@@ -356,6 +432,7 @@ function convertToCSV(ladings) {
         (cargos.length ? cargos : [null]).forEach(cargo => {
             const row = cargo ? {
                 ...common,
+                ...names.get(cargo.id),
                 // a ship's heading inside the lading may state its own day
                 ...(cargo.ship_heading?.date ? {
                     date: DateText.iso(cargo.ship_heading.date).join('; '),
@@ -371,11 +448,267 @@ function convertToCSV(ladings) {
                 cargo_uri: MLCA_BASE + cargo.id,
                 matches_filter: matches(v, cargo) ? 'yes' : 'no',
             } : common;
-            rows.push(CSV_COLUMNS.map(column => row[column]));
+            rows.push(columns.map(column => row[column]));
         });
     }
 
     return rows.map(row => row.map(_csvCell).join(',')).join('\r\n');
+}
+
+// --------------------------------------------------------------------------
+// Goods table: one row per commodity per cargo, for the filtered ladings,
+// narrowed to the cargos that themselves meet the filter.
+//
+// The rows are those of the published data/tables/items.csv.gz (built by
+// process/build_tables.py), same column names and values, with some context from
+// cargos.csv.gz. Nothing is derived here, so the download cannot disagree with
+// the full tables. Both files are read as streams and only wanted lines are kept.
+// --------------------------------------------------------------------------
+const GOODS_TABLES = 'data/tables/';
+const GOODS_CONFIRM_CARGOS = 50000;
+// [column in the download, column in cargos.csv]. A cargo's money is repeated on
+// each of its rows, so those columns say "cargo_": they must not be summed.
+const GOODS_CARGO_COLUMNS = [
+    ['merchant_names', 'merchant_names'], ['merchant_name_ids', 'merchant_name_ids'],
+    ['master_names', 'master_names'], ['master_name_ids', 'master_name_ids'],
+    ['status_origin', 'status_origin'], ['merchant_place', 'merchant_place'],
+    ['ship_names', 'ship_names'], ['home_port', 'home_port'],
+    ['cargo_value_pence', 'value_pence'], ['cargo_value_basis', 'value_basis'],
+    ['cargo_custom_pence', 'custom_pence'], ['cargo_subsidy_pence', 'subsidy_pence'],
+    ['cargo_custom_subsidy_pence', 'custom_subsidy_pence'],
+    ['cargo_other_duty_pence', 'other_duty_pence'],
+    ['cargo_unclassified_pence', 'unclassified_pence'],
+    ['cargo_money_incomplete', 'money_incomplete'], ['cargo_n_items', 'n_items'],
+    ['cargo_text', 'text'],
+];
+let goodsExportRunning = false;
+
+function _exportStatus(message, hideAfterMs) {
+    let el = document.getElementById('exportStatus');
+    if (!el) {
+        el = document.createElement('div');
+        el.id = 'exportStatus';
+        el.setAttribute('role', 'status');
+        el.className = 'alert alert-secondary shadow-sm';
+        el.style.cssText = 'position:fixed;right:1rem;bottom:1rem;z-index:2000;max-width:28rem;margin:0;cursor:pointer';
+        el.addEventListener('click', () => { el.hidden = true; });
+        document.body.appendChild(el);
+    }
+    clearTimeout(el._timer);
+    el.textContent = message;
+    el.hidden = false;
+    if (hideAfterMs) el._timer = setTimeout(() => { el.hidden = true; }, hideAfterMs);
+}
+
+function _csvFields(record) {
+    if (record.indexOf('"') < 0) return record.split(',');
+    const out = [];
+    let i = 0;
+    for (;;) {
+        let value = '';
+        if (record[i] === '"') {
+            i++;
+            for (;;) {
+                const q = record.indexOf('"', i);
+                if (q < 0) { value += record.slice(i); i = record.length; break; }
+                value += record.slice(i, q);
+                if (record[q + 1] === '"') { value += '"'; i = q + 2; } else { i = q + 1; break; }
+            }
+        } else {
+            const c = record.indexOf(',', i);
+            value = record.slice(i, c < 0 ? record.length : c);
+            i += value.length;
+        }
+        out.push(value);
+        if (record[i] !== ',') return out;
+        i++;
+    }
+}
+
+// Calls onRecord for every CSV record (header included) of a gzipped file.
+async function _readGzippedCsv(url, onRecord) {
+    const resp = await fetch(url);
+    if (!resp.ok) throw new Error(`${url}: HTTP ${resp.status}`);
+    const reader = resp.body.pipeThrough(new DecompressionStream('gzip'))
+        .pipeThrough(new TextDecoderStream('utf-8')).getReader();
+    let rest = '', open = null;     // `open`: a record whose quoted field holds a newline
+    const oddQuotes = line => {
+        let n = 0;
+        for (let i = line.indexOf('"'); i >= 0; i = line.indexOf('"', i + 1)) n++;
+        return n % 2 === 1;
+    };
+    const take = line => {
+        if (open !== null) {
+            open.text += '\n' + line;
+            if (oddQuotes(line)) { onRecord(open.text); open = null; }
+        } else if (oddQuotes(line)) open = {text: line};
+        else if (line) onRecord(line);
+    };
+    for (;;) {
+        const {value, done} = await reader.read();
+        if (done) break;
+        const lines = (rest + value).split('\n');
+        rest = lines.pop();
+        lines.forEach(take);
+    }
+    if (rest) take(rest);
+    if (open) throw new Error(`${url}: the file ends inside a quoted field`);
+}
+
+// Reads a table, keeping only the records whose first field gives a wanted key.
+async function _readWanted(url, firstColumn, keyOf, wanted, onHeader, onRow) {
+    let header = null;
+    await _readGzippedCsv(url, record => {
+        if (!header) {
+            header = _csvFields(record);
+            if (header[0] !== firstColumn) throw new Error(`${url}: unexpected columns`);
+            onHeader(header);
+            return;
+        }
+        const comma = record.indexOf(',');
+        const key = keyOf(record.slice(0, comma));
+        if (wanted.has(key)) onRow(key, _csvFields(record));
+    });
+}
+
+// The cargos of the filtered ladings that meet the filter themselves.
+async function _matchingCargos(ladings) {
+    const matches = _cargoMatcher();
+    const byId = new Map(ladings.map(v => [v.lading_id, v]));
+    const ids = [...byId.keys()];
+    const wanted = new Map();   // cargo id -> lading
+    for (let i = 0; i < ids.length; i += 2000) {
+        const rows = await db.cargos.where('lading_id').anyOf(ids.slice(i, i + 2000)).toArray();
+        rows.forEach(c => {
+            const lading = byId.get(c.lading_id);
+            const cargo = {id: c.id, text: c.cargo, annotations: c.annotations || [],
+                           ...(c.ship_heading ? {ship_heading: c.ship_heading} : {})};
+            if (matches(lading, cargo)) wanted.set(c.id, lading);
+        });
+        _exportStatus(`Goods table: checking cargos (${Math.min(i + 2000, ids.length).toLocaleString()} of ${ids.length.toLocaleString()} ladings)…`);
+    }
+    return wanted;
+}
+
+// Is this row one of the goods asked for? Blank where no goods or kind of goods was chosen.
+function _goodsRowMatcher() {
+    const terms = (filterState.termFilter || []).map(t => t.id);
+    const concepts = new Set(terms.filter(t => t.startsWith('c:')).map(t => t.slice(2)));
+    const groups = new Set([...(filterState.groupFilter || []),
+        ...terms.filter(t => t.startsWith('g:')).map(t => t.slice(2))]);
+    if (!concepts.size && !groups.size) return () => '';
+    return (concept, rowGroups) =>
+        concepts.has(concept) || rowGroups.split(';').some(g => groups.has(g)) ? 'yes' : 'no';
+}
+
+async function exportGoodsTable(ladings) {
+    if (goodsExportRunning) return;
+    if (!ladings.length) {
+        _exportStatus('Goods table: no ladings to export. Change the filters, or wait for the table to load.', 8000);
+        return;
+    }
+    goodsExportRunning = true;
+    try {
+        _exportStatus('Goods table: checking cargos…');
+        const wanted = await _matchingCargos(ladings);
+        if (!wanted.size) {
+            _exportStatus('Goods table: no cargo in these ladings meets the filter itself.', 8000);
+            return;
+        }
+        if (wanted.size > GOODS_CONFIRM_CARGOS &&
+            !confirm(`This selection has ${wanted.size.toLocaleString()} cargos and will make a very large file. `
+                + 'For the whole corpus the full data tables (database icon) are quicker. Continue?')) {
+            _exportStatus('Goods table: cancelled.', 4000);
+            return;
+        }
+        await AccountsMeta.load();
+        // one build of the tables throughout: its stamp goes on both requests
+        const pkgResp = await fetch(GOODS_TABLES + 'datapackage.json', {cache: 'no-cache'});
+        if (!pkgResp.ok) throw new Error(`the published tables are not available here (HTTP ${pkgResp.status})`);
+        const build = (await pkgResp.json()).build || {};
+        const stamp = encodeURIComponent(build.stamp || '');
+
+        _exportStatus('Goods table: reading cargos (about 9 MB)…');
+        const context = new Map();   // cargo id -> the context cells, already written as CSV
+        let at = null;
+        await _readWanted(`${GOODS_TABLES}cargos.csv.gz?v=${stamp}`, 'cargo_id', id => id, wanted,
+            header => {
+                at = GOODS_CARGO_COLUMNS.map(([, source]) => header.indexOf(source));
+                if (at.includes(-1)) throw new Error('cargos.csv lacks an expected column');
+            },
+            (id, f) => context.set(id, at.map(i => _csvCell(f[i])).join(',')));
+
+        _exportStatus('Goods table: reading amounts (about 3 MB)…');
+        // The `amounts` column: what the entry states for the lot, one "unit=quantity" per unit.
+        // The quantity and unit columns of items.csv are only one measure of the lot.
+        const amounts = new Map();   // item id -> ["sack=5", "clove=2", ...]
+        let am = null;
+        await _readWanted(`${GOODS_TABLES}item_amounts.csv.gz?v=${stamp}`, 'item_id',
+            id => id.slice(0, id.lastIndexOf('#')), wanted,
+            header => {
+                am = ['unit', 'quantity', 'role', 'flag'].map(name => header.indexOf(name));
+                if (am.includes(-1)) throw new Error('item_amounts.csv lacks an expected column');
+            },
+            (cargoId, f) => {
+                const [unit, quantity, role, flag] = am.map(i => f[i]);
+                if (!amounts.has(f[0])) amounts.set(f[0], []);
+                amounts.get(f[0]).push(`${unit}=${quantity}${role === 'container' ? ':container' : ''}`
+                    + (flag ? ':flagged' : ''));
+            });
+
+        _exportStatus('Goods table: reading goods (about 6 MB)…');
+        const goodsMatch = _goodsRowMatcher();
+        const parts = [];
+        const seen = new Set();
+        let concept = -1, groups = -1, itemId = -1;
+        await _readWanted(`${GOODS_TABLES}items.csv.gz?v=${stamp}`, 'item_id',
+            id => id.slice(0, id.lastIndexOf('#')), wanted,
+            header => {
+                concept = header.indexOf('concept_key');
+                groups = header.indexOf('groups');
+                itemId = header.indexOf('item_id');
+                parts.push([...header, 'amounts', 'matches_goods_filter', 'lading_unit', 'date_basis', 'heading_text', 'page',
+                    ...GOODS_CARGO_COLUMNS.map(([name]) => name)].map(_csvCell).join(','));
+            },
+            (cargoId, f) => {
+                const v = wanted.get(cargoId);
+                const info = AccountsMeta.forLading(v.lading_id);
+                const page = v.page?.number;
+                seen.add(cargoId);
+                parts.push([...f, (amounts.get(f[itemId]) || []).join('; '), goodsMatch(f[concept], f[groups]), info?.unit, info?.dateBasis,
+                    v.text, page && page < 2000 ? page : ''].map(_csvCell).join(',')
+                    + ',' + context.get(cargoId));
+            });
+
+        const missing = [...wanted.keys()].filter(id => !context.has(id)).length;
+        const rows = parts.length - 1;
+        if (rows) {
+            const blob = new Blob(['﻿', ...parts.map((p, i) => (i ? '\r\n' : '') + p)],
+                {type: 'text/csv;charset=utf-8;'});
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'LCA_goods.csv';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(url), 60000);
+        }
+        const notes = [`Goods table: ${rows.toLocaleString()} rows from ${seen.size.toLocaleString()} cargos.`];
+        const bare = wanted.size - seen.size - missing;
+        if (bare > 0) notes.push(`${bare.toLocaleString()} matching cargos name no goods and have no row.`);
+        if (missing) notes.push(`${missing.toLocaleString()} cargos are not in the published tables.`);
+        if (build.data_version && db.verno && build.data_version !== db.verno) {
+            notes.push(`Note: the tables are data version ${build.data_version} and this page holds `
+                + `version ${db.verno}; reload the page and export again.`);
+        }
+        _exportStatus(notes.join(' '), missing ? 0 : 12000);
+    } catch (e) {
+        console.error('goods table:', e);
+        _exportStatus(`Goods table failed: ${e.message}`, 0);
+    } finally {
+        goodsExportRunning = false;
+    }
 }
 
 // --------------------------------------------------------------------------

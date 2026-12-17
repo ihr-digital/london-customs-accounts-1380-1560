@@ -1,0 +1,189 @@
+/* analysis.css -- the Analysis tab (js/analysis*.js). Chart marks carry their own
+   presentation attributes, so that SVG and PNG downloads look like the screen. */
+
+#analysisPane {
+    --an-border: #e2e0da;
+}
+
+#anFilterNote, .an-how, .an-notes p, .an-empty {
+    font-size: 0.85rem;
+    color: #55524d;
+    margin-bottom: 0.35rem;
+}
+
+#anStatus {
+    padding: 0.5rem 0;
+    color: var(--bs-primary);
+}
+
+#anStatus.an-error {
+    color: var(--bs-danger);
+}
+
+#anBody.an-stale {
+    opacity: 0.45;
+}
+
+.an-tiles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+}
+
+.an-figure {
+    font-size: 1.9rem;
+    font-weight: 600;
+    color: #191919;
+}
+
+.an-types {
+    max-width: 38rem;
+    font-size: 0.85rem;
+}
+
+.an-types td, .an-types th:not(:first-child) {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+/* the one row of controls above the charts */
+#anControls {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: #fff;
+    border-bottom: 1px solid var(--an-border);
+    padding: 0.4rem 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    align-items: flex-end;
+}
+
+#anControls[hidden], #anViews[hidden] {
+    display: none;
+}
+
+.an-control {
+    display: flex;
+    flex-direction: column;
+    font-size: 0.75rem;
+    color: #55524d;
+    max-width: 100%;
+}
+
+.an-nav {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.an-nav .btn {
+    padding: 0.1rem 0.4rem;
+    font-size: 0.8rem;
+}
+
+.an-card {
+    border: 1px solid var(--an-border);
+    border-radius: 8px;
+    padding: 0.9rem 1rem;
+    margin: 0.9rem 0;
+    background: #fff;
+    scroll-margin-top: 5rem;
+    min-width: 0;
+}
+
+.an-title {
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+}
+
+.an-controls.an-inline, .an-inline {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.35rem 0.6rem;
+    font-size: 0.85rem;
+    margin-bottom: 0.4rem;
+}
+
+.form-check.an-inline {
+    display: block;
+}
+
+.an-chip {
+    border: 1px solid var(--an-border);
+    padding: 0 0.45rem;
+}
+
+.an-chart {
+    width: 100%;
+    margin: 0.35rem 0;
+}
+
+.an-chart svg {
+    display: block;
+}
+
+.an-plot:focus {
+    outline: none;
+}
+
+.an-plot:focus-visible {
+    outline: 2px solid var(--bs-primary);
+}
+
+.an-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+}
+
+.an-table {
+    max-height: 22rem;
+    overflow: auto;
+    margin-top: 0.5rem;
+    font-size: 0.8rem;
+}
+
+.an-list {
+    font-size: 0.85rem;
+}
+
+.an-list ul {
+    columns: 18rem;
+    padding-left: 1.1rem;
+}
+
+.an-tip {
+    position: fixed;
+    z-index: 2000;
+    background: #fff;
+    color: #191919;
+    border: 1px solid #bbb;
+    border-radius: 5px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+    padding: 0.35rem 0.55rem;
+    font-size: 0.8rem;
+    line-height: 1.35;
+    max-width: min(22rem, 92vw);
+    pointer-events: none;
+}
+
+@media (max-width: 576px) {
+    .an-card {
+        padding: 0.6rem 0.5rem;
+    }
+
+    #anControls {
+        position: static;
+    }
+
+    #viewTabs .nav-link {
+        padding-left: 0.5rem;
+        padding-right: 0.5rem;
+    }
+}
+
+.an-example { margin: 0 0 1rem; padding: 0.6rem 0.9rem; border-left: 4px solid #b7791f; background: #fdf6e3; }
+.an-example-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-top: 0.4rem; }

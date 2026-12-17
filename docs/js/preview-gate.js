@@ -2,10 +2,9 @@
 // Preview gate.
 //
 // The site is public so that the advisory board and collaborators can assess
-// it, and it carries transcriptions and derived data whose rights are not yet
-// settled. Anyone arriving should be told that before they read, quote or
-// redistribute any of it -- so the gate blocks the page until it is
-// acknowledged, rather than sitting in a banner that scrolls away.
+// it. Anyone arriving should be told that it is work in progress, and what they
+// may reuse, before they read or quote it -- so the gate blocks the page until
+// it is acknowledged, rather than sitting in a banner that scrolls away.
 //
 // It does not block the load. The scripts behind it keep running, so the data
 // is ready by the time the gate is dismissed.
@@ -14,7 +13,7 @@
 // terms and everyone is asked again, which is the point of versioning it.
 // ---------------------------------------------------------------------------
 (function () {
-  const VERSION = '2026-09-11';
+  const VERSION = '2026-12-03';
   const KEY = 'lca_preview_ack_' + VERSION;
 
   try {
@@ -40,6 +39,7 @@
     padding:.7rem .9rem;margin:0 0 1rem;font-size:.92rem}
   .pg-terms ul{margin:.4rem 0 0;padding-left:1.1rem}
   .pg-terms li{margin:.2rem 0}
+  .pg-terms a{color:inherit;text-decoration:underline}
   .pg-actions{display:flex;justify-content:flex-end;align-items:center;gap:1rem;
     margin-top:1.1rem;flex-wrap:wrap}
   .pg-load{color:#6b6560;font-size:.82rem;margin-right:auto}
@@ -65,22 +65,28 @@
     veil.setAttribute('aria-labelledby', 'pg-title');
     veil.innerHTML = `
       <div class="pg-box">
-        <p class="pg-sub">Preview &mdash; not for redistribution</p>
+        <p class="pg-sub">Preview &mdash; work in progress</p>
         <h2 id="pg-title">London Customs Accounts, 1380&ndash;1560</h2>
         <p>This site is published so that the project's advisory board and
            collaborators can assess the data and the methods behind it. It is
            work in progress, and some of what you will see is known to be
            wrong.</p>
         <div class="pg-terms">
-          <strong>The rights in this material are not yet settled.</strong>
+          <strong>What you may reuse</strong>
           <ul>
-            <li>The site code is MIT, and data authored by the project is
-                CC&nbsp;BY&nbsp;4.0.</li>
-            <li>Everything deriving from earlier editions and reference works
-                &mdash; which is most of what is here &mdash; carries
-                <em>no permission for reuse</em> until one is stated.</li>
-            <li>Please do not redistribute, mirror, or cite this data while that
-                remains the case.</li>
+            <li>Stuart Jenks&rsquo;s transcriptions, the data derived from them,
+                and data authored by the project:
+                <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC&nbsp;BY&nbsp;4.0</a>.
+                Please credit: &ldquo;Derived from Stuart Jenks&rsquo;s
+                transcriptions of the London customs accounts and the Tudor books
+                of rates.&rdquo;</li>
+            <li>The site code: MIT.</li>
+            <li>Material from other editions and reference works, such as
+                quoted dictionary definitions, is <em>not yet cleared</em>:
+                no permission to reuse it is given or implied.</li>
+            <li>To cite the dataset:
+                <a href="https://doi.org/10.5281/zenodo.22709785" target="_blank" rel="noopener">doi:10.5281/zenodo.22709785</a>.
+                Check anything important against the source.</li>
           </ul>
         </div>
         <p>Persistent identifiers already published will continue to resolve,
@@ -101,7 +107,12 @@
 
     // A gate that Tab can escape is not a gate: keep focus inside it.
     veil.addEventListener('keydown', e => {
-      if (e.key === 'Tab') { e.preventDefault(); btn.focus(); }
+      if (e.key === 'Tab') {
+        e.preventDefault();
+        const stops = Array.from(veil.querySelectorAll('a[href], button'));
+        const at = stops.indexOf(document.activeElement);
+        stops[(at + (e.shiftKey ? stops.length - 1 : 1)) % stops.length].focus();
+      }
       if (e.key === 'Escape') e.preventDefault();   // acknowledgement, not a dismissal
     });
 

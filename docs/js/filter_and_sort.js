@@ -125,6 +125,28 @@ function collectNegated(ast, out = []) {
     return out;
 }
 
+// Who wants to know what the table is showing: the map (map.js) and the Analysis tab
+// (analysis.js). Each listener is told after every render; one that registers late is
+// told the current list at once. A listener that throws does not stop the others.
+const tableFilterListeners = [];
+let lastFilteredLadings = null;
+
+window.mlcaOnTableFiltered = function (listener) {
+    tableFilterListeners.push(listener);
+    if (lastFilteredLadings) listener(lastFilteredLadings);
+};
+
+function notifyTableFiltered(ladings) {
+    lastFilteredLadings = ladings;
+    for (const listener of tableFilterListeners) {
+        try {
+            listener(ladings);
+        } catch (error) {
+            console.error("A table-filter listener failed:", error);
+        }
+    }
+}
+
 // Declare a variable outside the function to hold the *current* AbortController.
 // This allows subsequent calls to `applyFilters` to abort previous ones.
 let currentFilterAbortController = null;
@@ -424,12 +446,9 @@ async function applyFilters() {
         renderTable(finalFilteredLadings, undatedHeldBack);
         $('#exportButtons i.fa-file-code').parent('span').data('data-export', finalFilteredLadings);
 
-        // Tell the map what the table is showing. It decides for itself whether
-        // to act on it -- filter mode is a switch on the map, off by default --
-        // and it copes with being told before it exists.
-        if (typeof window.mlcaTableFiltered === 'function') {
-            window.mlcaTableFiltered(finalFilteredLadings);
-        }
+        // Tell the map and the Analysis tab what the table is showing. Each decides
+        // for itself whether to act on it (on the map, filter mode is off by default).
+        notifyTableFiltered(finalFilteredLadings);
 
         if (!isLadingIdSearch) {
             $(".lading-text").each(function () {
@@ -584,7 +603,12 @@ function updateURLFromFilterState() {
         params.set("mode", filterState.annotationMode);
     }
     if (filterState.personFilter && filterState.personFilter.length > 0) {
-        params.set("persons", filterState.personFilter.map(p => p.pid).join(","));
+        // A very large group would make an address the server refuses on reload: name
+        // it instead (people_sets.js). Such a link works in this browser only.
+        const set = filterState.personFilter.length > 300
+            ? PeopleSets.save({source: "table", people: filterState.personFilter}) : null;
+        if (set) params.set("set", set.id);
+        else params.set("persons", filterState.personFilter.map(p => p.pid).join(","));
     }
     // Group names contain commas, so join with "~" (never present in a name).
     if (filterState.groupFilter && filterState.groupFilter.length > 0) {
@@ -630,7 +654,7 @@ function loadFilterStateFromURL() {
     // old form of this guard (`!showImports && !showExports && ...`) could never hold:
     // it always returned true, the localStorage branch of loadFilterState was dead
     // code, and nothing ever seeded visibleTypes on a first visit (#39).
-    const KEYS = ["types", "in", "out", "range", "sort", "q", "mode", "persons",
+    const KEYS = ["types", "in", "out", "range", "sort", "q", "mode", "persons", "set",
                   "groups", "gmode", "terms", "tmode"];
     if (!KEYS.some(k => params.has(k))) {
         return false;
@@ -672,6 +696,12 @@ function loadFilterStateFromURL() {
         // We seed with pid-only entries; hydratePersonFilterLabels() upgrades them.
         const pids = persons.split(",").filter(Boolean);
         filterState.personFilter = pids.map(pid => ({pid, label: `pid:${pid}`}));
+    }
+    // a saved group of people (people_sets.js), e.g. sent here from the network page
+    if (params.has("set")) {
+        const set = PeopleSets.get(params.get("set"));
+        if (set) filterState.personFilter = set.people.map(p => ({pid: String(p.pid), label: p.label}));
+        else window.peopleSetMissing = true;
     }
     if (groups) {
         filterState.groupFilter = groups.split("~").filter(Boolean);

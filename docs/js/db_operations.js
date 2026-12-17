@@ -1241,6 +1241,40 @@ db.version(129).stores({
     }
 });
 
+// Version 130 -- goods for cargos that had none: wool implied by sacks and cloves, and
+// cheeses, pots, paper and others that had been read as measures or not at all.
+db.version(130).stores({
+    ladings: "lading_id, customs_year, volume, primary_date, text, customs_type",
+    cargos: "++id, lading_id, cargo",
+    ladingText: "lading_id",
+    provenance: "lading_id"
+}).upgrade(async (trans) => {
+    console.warn("DB v130 — clearing ladings and cargos: goods for cargos that had none");
+    try {
+        await trans.table("ladings").clear();
+        await trans.table("cargos").clear();
+    } catch (error) {
+        console.error("Error clearing data on v130 upgrade:", error);
+    }
+});
+
+// Version 131 -- Eliot's goods review and issue #52: cloth understood from place names and
+// "sine grano", sundry merchandise, tar for "terre", eastern wool that had been ostrich.
+db.version(131).stores({
+    ladings: "lading_id, customs_year, volume, primary_date, text, customs_type",
+    cargos: "++id, lading_id, cargo",
+    ladingText: "lading_id",
+    provenance: "lading_id"
+}).upgrade(async (trans) => {
+    console.warn("DB v131 — clearing ladings and cargos: historians' review of goods");
+    try {
+        await trans.table("ladings").clear();
+        await trans.table("cargos").clear();
+    } catch (error) {
+        console.error("Error clearing data on v131 upgrade:", error);
+    }
+});
+
 async function checkDbHealth() {
     try {
         // Quick probe: can we query the ladings table?

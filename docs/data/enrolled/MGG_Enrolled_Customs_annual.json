@@ -1,0 +1,2401 @@
+{
+ "source": "docs/data/enrolled/MGG_Enrolled_Customs.xlsx, compiled by Maria Grove-Gordillo",
+ "built_by": "python3 -m process.enrolled_series --write",
+ "years_run_from": "Michaelmas (29 September) of `year`",
+ "about": "Enrolled customs figures for exports of cloth and wool, as compiled: null is a blank cell (no figure), never zero. Notes are the compiler's cell comments: for a commodity, about the year's account (its dates, or 'No account'); for a series key, about that figure.",
+ "series": [
+  {
+   "key": "cloth_denizen",
+   "commodity": "cloth",
+   "unit": "cloths",
+   "label": "Denizen",
+   "source_label": "Indigenous"
+  },
+  {
+   "key": "cloth_hanse",
+   "commodity": "cloth",
+   "unit": "cloths",
+   "label": "Hanse",
+   "source_label": "Hanse"
+  },
+  {
+   "key": "cloth_alien",
+   "commodity": "cloth",
+   "unit": "cloths",
+   "label": "Alien",
+   "source_label": "Alien"
+  },
+  {
+   "key": "wool_denizen",
+   "commodity": "wool",
+   "unit": "sacks",
+   "label": "Denizen",
+   "source_label": "Denizen"
+  },
+  {
+   "key": "wool_alien",
+   "commodity": "wool",
+   "unit": "sacks",
+   "label": "Alien",
+   "source_label": "Alien"
+  }
+ ],
+ "years": [
+  {
+   "year": 1380,
+   "values": {
+    "cloth_denizen": null,
+    "cloth_hanse": 405,
+    "cloth_alien": null,
+    "wool_denizen": 7812,
+    "wool_alien": 1320
+   },
+   "notes": {
+    "cloth": "£65. 16s. 4 3/4 d. custom due from Denizens and Other Aliens on cloth imported and exported. Also £163. 8s. 7 3/4 d. due from Denizens and Other Aliens on woollen cloth and worsteds exported (p. 81)"
+   }
+  },
+  {
+   "year": 1381,
+   "values": {
+    "cloth_denizen": null,
+    "cloth_hanse": 802,
+    "cloth_alien": null,
+    "wool_denizen": 9838,
+    "wool_alien": 798
+   },
+   "notes": {
+    "cloth": "£260. 10s. 3 1/4d. Custom due from Denizens and Other Aliens on cloth exported (p. 81)"
+   }
+  },
+  {
+   "year": 1382,
+   "values": {
+    "cloth_denizen": null,
+    "cloth_hanse": 792,
+    "cloth_alien": null,
+    "wool_denizen": 4825,
+    "wool_alien": 749
+   },
+   "notes": {
+    "cloth": "£218. 7s. 10 1/2 d. due From Denizens and Other Aliens on woollen cloth and worsteds exported (p. 81)"
+   }
+  },
+  {
+   "year": 1383,
+   "values": {
+    "cloth_denizen": null,
+    "cloth_hanse": 770,
+    "cloth_alien": null,
+    "wool_denizen": 7758,
+    "wool_alien": 1381
+   },
+   "notes": {
+    "cloth": "To 3.7.1384. The 770 are Hanse out and Other Aliens in. Also £181. 15s. 8d. Custom due from Denizens and Other Aliens on woollen cloth and worsteds exported (p. 82)"
+   }
+  },
+  {
+   "year": 1384,
+   "values": {
+    "cloth_denizen": 3620,
+    "cloth_hanse": 1040,
+    "cloth_alien": 1611,
+    "wool_denizen": 5210,
+    "wool_alien": 829
+   },
+   "notes": {
+    "cloth": "From 3.7.1384"
+   }
+  },
+  {
+   "year": 1385,
+   "values": {
+    "cloth_denizen": null,
+    "cloth_hanse": 857,
+    "cloth_alien": null,
+    "wool_denizen": 5601,
+    "wool_alien": 1107
+   },
+   "notes": {
+    "cloth": "The 857 are Hanse out Other Aliens in. Also £388. 12s. 11 1/2 d. custom due from Denizens and Other Aliens on woollen cloth and worsteds exported (p. 82)"
+   }
+  },
+  {
+   "year": 1386,
+   "values": {
+    "cloth_denizen": null,
+    "cloth_hanse": 312,
+    "cloth_alien": null,
+    "wool_denizen": 7782,
+    "wool_alien": 1664
+   },
+   "notes": {
+    "cloth": "The 312 are Hanse out and Ohter Aliens in. Also £545. 16s. 9 1/2 d. custom due from Denizens and Other Aliens on woollen cloth and worsteds exported (p. 83)"
+   }
+  },
+  {
+   "year": 1387,
+   "values": {
+    "cloth_denizen": null,
+    "cloth_hanse": 460,
+    "cloth_alien": null,
+    "wool_denizen": 6071,
+    "wool_alien": 1168
+   },
+   "notes": {
+    "cloth": "The 460 are Hanse out and Other Aliens in. Also £434. 8s. 7 3/4d. Custom due from Denizens and Other Aliens on woollen cloth and worsteds exported (p. 83)",
+    "wool": "To 1.11.1388 (CARUS-WILSON, COLEMAN: p. 52)"
+   }
+  },
+  {
+   "year": 1388,
+   "values": {
+    "cloth_denizen": null,
+    "cloth_hanse": 652,
+    "cloth_alien": null,
+    "wool_denizen": 5546,
+    "wool_alien": 1156
+   },
+   "notes": {
+    "cloth": "To 25.5.1389. The 652 are Hanse out and Other Aliens in. Also £47. 12s. 2 1/4 d. due from Denizens and ohter Aliens on kerseys exported. Also Other Aliens exported in kerseys the equivalent of 2,039 1/2 cloths without grain, and Hanseatics the equivalent of 1,240 cloths without grain. See p. 14. £15. 10s. 11d. custom due from Denizens and Other Aliens on woollen cloth and worsteds exported (p. 83)",
+    "wool": "1.11.1388-1.11.1389 (CARUS-WILSON, COLEMAN: p. 52)"
+   }
+  },
+  {
+   "year": 1389,
+   "values": {
+    "cloth_denizen": null,
+    "cloth_hanse": 1639,
+    "cloth_alien": null,
+    "wool_denizen": 8121,
+    "wool_alien": 1999
+   },
+   "notes": {
+    "cloth": "From 25.5.1389. The 1639 are Hanse out and Other Aliens in. Also £676. 17s. 1 3/4 d. custom due from Denizens and ohter Aliens on woollen cloth and worsteds exported. Also £51. 4s. 3 1/4 d. due from Denizens on kerseys exported; kerseys to the equivalent of 21 cloths without grain exported by Other Aliens, and to the equivalent of 1275 cloths without grain by Hanseatics. All kersey figures to 2.2.1390 only, after which they were not customed (p. 84)",
+    "wool": "1.11.1389-30.11.1390 (CARUS-WILSON, COLEMAN: p. 53)"
+   }
+  },
+  {
+   "year": 1390,
+   "values": {
+    "cloth_denizen": null,
+    "cloth_hanse": 1580,
+    "cloth_alien": null,
+    "wool_denizen": null,
+    "wool_alien": 4683
+   },
+   "notes": {
+    "cloth": "The 1581 are Hanse out and Other Aliens in. Also £465. 19s. 5 1/2d. Custom due from Denizens and Other Aliens on wollen cloth and worsteds exported. Kerseys customed from 12.11. 1390, after which kerseys to the equivalent of 2826 cloths without grain were exported by Denizens and Aliens (?incl. Hanse). See p. 35, v. (p. 84)",
+    "wool": "30.11.1390-8.12.1391 (CARUS-WILSON, COLEMAN: p. 53)"
+   }
+  },
+  {
+   "year": 1391,
+   "values": {
+    "cloth_denizen": null,
+    "cloth_hanse": 4095,
+    "cloth_alien": null,
+    "wool_denizen": 3182,
+    "wool_alien": null
+   },
+   "notes": {
+    "cloth": "To 8.9. 1392. £721. 17s. 4d. Custom due from Denizens and Other Aliens on woollen cloth and worsteds exported. The 4095 are Hanse out and Other Aliens in (p. 84)",
+    "wool": "8.12.1391-23.7.1392 (CARUS-WILSON, COLEMAN: p. 53)"
+   }
+  },
+  {
+   "year": 1392,
+   "values": {
+    "cloth_denizen": null,
+    "cloth_hanse": 5539,
+    "cloth_alien": null,
+    "wool_denizen": 5822,
+    "wool_alien": 2580
+   },
+   "notes": {
+    "cloth": "From 8.8.1392. £1202. 19s. 6d. Custom due from Denizens and Other Aliens on woollen cloth and worsteds exported (p. 85)",
+    "wool": "From 23.7.1392 (CARUS-WILSON, COLEMAN: p. 53)"
+   }
+  },
+  {
+   "year": 1393,
+   "values": {
+    "cloth_denizen": null,
+    "cloth_hanse": 3485,
+    "cloth_alien": null,
+    "wool_denizen": 4650,
+    "wool_alien": 1531
+   },
+   "notes": {
+    "cloth": "£1019. 1s. 0 3/4d. Custom due from Denizens and Other Aliens on woollen cloth and worsteds exported (p. 85)"
+   }
+  },
+  {
+   "year": 1394,
+   "values": {
+    "cloth_denizen": null,
+    "cloth_hanse": 4141,
+    "cloth_alien": null,
+    "wool_denizen": 5014,
+    "wool_alien": 1290
+   },
+   "notes": {
+    "cloth": "The 4141 are Hanse out and Other Aliens in. Also £1173. 12s. 1 3/4d. Custom due from Denizens and Other Aliens on woollen cloth and worsteds exported (p. 85)"
+   }
+  },
+  {
+   "year": 1395,
+   "values": {
+    "cloth_denizen": null,
+    "cloth_hanse": null,
+    "cloth_alien": null,
+    "wool_denizen": 4108,
+    "wool_alien": 928
+   },
+   "notes": {
+    "cloth": "No account (p. 86)"
+   }
+  },
+  {
+   "year": 1396,
+   "values": {
+    "cloth_denizen": null,
+    "cloth_hanse": 1640,
+    "cloth_alien": null,
+    "wool_denizen": 4974,
+    "wool_alien": 1251
+   },
+   "notes": {
+    "cloth": "From 10.12.1396. The 1640 are Hanse out and Other Aliens in. Also £846. 10s. 6d. Custom due from Denizens and Other Aliens on woollen cloth and worsted exported (p. 86)"
+   }
+  },
+  {
+   "year": 1397,
+   "values": {
+    "cloth_denizen": null,
+    "cloth_hanse": 1824,
+    "cloth_alien": null,
+    "wool_denizen": 4308,
+    "wool_alien": 784
+   },
+   "notes": {
+    "cloth": "The 1824 are Hanse out and Other Aliens in. Also £1179. 1s. 4 3/4d. Custom due from Denizens and Other Aliens on woollen cloth and worsteds exported (p. 86)"
+   }
+  },
+  {
+   "year": 1398,
+   "values": {
+    "cloth_denizen": null,
+    "cloth_hanse": 3112,
+    "cloth_alien": null,
+    "wool_denizen": 5611,
+    "wool_alien": 524
+   },
+   "notes": {
+    "cloth": "To 6.10.1399. The 3112 are Hanse out and Other Aliens in. Also £879. 7s. 5 1/4 d. custom due from Denizens and Other Aliens on woollen cloth and worsteds exported (p. 87)",
+    "wool": "To 12.10.1399 (CARUS-WILSON, COLEMAN: p. 54)"
+   }
+  },
+  {
+   "year": 1399,
+   "values": {
+    "cloth_denizen": null,
+    "cloth_hanse": 3359,
+    "cloth_alien": null,
+    "wool_denizen": 4795,
+    "wool_alien": 410
+   },
+   "notes": {
+    "cloth": "From 6.10.1399. £1008. 16d. 7d. Due from Denizens and Other Aliens on woollen cloth and worsteds exported (p. 87)",
+    "wool": "From 12.10.1399 (CARUS-WILSON, COLEMAN: p. 55)"
+   }
+  },
+  {
+   "year": 1400,
+   "values": {
+    "cloth_denizen": null,
+    "cloth_hanse": 3407,
+    "cloth_alien": null,
+    "wool_denizen": 4859,
+    "wool_alien": 586
+   },
+   "notes": {
+    "cloth": "£875. 18s. 10 3/4 d. custom due from Denizens and Other Aliens on woollen cloth and worsteds exported (p. 87)",
+    "wool": "To 6.10.1401 (CARUS-WILSON, COLEMAN: p. 55)"
+   }
+  },
+  {
+   "year": 1401,
+   "values": {
+    "cloth_denizen": 8021,
+    "cloth_hanse": 3524,
+    "cloth_alien": 5740,
+    "wool_denizen": 3942,
+    "wool_alien": 257
+   },
+   "notes": {
+    "cloth": "Figures are from 25.10.1401 only. From 17.10.1401 to 21.9.1402. Denizen and other Other Alien merchants paid £16. 9s. 2d. Custom on cloth (p. 88)"
+   }
+  },
+  {
+   "year": 1402,
+   "values": {
+    "cloth_denizen": 6892,
+    "cloth_hanse": 3866,
+    "cloth_alien": 427,
+    "wool_denizen": 2896,
+    "wool_alien": 54
+   },
+   "notes": {}
+  },
+  {
+   "year": 1403,
+   "values": {
+    "cloth_denizen": 7090,
+    "cloth_hanse": 3672,
+    "cloth_alien": 6516,
+    "wool_denizen": 3531,
+    "wool_alien": 217
+   },
+   "notes": {}
+  },
+  {
+   "year": 1404,
+   "values": {
+    "cloth_denizen": 5710,
+    "cloth_hanse": 1643,
+    "cloth_alien": 248,
+    "wool_denizen": 2685,
+    "wool_alien": 5
+   },
+   "notes": {}
+  },
+  {
+   "year": 1405,
+   "values": {
+    "cloth_denizen": 7676,
+    "cloth_hanse": 3130,
+    "cloth_alien": 5246,
+    "wool_denizen": 5460,
+    "wool_alien": 429
+   },
+   "notes": {}
+  },
+  {
+   "year": 1406,
+   "values": {
+    "cloth_denizen": 4065,
+    "cloth_hanse": 5104,
+    "cloth_alien": 5063,
+    "wool_denizen": 2573,
+    "wool_alien": 351
+   },
+   "notes": {}
+  },
+  {
+   "year": 1407,
+   "values": {
+    "cloth_denizen": 3738,
+    "cloth_hanse": 3393,
+    "cloth_alien": 442,
+    "wool_denizen": 4910,
+    "wool_alien": 472
+   },
+   "notes": {}
+  },
+  {
+   "year": 1408,
+   "values": {
+    "cloth_denizen": 4555,
+    "cloth_hanse": 2633,
+    "cloth_alien": 7315,
+    "wool_denizen": 5164,
+    "wool_alien": null
+   },
+   "notes": {}
+  },
+  {
+   "year": 1409,
+   "values": {
+    "cloth_denizen": 4413,
+    "cloth_hanse": 2768,
+    "cloth_alien": 11715,
+    "wool_denizen": 4878,
+    "wool_alien": 960
+   },
+   "notes": {}
+  },
+  {
+   "year": 1410,
+   "values": {
+    "cloth_denizen": 3204,
+    "cloth_hanse": 1927,
+    "cloth_alien": 7283,
+    "wool_denizen": 3102,
+    "wool_alien": 626
+   },
+   "notes": {}
+  },
+  {
+   "year": 1411,
+   "values": {
+    "cloth_denizen": 3559,
+    "cloth_hanse": 2480,
+    "cloth_alien": 4287,
+    "wool_denizen": 4264,
+    "wool_alien": 463
+   },
+   "notes": {}
+  },
+  {
+   "year": 1412,
+   "values": {
+    "cloth_denizen": 5523,
+    "cloth_hanse": 2539,
+    "cloth_alien": 10812,
+    "wool_denizen": 5354,
+    "wool_alien": 393
+   },
+   "notes": {
+    "cloth_hanse": "1540 of these are described as imported (in error?) (p. 90)"
+   }
+  },
+  {
+   "year": 1413,
+   "values": {
+    "cloth_denizen": 6214,
+    "cloth_hanse": 3129,
+    "cloth_alien": 987,
+    "wool_denizen": 4957,
+    "wool_alien": 3
+   },
+   "notes": {}
+  },
+  {
+   "year": 1414,
+   "values": {
+    "cloth_denizen": 2974,
+    "cloth_hanse": 2057,
+    "cloth_alien": 15488,
+    "wool_denizen": 4837,
+    "wool_alien": 920
+   },
+   "notes": {}
+  },
+  {
+   "year": 1415,
+   "values": {
+    "cloth_denizen": 3457,
+    "cloth_hanse": 1317,
+    "cloth_alien": 8648,
+    "wool_denizen": 4609,
+    "wool_alien": 281
+   },
+   "notes": {}
+  },
+  {
+   "year": 1416,
+   "values": {
+    "cloth_denizen": 3193,
+    "cloth_hanse": 1828,
+    "cloth_alien": 6270,
+    "wool_denizen": 5330,
+    "wool_alien": 420
+   },
+   "notes": {}
+  },
+  {
+   "year": 1417,
+   "values": {
+    "cloth_denizen": 4040,
+    "cloth_hanse": 2907,
+    "cloth_alien": 3843,
+    "wool_denizen": 5466,
+    "wool_alien": 578
+   },
+   "notes": {}
+  },
+  {
+   "year": 1418,
+   "values": {
+    "cloth_denizen": 3875,
+    "cloth_hanse": 3943,
+    "cloth_alien": 6066,
+    "wool_denizen": 5882,
+    "wool_alien": 221
+   },
+   "notes": {}
+  },
+  {
+   "year": 1419,
+   "values": {
+    "cloth_denizen": 4780,
+    "cloth_hanse": 4314,
+    "cloth_alien": 5008,
+    "wool_denizen": 3817,
+    "wool_alien": 564
+   },
+   "notes": {}
+  },
+  {
+   "year": 1420,
+   "values": {
+    "cloth_denizen": 2716,
+    "cloth_hanse": 4797,
+    "cloth_alien": 1094,
+    "wool_denizen": 4228,
+    "wool_alien": 316
+   },
+   "notes": {}
+  },
+  {
+   "year": 1421,
+   "values": {
+    "cloth_denizen": 3858,
+    "cloth_hanse": 2207,
+    "cloth_alien": 7606,
+    "wool_denizen": 4161,
+    "wool_alien": 14
+   },
+   "notes": {
+    "cloth": "To 31.8.1422 (p. 92)",
+    "wool": "To 31.8.1422 (CARUS-WILSON, COLEMAN: p. 57)"
+   }
+  },
+  {
+   "year": 1422,
+   "values": {
+    "cloth_denizen": 7310,
+    "cloth_hanse": 4866,
+    "cloth_alien": 12923,
+    "wool_denizen": 4944,
+    "wool_alien": 740
+   },
+   "notes": {
+    "cloth": "From 1.9.1422 (p. 92)",
+    "wool": "From 1.9.1422 (CARUS-WILSON, COLEMAN: p. 57)"
+   }
+  },
+  {
+   "year": 1423,
+   "values": {
+    "cloth_denizen": 8224,
+    "cloth_hanse": 3534,
+    "cloth_alien": 2636,
+    "wool_denizen": 5960,
+    "wool_alien": 349
+   },
+   "notes": {}
+  },
+  {
+   "year": 1424,
+   "values": {
+    "cloth_denizen": 8274,
+    "cloth_hanse": 3880,
+    "cloth_alien": 10137,
+    "wool_denizen": 4278,
+    "wool_alien": 779
+   },
+   "notes": {
+    "wool": "To 9.10.1425 (CARUS-WILSON, COLEMAN: p. 58)"
+   }
+  },
+  {
+   "year": 1425,
+   "values": {
+    "cloth_denizen": 4223,
+    "cloth_hanse": 3505,
+    "cloth_alien": 11602,
+    "wool_denizen": 4413,
+    "wool_alien": 577
+   },
+   "notes": {
+    "wool": "9.10.1425-5.11.1426 (CARUS-WILSON, COLEMAN: p. 58)"
+   }
+  },
+  {
+   "year": 1426,
+   "values": {
+    "cloth_denizen": 3849,
+    "cloth_hanse": 3992,
+    "cloth_alien": 7260,
+    "wool_denizen": 5923,
+    "wool_alien": 1081
+   },
+   "notes": {
+    "wool": "5.11.1426-5.11.1427 (CARUS-WILSON, COLEMAN: p. 58)"
+   }
+  },
+  {
+   "year": 1427,
+   "values": {
+    "cloth_denizen": 3635,
+    "cloth_hanse": 5071,
+    "cloth_alien": 8353,
+    "wool_denizen": 5735,
+    "wool_alien": 230
+   },
+   "notes": {
+    "wool": "5.11.1427-24.1.1429 (CARUS-WILSON, COLEMAN: p. 58)"
+   }
+  },
+  {
+   "year": 1428,
+   "values": {
+    "cloth_denizen": 6195,
+    "cloth_hanse": 3757,
+    "cloth_alien": 7382,
+    "wool_denizen": 2180,
+    "wool_alien": 564
+   },
+   "notes": {
+    "wool": "24.1.1429-18.10.1429 (CARUS-WILSON, COLEMAN: p. 58)"
+   }
+  },
+  {
+   "year": 1429,
+   "values": {
+    "cloth_denizen": 6973,
+    "cloth_hanse": 3650,
+    "cloth_alien": 8041,
+    "wool_denizen": 2727,
+    "wool_alien": null
+   },
+   "notes": {
+    "wool": "From 18.10.1429 (CARUS-WILSON, COLEMAN: p. 59)"
+   }
+  },
+  {
+   "year": 1430,
+   "values": {
+    "cloth_denizen": 10530,
+    "cloth_hanse": 2138,
+    "cloth_alien": 5067,
+    "wool_denizen": 4373,
+    "wool_alien": 366
+   },
+   "notes": {
+    "wool": "To 8.12.1431 (CARUS-WILSON, COLEMAN: p. 59)"
+   }
+  },
+  {
+   "year": 1431,
+   "values": {
+    "cloth_denizen": 13334,
+    "cloth_hanse": 2030,
+    "cloth_alien": 953,
+    "wool_denizen": 2541,
+    "wool_alien": null
+   },
+   "notes": {
+    "wool": "From 8.12.1431 (CARUS-WILSON, COLEMAN: p. 59)"
+   }
+  },
+  {
+   "year": 1432,
+   "values": {
+    "cloth_denizen": 12719,
+    "cloth_hanse": 3141,
+    "cloth_alien": 498,
+    "wool_denizen": 3547,
+    "wool_alien": null
+   },
+   "notes": {}
+  },
+  {
+   "year": 1433,
+   "values": {
+    "cloth_denizen": 9890,
+    "cloth_hanse": 3271,
+    "cloth_alien": 4520,
+    "wool_denizen": 411,
+    "wool_alien": 393
+   },
+   "notes": {}
+  },
+  {
+   "year": 1434,
+   "values": {
+    "cloth_denizen": 8699,
+    "cloth_hanse": 4209,
+    "cloth_alien": 4347,
+    "wool_denizen": 4127,
+    "wool_alien": 238
+   },
+   "notes": {}
+  },
+  {
+   "year": 1435,
+   "values": {
+    "cloth_denizen": 2084,
+    "cloth_hanse": 1905,
+    "cloth_alien": 4555,
+    "wool_denizen": 1568,
+    "wool_alien": 325
+   },
+   "notes": {}
+  },
+  {
+   "year": 1436,
+   "values": {
+    "cloth_denizen": 3449,
+    "cloth_hanse": 5558,
+    "cloth_alien": 5563,
+    "wool_denizen": null,
+    "wool_alien": 526
+   },
+   "notes": {}
+  },
+  {
+   "year": 1437,
+   "values": {
+    "cloth_denizen": 8879,
+    "cloth_hanse": 6158,
+    "cloth_alien": 4593,
+    "wool_denizen": 127,
+    "wool_alien": 709
+   },
+   "notes": {}
+  },
+  {
+   "year": 1438,
+   "values": {
+    "cloth_denizen": 8848,
+    "cloth_hanse": 5844,
+    "cloth_alien": 9148,
+    "wool_denizen": 322,
+    "wool_alien": 342
+   },
+   "notes": {}
+  },
+  {
+   "year": 1439,
+   "values": {
+    "cloth_denizen": 9165,
+    "cloth_hanse": 5715,
+    "cloth_alien": 9157,
+    "wool_denizen": 4309,
+    "wool_alien": 452
+   },
+   "notes": {}
+  },
+  {
+   "year": 1440,
+   "values": {
+    "cloth_denizen": 8412,
+    "cloth_hanse": 6883,
+    "cloth_alien": 7692,
+    "wool_denizen": 1915,
+    "wool_alien": 412
+   },
+   "notes": {}
+  },
+  {
+   "year": 1441,
+   "values": {
+    "cloth_denizen": 9881,
+    "cloth_hanse": 9235,
+    "cloth_alien": 8038,
+    "wool_denizen": 99,
+    "wool_alien": 527
+   },
+   "notes": {
+    "wool": "To 22.11.1442 (CARUS-WILSON, COLEMAN: p. 60)"
+   }
+  },
+  {
+   "year": 1442,
+   "values": {
+    "cloth_denizen": 10794,
+    "cloth_hanse": 8961,
+    "cloth_alien": 5061,
+    "wool_denizen": 2747,
+    "wool_alien": 849
+   },
+   "notes": {
+    "wool": "22.11.1442-8.7.1443 (CARUS-WILSON, COLEMAN: p. 60)"
+   }
+  },
+  {
+   "year": 1443,
+   "values": {
+    "cloth_denizen": 8129,
+    "cloth_hanse": 6866,
+    "cloth_alien": 6842,
+    "wool_denizen": 3191,
+    "wool_alien": 832
+   },
+   "notes": {
+    "wool": "From 8.7.1443 (CARUS-WILSON, COLEMAN: p. 60)"
+   }
+  },
+  {
+   "year": 1444,
+   "values": {
+    "cloth_denizen": 13140,
+    "cloth_hanse": 7211,
+    "cloth_alien": 2544,
+    "wool_denizen": 184,
+    "wool_alien": 305
+   },
+   "notes": {}
+  },
+  {
+   "year": 1445,
+   "values": {
+    "cloth_denizen": 6847,
+    "cloth_hanse": 7850,
+    "cloth_alien": 1389,
+    "wool_denizen": 5541,
+    "wool_alien": 203
+   },
+   "notes": {}
+  },
+  {
+   "year": 1446,
+   "values": {
+    "cloth_denizen": 7827,
+    "cloth_hanse": 6531,
+    "cloth_alien": 4165,
+    "wool_denizen": 258,
+    "wool_alien": 475
+   },
+   "notes": {
+    "cloth": "To 21.7.1447 (p. 96)",
+    "wool": "To 3.7.1447 (CARUS-WILSON, COLEMAN: p. 61)"
+   }
+  },
+  {
+   "year": 1447,
+   "values": {
+    "cloth_denizen": 4413,
+    "cloth_hanse": 6785,
+    "cloth_alien": 1447,
+    "wool_denizen": 3465,
+    "wool_alien": 302
+   },
+   "notes": {
+    "cloth": "21.7.1447-21.7.1448 (p. 96)",
+    "wool": "3.7.1447-1.1.1449 (CARUS-WILSON, COLEMAN: p. 61)"
+   }
+  },
+  {
+   "year": 1448,
+   "values": {
+    "cloth_denizen": 8444,
+    "cloth_hanse": 4761,
+    "cloth_alien": 3661,
+    "wool_denizen": 590,
+    "wool_alien": 144
+   },
+   "notes": {
+    "cloth": "21.7.1448-10.3.1450 (p. 96)",
+    "wool": "From 1.1.1449 (CARUS-WILSON, COLEMAN: p. 61)"
+   }
+  },
+  {
+   "year": 1449,
+   "values": {
+    "cloth_denizen": 4249,
+    "cloth_hanse": 2658,
+    "cloth_alien": 100,
+    "wool_denizen": 5331,
+    "wool_alien": null
+   },
+   "notes": {
+    "cloth": "From 10.3.1450 (p. 97)",
+    "wool": "To 20.12.1450 (CARUS-WILSON, COLEMAN: p. 62)"
+   }
+  },
+  {
+   "year": 1450,
+   "values": {
+    "cloth_denizen": 8048,
+    "cloth_hanse": 6938,
+    "cloth_alien": 2501,
+    "wool_denizen": 2703,
+    "wool_alien": 377
+   },
+   "notes": {
+    "wool": "20.12.1450-16.5.1452 (CARUS-WILSON, COLEMAN: p. 62)"
+   }
+  },
+  {
+   "year": 1451,
+   "values": {
+    "cloth_denizen": 3519,
+    "cloth_hanse": 2972,
+    "cloth_alien": 42,
+    "wool_denizen": 2381,
+    "wool_alien": null
+   },
+   "notes": {
+    "cloth": "To 6.5.1452 (p. 97)",
+    "wool": "16.5.1452-27.10.1452 (CARUS-WILSON, COLEMAN: p. 62)"
+   }
+  },
+  {
+   "year": 1452,
+   "values": {
+    "cloth_denizen": 16132,
+    "cloth_hanse": 9191,
+    "cloth_alien": 1616,
+    "wool_denizen": 1873,
+    "wool_alien": null
+   },
+   "notes": {
+    "cloth": "From 6.5.1452 (p. 98)",
+    "wool": "27.10.1452-3.4.1453 (CARUS-WILSON, COLEMAN: p. 62)"
+   }
+  },
+  {
+   "year": 1453,
+   "values": {
+    "cloth_denizen": 4113,
+    "cloth_hanse": 7136,
+    "cloth_alien": 512,
+    "wool_denizen": 3010,
+    "wool_alien": 287
+   },
+   "notes": {
+    "wool": "3.4.1453-2.10.1454 (CARUS-WILSON, COLEMAN: p. 62)"
+   }
+  },
+  {
+   "year": 1454,
+   "values": {
+    "cloth_denizen": 8159,
+    "cloth_hanse": 5236,
+    "cloth_alien": 849,
+    "wool_denizen": 939,
+    "wool_alien": null
+   },
+   "notes": {
+    "cloth": "To 8.6.1455 (p. 98)",
+    "wool": "2.10.1454-30.3.1455 (CARUS-WILSON, COLEMAN: p. 63)"
+   }
+  },
+  {
+   "year": 1455,
+   "values": {
+    "cloth_denizen": 10848,
+    "cloth_hanse": 10078,
+    "cloth_alien": 1808,
+    "wool_denizen": 6442,
+    "wool_alien": 1670
+   },
+   "notes": {
+    "cloth": "8.6.1455-22.10.1456 (p. 99)",
+    "wool": "30.3.1455-8.11.1456 (CARUS-WILSON, COLEMAN: p. 63)"
+   }
+  },
+  {
+   "year": 1456,
+   "values": {
+    "cloth_denizen": 4983,
+    "cloth_hanse": 5996,
+    "cloth_alien": 626,
+    "wool_denizen": 1640,
+    "wool_alien": 1689
+   },
+   "notes": {
+    "cloth": "From 22.10.1456 (p. 99)",
+    "wool": "8.11.1456-8.11.1457 (CARUS-WILSON, COLEMAN: p. 63)"
+   }
+  },
+  {
+   "year": 1457,
+   "values": {
+    "cloth_denizen": 9887,
+    "cloth_hanse": 9210,
+    "cloth_alien": 533,
+    "wool_denizen": 3750,
+    "wool_alien": 171
+   },
+   "notes": {
+    "cloth": "To 2.9.1458 (p. 99)",
+    "wool": "8.11.1457-16.1.1459 (CARUS-WILSON, COLEMAN: p. 63)"
+   }
+  },
+  {
+   "year": 1458,
+   "values": {
+    "cloth_denizen": 10738,
+    "cloth_hanse": 9033,
+    "cloth_alien": 462,
+    "wool_denizen": 3506,
+    "wool_alien": 801
+   },
+   "notes": {
+    "cloth": "From 2.9.1458 (p. 100)",
+    "wool": "29 (sic).1.1459-6.8.1460 (CARUS-WILSON, COLEMAN: p. 63)"
+   }
+  },
+  {
+   "year": 1459,
+   "values": {
+    "cloth_denizen": 3999,
+    "cloth_hanse": 4985,
+    "cloth_alien": 289,
+    "wool_denizen": 1249,
+    "wool_alien": null
+   },
+   "notes": {
+    "cloth": "To 31.7.1460 (p. 100)",
+    "wool": "6.8.1460-3.3.1461 (CARUS-WILSON, COLEMAN: p. 64)"
+   }
+  },
+  {
+   "year": 1460,
+   "values": {
+    "cloth_denizen": 7962,
+    "cloth_hanse": 8316,
+    "cloth_alien": 994,
+    "wool_denizen": 2572,
+    "wool_alien": 273
+   },
+   "notes": {
+    "cloth": "From 31.7.1460 (p. 100)",
+    "wool": "3.3.1461-1.8.1461 (CARUS-WILSON, COLEMAN: p. 64)"
+   }
+  },
+  {
+   "year": 1461,
+   "values": {
+    "cloth_denizen": 13553,
+    "cloth_hanse": 9050,
+    "cloth_alien": 803,
+    "wool_denizen": 708,
+    "wool_alien": 695
+   },
+   "notes": {
+    "cloth": "To 16.10.1462 (p. 101)",
+    "wool": "From 1.8.1461 (CARUS-WILSON, COLEMAN: p. 64)"
+   }
+  },
+  {
+   "year": 1462,
+   "values": {
+    "cloth_denizen": 9300,
+    "cloth_hanse": 4273,
+    "cloth_alien": 452,
+    "wool_denizen": 1021,
+    "wool_alien": 93
+   },
+   "notes": {
+    "cloth": "From 16.10.1462 (p. 101)",
+    "wool": "To 16.7.1463 (CARUS-WILSON, COLEMAN: p. 64)"
+   }
+  },
+  {
+   "year": 1463,
+   "values": {
+    "cloth_denizen": 14394,
+    "cloth_hanse": 8734,
+    "cloth_alien": 223,
+    "wool_denizen": 3433,
+    "wool_alien": null
+   },
+   "notes": {
+    "cloth": "To 5.12.1464 (p. 101)",
+    "wool": "16.7.1463-23.7.1464 (CARUS-WILSON, COLEMAN: p. 64)"
+   }
+  },
+  {
+   "year": 1464,
+   "values": {
+    "cloth_denizen": 775,
+    "cloth_hanse": 2850,
+    "cloth_alien": 1012,
+    "wool_denizen": 2856,
+    "wool_alien": 274
+   },
+   "notes": {
+    "cloth": "From 5.12.1464 (p. 102)",
+    "wool": "From 23.7.1464 (CARUS-WILSON, COLEMAN: p. 65)"
+   }
+  },
+  {
+   "year": 1465,
+   "values": {
+    "cloth_denizen": 9342,
+    "cloth_hanse": 3816,
+    "cloth_alien": 4317,
+    "wool_denizen": 3133,
+    "wool_alien": 344
+   },
+   "notes": {}
+  },
+  {
+   "year": 1466,
+   "values": {
+    "cloth_denizen": 8133,
+    "cloth_hanse": 6436,
+    "cloth_alien": 1672,
+    "wool_denizen": 4955,
+    "wool_alien": 39
+   },
+   "notes": {}
+  },
+  {
+   "year": 1467,
+   "values": {
+    "cloth_denizen": 16594,
+    "cloth_hanse": 6878,
+    "cloth_alien": 2449,
+    "wool_denizen": 4802,
+    "wool_alien": 573
+   },
+   "notes": {
+    "wool": "To 25.12.1468 (CARUS-WILSON, COLEMAN: p. 65)"
+   }
+  },
+  {
+   "year": 1468,
+   "values": {
+    "cloth_denizen": 24489,
+    "cloth_hanse": 695,
+    "cloth_alien": 2961,
+    "wool_denizen": 5079,
+    "wool_alien": 421
+   },
+   "notes": {
+    "cloth": "To 6.11.1469 (p. 103)",
+    "wool": "25.12.1468-10.11.1469 (CARUS-WILSON, COLEMAN: p. 65)"
+   }
+  },
+  {
+   "year": 1469,
+   "values": {
+    "cloth_denizen": 10676,
+    "cloth_hanse": 4070,
+    "cloth_alien": 1861,
+    "wool_denizen": 5691,
+    "wool_alien": 194
+   },
+   "notes": {
+    "cloth": "6.11.1469-9.10.1470 (p. 103)",
+    "wool": "10.11.1469-Mich.1470 only (CARUS-WILSON, COLEMAN: p. 66)"
+   }
+  },
+  {
+   "year": 1470,
+   "values": {
+    "cloth_denizen": 13383,
+    "cloth_hanse": 3158,
+    "cloth_alien": 690,
+    "wool_denizen": 447,
+    "wool_alien": null
+   },
+   "notes": {
+    "cloth": "From 24.10.1470 only (p. 104)",
+    "wool": "6.6.1471-3.8.1471 (CARUS-WILSON, COLEMAN: p. 66)"
+   }
+  },
+  {
+   "year": 1471,
+   "values": {
+    "cloth_denizen": 8657,
+    "cloth_hanse": 2960,
+    "cloth_alien": 1670,
+    "wool_denizen": 6571,
+    "wool_alien": null
+   },
+   "notes": {
+    "cloth": "To 4.8.1472 (p. 104)",
+    "wool": "From 3.8.1471 (CARUS-WILSON, COLEMAN: p. 66)"
+   }
+  },
+  {
+   "year": 1472,
+   "values": {
+    "cloth_denizen": 17917,
+    "cloth_hanse": 4034,
+    "cloth_alien": 7038,
+    "wool_denizen": 3301,
+    "wool_alien": 521
+   },
+   "notes": {
+    "cloth": "From 4.8.1472 (p. 104)"
+   }
+  },
+  {
+   "year": 1473,
+   "values": {
+    "cloth_denizen": 16432,
+    "cloth_hanse": 1949,
+    "cloth_alien": 15909,
+    "wool_denizen": 4952,
+    "wool_alien": null
+   },
+   "notes": {
+    "wool": "To 13.5.1474 (CARUS-WILSON, COLEMAN: p. 66)"
+   }
+  },
+  {
+   "year": 1474,
+   "values": {
+    "cloth_denizen": 11959,
+    "cloth_hanse": 3095,
+    "cloth_alien": 7342,
+    "wool_denizen": 4367,
+    "wool_alien": 87
+   },
+   "notes": {
+    "wool": "13.5.1474-4.6.1475 (CARUS-WILSON, COLEMAN: p. 67)"
+   }
+  },
+  {
+   "year": 1475,
+   "values": {
+    "cloth_denizen": 19167,
+    "cloth_hanse": 80,
+    "cloth_alien": 6855,
+    "wool_denizen": 9526,
+    "wool_alien": 338
+   },
+   "notes": {
+    "wool": "From 4.6.1475 (CARUS-WILSON, COLEMAN: p. 67)"
+   }
+  },
+  {
+   "year": 1476,
+   "values": {
+    "cloth_denizen": 15305,
+    "cloth_hanse": 8304,
+    "cloth_alien": 10926,
+    "wool_denizen": 494,
+    "wool_alien": 217
+   },
+   "notes": {
+    "cloth": "To 20.11.1477 (p. 106)"
+   }
+  },
+  {
+   "year": 1477,
+   "values": {
+    "cloth_denizen": 12923,
+    "cloth_hanse": 5264,
+    "cloth_alien": 3333,
+    "wool_denizen": 4679,
+    "wool_alien": 17
+   },
+   "notes": {
+    "cloth": "20.11.1477-9.7.1478 (p. 106)",
+    "wool": "To 5.7.1478 (CARUS-WILSON, COLEMAN: p. 67)"
+   }
+  },
+  {
+   "year": 1478,
+   "values": {
+    "cloth_denizen": 28723,
+    "cloth_hanse": 11448,
+    "cloth_alien": 9828,
+    "wool_denizen": 7057,
+    "wool_alien": null
+   },
+   "notes": {
+    "cloth": "From 9.7.1478 (p. 106)",
+    "wool": "From 5.7.1478 (CARUS-WILSON, COLEMAN: p. 67)"
+   }
+  },
+  {
+   "year": 1479,
+   "values": {
+    "cloth_denizen": 20748,
+    "cloth_hanse": 10068,
+    "cloth_alien": 9697,
+    "wool_denizen": 5442,
+    "wool_alien": null
+   },
+   "notes": {}
+  },
+  {
+   "year": 1480,
+   "values": {
+    "cloth_denizen": 23105,
+    "cloth_hanse": 14079,
+    "cloth_alien": 7559,
+    "wool_denizen": 7216,
+    "wool_alien": null
+   },
+   "notes": {}
+  },
+  {
+   "year": 1481,
+   "values": {
+    "cloth_denizen": 20557,
+    "cloth_hanse": 13386,
+    "cloth_alien": 7252,
+    "wool_denizen": 4133,
+    "wool_alien": null
+   },
+   "notes": {}
+  },
+  {
+   "year": 1482,
+   "values": {
+    "cloth_denizen": 7069,
+    "cloth_hanse": 7490,
+    "cloth_alien": 6268,
+    "wool_denizen": 3153,
+    "wool_alien": null
+   },
+   "notes": {
+    "cloth": "To 24.7.1483 (p. 108)",
+    "wool": "Mich. 1482-9.4.1483 and 18.5.1483-20.7.1483 (CARUS-WILSON, COLEMAN: p. 68)"
+   }
+  },
+  {
+   "year": 1483,
+   "values": {
+    "cloth_denizen": 14871,
+    "cloth_hanse": 13074,
+    "cloth_alien": 9193,
+    "wool_denizen": 4592,
+    "wool_alien": null
+   },
+   "notes": {
+    "cloth": "From 24.7.1483 (p. 108)",
+    "wool": "From 20.7.1483 (CARUS-WILSON, COLEMAN: p. 68)"
+   }
+  },
+  {
+   "year": 1484,
+   "values": {
+    "cloth_denizen": 14614,
+    "cloth_hanse": 13756,
+    "cloth_alien": 8014,
+    "wool_denizen": 3750,
+    "wool_alien": null
+   },
+   "notes": {
+    "cloth": "To 17.9.1485 (p. 108)",
+    "wool": "To 17.8.1485 (CARUS-WILSON, COLEMAN: p. 68)"
+   }
+  },
+  {
+   "year": 1485,
+   "values": {
+    "cloth_denizen": 21507,
+    "cloth_hanse": 14139,
+    "cloth_alien": 7411,
+    "wool_denizen": 6115,
+    "wool_alien": 80
+   },
+   "notes": {
+    "cloth": "17.9.1485-10.12.1486 (p. 109)",
+    "wool": "17.9.1485-22.10.1486 (CARUS-WILSON, COLEMAN: p. 68)"
+   }
+  },
+  {
+   "year": 1486,
+   "values": {
+    "cloth_denizen": 7411,
+    "cloth_hanse": 8560,
+    "cloth_alien": 4260,
+    "wool_denizen": 5720,
+    "wool_alien": null
+   },
+   "notes": {
+    "cloth": "10.12.1486-16.7.1487 (p. 109)",
+    "wool": "From 22.10.1486 (CARUS-WILSON, COLEMAN: p. 68)"
+   }
+  },
+  {
+   "year": 1487,
+   "values": {
+    "cloth_denizen": 7863,
+    "cloth_hanse": 13188,
+    "cloth_alien": 11859,
+    "wool_denizen": 4686,
+    "wool_alien": null
+   },
+   "notes": {
+    "cloth": "From 16.7.1487 (p. 109)"
+   }
+  },
+  {
+   "year": 1488,
+   "values": {
+    "cloth_denizen": 15396,
+    "cloth_hanse": 13724,
+    "cloth_alien": 10793,
+    "wool_denizen": 4622,
+    "wool_alien": null
+   },
+   "notes": {}
+  },
+  {
+   "year": 1489,
+   "values": {
+    "cloth_denizen": 20253,
+    "cloth_hanse": 15109,
+    "cloth_alien": 6900,
+    "wool_denizen": 5273,
+    "wool_alien": null
+   },
+   "notes": {}
+  },
+  {
+   "year": 1490,
+   "values": {
+    "cloth_denizen": 15370,
+    "cloth_hanse": 10074,
+    "cloth_alien": 11926,
+    "wool_denizen": 1333,
+    "wool_alien": null
+   },
+   "notes": {}
+  },
+  {
+   "year": 1491,
+   "values": {
+    "cloth_denizen": 13331,
+    "cloth_hanse": null,
+    "cloth_alien": 8737,
+    "wool_denizen": 1907,
+    "wool_alien": null
+   },
+   "notes": {}
+  },
+  {
+   "year": 1492,
+   "values": {
+    "cloth_denizen": 13104,
+    "cloth_hanse": 13592,
+    "cloth_alien": 7588,
+    "wool_denizen": 3183,
+    "wool_alien": null
+   },
+   "notes": {}
+  },
+  {
+   "year": 1493,
+   "values": {
+    "cloth_denizen": 12258,
+    "cloth_hanse": 17153,
+    "cloth_alien": 5475,
+    "wool_denizen": 5095,
+    "wool_alien": null
+   },
+   "notes": {}
+  },
+  {
+   "year": 1494,
+   "values": {
+    "cloth_denizen": null,
+    "cloth_hanse": null,
+    "cloth_alien": null,
+    "wool_denizen": 8023,
+    "wool_alien": null
+   },
+   "notes": {}
+  },
+  {
+   "year": 1495,
+   "values": {
+    "cloth_denizen": null,
+    "cloth_hanse": null,
+    "cloth_alien": null,
+    "wool_denizen": 7108,
+    "wool_alien": null
+   },
+   "notes": {}
+  },
+  {
+   "year": 1496,
+   "values": {
+    "cloth_denizen": 18310,
+    "cloth_hanse": 15690,
+    "cloth_alien": 8352,
+    "wool_denizen": 4934,
+    "wool_alien": null
+   },
+   "notes": {}
+  },
+  {
+   "year": 1497,
+   "values": {
+    "cloth_denizen": 21125,
+    "cloth_hanse": 16133,
+    "cloth_alien": 7585,
+    "wool_denizen": 5185,
+    "wool_alien": null
+   },
+   "notes": {}
+  },
+  {
+   "year": 1498,
+   "values": {
+    "cloth_denizen": 17270,
+    "cloth_hanse": 17398,
+    "cloth_alien": 3607,
+    "wool_denizen": 3853,
+    "wool_alien": null
+   },
+   "notes": {}
+  },
+  {
+   "year": 1499,
+   "values": {
+    "cloth_denizen": 25230,
+    "cloth_hanse": 16309,
+    "cloth_alien": 6236,
+    "wool_denizen": 4734,
+    "wool_alien": 3
+   },
+   "notes": {}
+  },
+  {
+   "year": 1500,
+   "values": {
+    "cloth_denizen": 21759,
+    "cloth_hanse": 16682,
+    "cloth_alien": 10066,
+    "wool_denizen": 3116,
+    "wool_alien": 63
+   },
+   "notes": {}
+  },
+  {
+   "year": 1501,
+   "values": {
+    "cloth_denizen": 24422,
+    "cloth_hanse": 17753,
+    "cloth_alien": 9899,
+    "wool_denizen": 4331,
+    "wool_alien": null
+   },
+   "notes": {}
+  },
+  {
+   "year": 1502,
+   "values": {
+    "cloth_denizen": 27521.5,
+    "cloth_hanse": 15374,
+    "cloth_alien": 8334.5,
+    "wool_denizen": 4211,
+    "wool_alien": null
+   },
+   "notes": {
+    "cloth_denizen": "Sum of 25075 + 11,5 +44+2391,5 (Jenks, vol. 348, p. 2961)",
+    "cloth_alien": "Sum of 8268+26-3+40,5 (Jenks, vol. 348, p. 2961)"
+   }
+  },
+  {
+   "year": 1503,
+   "values": {
+    "cloth_denizen": 21131.5,
+    "cloth_hanse": 17270,
+    "cloth_alien": 6880.5,
+    "wool_denizen": 2933,
+    "wool_alien": null
+   },
+   "notes": {
+    "cloth_denizen": "Sum of 18574+17-10+36+2504,5 (Jenks, vol. 348, p. 2961)",
+    "cloth_hanse": "16858,5+398+7+6,5 (Jenks, vol. 348, p. 2961)",
+    "cloth_alien": "Sum of 6819+15+46,5 (Jenks, vol. 348, p. 2961)"
+   }
+  },
+  {
+   "year": 1504,
+   "values": {
+    "cloth_denizen": 17961.5,
+    "cloth_hanse": 17016,
+    "cloth_alien": 7654,
+    "wool_denizen": 3000,
+    "wool_alien": null
+   },
+   "notes": {
+    "cloth_denizen": "Sum of 16105+29-6+59,5+1768 (Jenks, vol. 348, p. 2962)",
+    "cloth_hanse": "Sum of 17011,5+2,5+2 (Jenks, vol. 348, p. 2962)",
+    "cloth_alien": "7588+10,5+55,5 (Jenks, vol. 348, p. 2962)"
+   }
+  },
+  {
+   "year": 1505,
+   "values": {
+    "cloth_denizen": 25250.5,
+    "cloth_hanse": 15744.5,
+    "cloth_alien": 6539.5,
+    "wool_denizen": 2181,
+    "wool_alien": null
+   },
+   "notes": {
+    "cloth_denizen": "Sum of 6916+1+8+553+16318+15,5+55+1384 (Jenks, vol. 348, pp. 2962-2963)",
+    "cloth_hanse": "Sum of: 1059+14666+11,5+8 (Jenks, vol. 348, pp. 2962, 2963)",
+    "cloth_alien": "Sum of 1039+1+5253,5+219+6+20+1 (Jenks, vol. 348, pp. 2962, 2963)"
+   }
+  },
+  {
+   "year": 1506,
+   "values": {
+    "cloth_denizen": 25883.5,
+    "cloth_hanse": 18544,
+    "cloth_alien": 9154.5,
+    "wool_denizen": 4353,
+    "wool_alien": 13
+   },
+   "notes": {
+    "cloth_denizen": "Sum of 24195+13+35,5+1640 (Jenks, vol. 348, p. 2963)",
+    "cloth_alien": "Sum of 18513+14+15,5 (Jenks, vol. 348, p. 2963)"
+   }
+  },
+  {
+   "year": 1507,
+   "values": {
+    "cloth_denizen": 31334.5,
+    "cloth_hanse": 17709.5,
+    "cloth_alien": 7492.5,
+    "wool_denizen": 4295,
+    "wool_alien": null
+   },
+   "notes": {
+    "cloth_denizen": "Sum of 29623+5,5+24,5+3+1678,5 (Jenks, vol. 348, p. 2964)",
+    "cloth_hanse": "Sum of 17673+22+14,5 (Jenks, vol. 348, p. 2964)",
+    "cloth_alien": "Sum of 7376+11+105,5 (Jenks, vol. 348, p. 2964)"
+   }
+  },
+  {
+   "year": 1508,
+   "values": {
+    "cloth_denizen": 31862.5,
+    "cloth_hanse": 19088,
+    "cloth_alien": 9961.5,
+    "wool_denizen": 4680,
+    "wool_alien": 112
+   },
+   "notes": {
+    "cloth_denizen": "Sum of 10687+3+7,5+659,5+10709,5+2,5+527+8760,5+1+4+501 (Jenks, vol. 348, pp. 2965-2966)",
+    "cloth_alien": "Sum of 3984+7+65,5+703,5+7+5176,5+18 (Jenks, vol. 348, pp. 2965-2966)"
+   }
+  },
+  {
+   "year": 1509,
+   "values": {
+    "cloth_denizen": 30677,
+    "cloth_hanse": 11320.5,
+    "cloth_alien": 9671,
+    "wool_denizen": 5394,
+    "wool_alien": null
+   },
+   "notes": {
+    "cloth_denizen": "Sum of 28846+500+111+2+9+1209 (Jenks, vol. 348, p. 2966)",
+    "cloth_hanse": "Sum of: 11260+12+3+45,5 (Jenks, vol. 348, p. 2966)",
+    "cloth_alien": "Sum of 9537,5+1+29,5+103 (Jenks, vol. 348, p. 2966)"
+   }
+  },
+  {
+   "year": 1510,
+   "values": {
+    "cloth_denizen": 35958.5,
+    "cloth_hanse": 20492,
+    "cloth_alien": 9456.5,
+    "wool_denizen": 6074,
+    "wool_alien": null
+   },
+   "notes": {
+    "cloth_denizen": "Sum of 34244,5+2+2,5+27,5+1682 (Jenks, vol. 348, p. 2967)",
+    "cloth_hanse": "Sum of 20361,5+17+9,5+104 (Jenks, vol. 348, p. 2967)",
+    "cloth_alien": "Sum of 8699,5+587+6+76+88 (Jenks, vol. 348, p. 2967)"
+   }
+  },
+  {
+   "year": 1511,
+   "values": {
+    "cloth_denizen": 33907,
+    "cloth_hanse": 21408,
+    "cloth_alien": 4854,
+    "wool_denizen": 4335,
+    "wool_alien": 30
+   },
+   "notes": {
+    "cloth_denizen": "Sum of 30573,5+400+2+26,5+2905 (Jenks, vol. 348, p. 2968)",
+    "cloth_hanse": "Sum of 21387,5+9+11,5 (Jenks, vol. 348, p. 2968)"
+   }
+  },
+  {
+   "year": 1512,
+   "values": {
+    "cloth_denizen": 35640.5,
+    "cloth_hanse": 21733.5,
+    "cloth_alien": 6014,
+    "wool_denizen": 3873,
+    "wool_alien": 12
+   },
+   "notes": {
+    "cloth_denizen": "Sum of 31459,+503,5+10+8+18+3642 (Jenks, vol. 348, p. 2969)",
+    "cloth_hanse": "Sum of 21556+9,5+4+164 (Jenks, vol. 348, p. 2969)",
+    "cloth_alien": "Sum of 4031+1405+14+564 (Jenks, vol. 348, p. 2969)"
+   }
+  },
+  {
+   "year": 1513,
+   "values": {
+    "cloth_denizen": 42515.5,
+    "cloth_hanse": 20101.5,
+    "cloth_alien": 7673.5,
+    "wool_denizen": 5226,
+    "wool_alien": 136
+   },
+   "notes": {
+    "cloth_denizen": "Sum of 35742+341+1364+736+342+1,5+32+4+3953 (Jenks, vol. 348, p. 2970)",
+    "cloth_hanse": "Sum of: 19952+6+16,5+127 (Jenks, vol. 348, p. 2970)",
+    "cloth_alien": "Sum of: 7315+10+33+315,5 (Jenks, vol. 348, p. 2970)"
+   }
+  },
+  {
+   "year": 1514,
+   "values": {
+    "cloth_denizen": 38871,
+    "cloth_hanse": 20550.5,
+    "cloth_alien": 9121.5,
+    "wool_denizen": 3641,
+    "wool_alien": 64
+   },
+   "notes": {
+    "cloth_denizen": "Sum of: 35311+543+1+19+2997 (Jenks, vol. 348, p. 2971)",
+    "cloth_hanse": "Sum of: 20328+10+10,5+202 (Jenks, vol. 348, p. 2971)",
+    "cloth_alien": "Sum of: 8781+63+277,5 (Jenks, vol. 348, p. 2971)"
+   }
+  },
+  {
+   "year": 1515,
+   "values": {
+    "cloth_denizen": 35896,
+    "cloth_hanse": 19603,
+    "cloth_alien": 6327.5,
+    "wool_denizen": 4750,
+    "wool_alien": 348
+   },
+   "notes": {
+    "cloth_denizen": "Sum of: 33286+133+342,5+25,5+2109 (Jenks, vol. 348, p. 2973)",
+    "cloth_hanse": "Sum of: 19505+4+8+86 (Jenks, vol. 348, p. 2973)",
+    "cloth_alien": "Sum of: 6106+18+203,5 (Jenks, vol. 348, p. 2973)"
+   }
+  },
+  {
+   "year": 1516,
+   "values": {
+    "cloth_denizen": 32976,
+    "cloth_hanse": 21066,
+    "cloth_alien": 6340,
+    "wool_denizen": 4504,
+    "wool_alien": 412
+   },
+   "notes": {
+    "cloth_denizen": "Sum of: 30239+6+2731 (Jenks, vol. 348, p. 2974)",
+    "cloth_hanse": "Sum of: 20956,5+5+104,5 (Jenks, vol. 348, p. 2974)",
+    "cloth_alien": "Sum of: 6034,5+50,5+255 (Jenks, vol. 438, p. 2974)"
+   }
+  },
+  {
+   "year": 1517,
+   "values": {
+    "cloth_denizen": 40913.5,
+    "cloth_hanse": 20134.5,
+    "cloth_alien": 8231,
+    "wool_denizen": 3377,
+    "wool_alien": 123
+   },
+   "notes": {
+    "cloth_denizen": "Sum of: 38806+1+20,5+2086 (Jenks, vol. 370, p. 3151)",
+    "cloth_hanse": "Sum of: 20083,5+3,5+8,5+39 (Jenks, vol. 370, p. 3151)"
+   }
+  },
+  {
+   "year": 1518,
+   "values": {
+    "cloth_denizen": 38688.75,
+    "cloth_hanse": 21702.5,
+    "cloth_alien": 7.501,
+    "wool_denizen": 6010,
+    "wool_alien": 21
+   },
+   "notes": {
+    "cloth_denizen": "Sum of: 30846,75+10+1709+5875+1+9+238 (Jenks, vol. 370, p. 3152)",
+    "cloth_hanse": "Sum of: 13136+3+3+144,5+8342,5+0+4,5+69 (Jenks, vol. 370, p. 3152)"
+   }
+  },
+  {
+   "year": 1519,
+   "values": {
+    "cloth_denizen": 45766.5,
+    "cloth_hanse": 16910.5,
+    "cloth_alien": 6869.5,
+    "wool_denizen": 5227,
+    "wool_alien": 44
+   },
+   "notes": {
+    "cloth_denizen": "Sum of: 34005+24+2036,5+9252+11+438 (Jenks, vol. 370, p. 3153)",
+    "cloth_hanse": "Sum of: 10340+1+95+6412+1+61,5 (Jenks, vol. 370, p. 3153)",
+    "cloth_alien": "Sum of: 5359,5+429+21,5+715+70+7+61,5 (Jenks, vol. 370, p. 3153)"
+   }
+  },
+  {
+   "year": 1520,
+   "values": {
+    "cloth_denizen": 33039.5,
+    "cloth_hanse": 17057,
+    "cloth_alien": 5851,
+    "wool_denizen": 4303,
+    "wool_alien": 5
+   },
+   "notes": {
+    "cloth_denizen": "Sum of: 31138+9+1892,5 (Jenks, vol. 370, p. 3153)",
+    "cloth_alien": "Sum of: 4988,5+273+361+22+206,5 (Jenks, vol. 370, p. 3153)"
+   }
+  },
+  {
+   "year": 1521,
+   "values": {
+    "cloth_denizen": 32318.5,
+    "cloth_hanse": 14259.5,
+    "cloth_alien": 5986.5,
+    "wool_denizen": 3108,
+    "wool_alien": null
+   },
+   "notes": {
+    "cloth_denizen": "Sum of: 30595+8+1715,5 (Jenks, vol. 370, p. 3155)",
+    "cloth_hanse": "Sum of: 13954+2+2+301,5",
+    "cloth_alien": "Sum of: 5468+424+5+89,5 (Jenks, vol. 370, p. 3155)"
+   }
+  },
+  {
+   "year": 1522,
+   "values": {
+    "cloth_denizen": 32771,
+    "cloth_hanse": 19155.5,
+    "cloth_alien": 7936.5,
+    "wool_denizen": 2093,
+    "wool_alien": null
+   },
+   "notes": {
+    "cloth_denizen": "Sum of: 30433,5+2+12,5+2323 (Jenks, vol. 370, p. 3156)",
+    "cloth_hanse": "Sum of: 18737,5+4+5+409 (Jenks, vol. 370, p. 3156)",
+    "cloth_alien": "Sum of: 7587+170,5+3,5+175,5 (Jenks, vol. 370, p. 3156)"
+   }
+  },
+  {
+   "year": 1523,
+   "values": {
+    "cloth_denizen": 42766.5,
+    "cloth_hanse": 20590.5,
+    "cloth_alien": 9384,
+    "wool_denizen": 3111,
+    "wool_alien": null
+   },
+   "notes": {
+    "cloth_denizen": "Sum of: 40323+4+2440,5 (Jenks, vol. 370, p. 3156)",
+    "cloth_hanse": "Sum of: 20109,5+1+8,5+471,5 (Jenks, vol. 370, p. 3156)",
+    "cloth_alien": "Sum of: 8260,5+7+638+478,5 (Jenks, vol. 370, p. 3156)"
+   }
+  },
+  {
+   "year": 1524,
+   "values": {
+    "cloth_denizen": 48624,
+    "cloth_hanse": 21088,
+    "cloth_alien": 13232,
+    "wool_denizen": 2273,
+    "wool_alien": null
+   },
+   "notes": {
+    "cloth_denizen": "Sum of: 44932+2,5+3689,5 (Jenks, vol. 370, p. 3156)",
+    "cloth_hanse": "Sum of: 20736,5+7+344,5 (Jenks, vol. 370, p. 3156)",
+    "cloth_alien": "Sum of: 12805+174+13,5+239,5 (Jenks, vol. 370, p. 3156)"
+   }
+  },
+  {
+   "year": 1525,
+   "values": {
+    "cloth_denizen": 46183.5,
+    "cloth_hanse": 17921,
+    "cloth_alien": 8963.25,
+    "wool_denizen": 2847,
+    "wool_alien": null
+   },
+   "notes": {
+    "cloth_denizen": "Sum of: 44037,5+7,5+2138,5 (Jenks, vol. 370, p. 3159)",
+    "cloth_alien": "Sum of: 8308,5+504+15+135,75 (Jenks, vol. 370, p. 3159)"
+   }
+  },
+  {
+   "year": 1526,
+   "values": {
+    "cloth_denizen": 42295,
+    "cloth_hanse": 14098.5,
+    "cloth_alien": 17477,
+    "wool_denizen": 4345,
+    "wool_alien": null
+   },
+   "notes": {
+    "cloth_hanse": "Sum of: 14030+3+65,5 (Jenks, vol. 370, p. 3160)",
+    "cloth_alien": "Sum of: 16562+275+33,5+606,5 (Jenks, vol. 370, p. 3160)"
+   }
+  },
+  {
+   "year": 1527,
+   "values": {
+    "cloth_denizen": 47068,
+    "cloth_hanse": 26464.5,
+    "cloth_alien": 10061,
+    "wool_denizen": 3684,
+    "wool_alien": null
+   },
+   "notes": {
+    "cloth_hanse": "Sum of: 26139,5+3+322 (Jenks, vol. 370, p. 3160)",
+    "cloth_alien": "Sum of: 7047+2554,5+40+1,5+418 (Jenks, vol. 370, p. 3160)"
+   }
+  },
+  {
+   "year": 1528,
+   "values": {
+    "cloth_denizen": 12447.5,
+    "cloth_hanse": 5655.5,
+    "cloth_alien": 9400.2,
+    "wool_denizen": 1863,
+    "wool_alien": null
+   },
+   "notes": {
+    "cloth_denizen": "Sum of: 11832,5+568,5. Until 10th February (Jenks, vol. 370, pp. 3160-3161) and …41 1/2+5 (Jenks, vol. 370, p. 3300)",
+    "cloth": "Denizen and Hanse accounts to 10.2.1529 only, then money total (£3318. 0s. 7d.). Alien account complete, Mich.-Mich. (p. 116). Page 3300=Feb-Sept",
+    "cloth_hanse": "Sum of 5521 1/2+131 (Jenks, vol. 370, pp. 3160-3161) AND 1/2+4 (Same, p. 3300)",
+    "cloth_alien": "Sum of: 3167+433+0+39,2 (Jenks, vol. 370, pp. 3160-3161) AND 4509-3+1255 (Same, p. 3300)"
+   }
+  },
+  {
+   "year": 1529,
+   "values": {
+    "cloth_denizen": 44524,
+    "cloth_hanse": 20721.5,
+    "cloth_alien": 7792.5,
+    "wool_denizen": 3253,
+    "wool_alien": 63
+   },
+   "notes": {
+    "cloth_denizen": "Sum of 42810 1/2+1713,5 (Jenks, vol. 370, p. 3301)",
+    "cloth_hanse": "20531 1/2+17+2+171 (Jenks, vol. 370, p. 3301)",
+    "cloth_alien": "Sum of 7549 1/2 +1 1/2+241 1/2 (Jenks, vol. 370, p. 3301)"
+   }
+  },
+  {
+   "year": 1530,
+   "values": {
+    "cloth_denizen": 37336.5,
+    "cloth_hanse": 21444.33,
+    "cloth_alien": 8327,
+    "wool_denizen": 1818,
+    "wool_alien": null
+   },
+   "notes": {
+    "cloth_denizen": "Sum of: 36065+1271 1/2 (Jenks, vol. 370, p. 3301)",
+    "cloth_hanse": "Sum of: 21280 1/2+5 1/2 + 158 1/3 (Jenks, vol. 370, p. 3301)",
+    "cloth_alien": "Sum of: 8090+3 1/2+233 1/2 (Jenks, vol. 370, p. 3301)"
+   }
+  },
+  {
+   "year": 1531,
+   "values": {
+    "cloth_denizen": 33663.5,
+    "cloth_hanse": 20879.5,
+    "cloth_alien": 8991.5,
+    "wool_denizen": 1833,
+    "wool_alien": 72
+   },
+   "notes": {
+    "cloth_denizen": "Sum of: 32239 1/2 + 1+1423 (Jenks, vol. 370, p. 3302)",
+    "cloth_hanse": "Sum of: 20717+12+3 1/2+147 (Jenks, vol. 370, p. 3302)",
+    "cloth_alien": "Sum of: 8829+162 1/2 (Jenks, vol. 370, p. 3302)"
+   }
+  },
+  {
+   "year": 1532,
+   "values": {
+    "cloth_denizen": 45622,
+    "cloth_hanse": 25021,
+    "cloth_alien": 1549.5,
+    "wool_denizen": 1247,
+    "wool_alien": 69
+   },
+   "notes": {
+    "cloth_hanse": "Sum of: 24943 1/2+4-23+74 1/4 (Jenks, vol. 370, p. 3303)",
+    "cloth_alien": "Sum of: 14113+136,5 (Jenks, vol. 370, p. 3303)"
+   }
+  },
+  {
+   "year": 1533,
+   "values": {
+    "cloth_denizen": 51401,
+    "cloth_hanse": 27218.5,
+    "cloth_alien": 11810.5,
+    "wool_denizen": 1199,
+    "wool_alien": 138
+   },
+   "notes": {
+    "cloth_denizen": "Sum of: 50291 1/2+1109 1/2 (Jenks, vol 370, p. 3304)",
+    "cloth_hanse": "Sum of: 27110 1/2+23+9+76 (Jenks, vol. 370, p. 3304)",
+    "cloth_alien": "Sum of: 11660 1/2+150 (Jenks, vol. 370, p. 3304)"
+   }
+  },
+  {
+   "year": 1534,
+   "values": {
+    "cloth_denizen": 43520.5,
+    "cloth_hanse": 26446.5,
+    "cloth_alien": 9580.5,
+    "wool_denizen": 2496,
+    "wool_alien": 92
+   },
+   "notes": {
+    "cloth_denizen": "Sum of: 42233 3/4 + 1286 3/4 (Jenks, vol. 370, pp. 3306-3307)",
+    "cloth_hanse": "Sum of: 26310,5+6+130 (Jenks, vol. 370, pp. 3306-3307)",
+    "cloth_alien": "Sum of: 9441+1+138,5 (Jenks, vol. 370, pp. 3306-3307)"
+   }
+  },
+  {
+   "year": 1535,
+   "values": {
+    "cloth_denizen": 51978.5,
+    "cloth_hanse": 30550.5,
+    "cloth_alien": 9132,
+    "wool_denizen": 2818,
+    "wool_alien": 127
+   },
+   "notes": {
+    "cloth_denizen": "Sum of: 51142+836,5 (Jenks, vol. 370, p. 3307)",
+    "cloth_hanse": "Sum of: 30420+15+7 1/2+108 (Jenks, vol. 370, p. 3307)"
+   }
+  },
+  {
+   "year": 1536,
+   "values": {
+    "cloth_denizen": 47970.5,
+    "cloth_hanse": 33774,
+    "cloth_alien": 5319,
+    "wool_denizen": 2203,
+    "wool_alien": null
+   },
+   "notes": {
+    "cloth_denizen": "Sum of: 47457 1/2+513 (Jenks, vol. 370, p. 3307)",
+    "cloth_hanse": "Sum of: 33706+ 4 1/2+ 63 1/2 (Jenks, vol. 370, p. 3307)"
+   }
+  },
+  {
+   "year": 1537,
+   "values": {
+    "cloth_denizen": 49776.5,
+    "cloth_hanse": 30859,
+    "cloth_alien": 4623,
+    "wool_denizen": 2029,
+    "wool_alien": 10
+   },
+   "notes": {
+    "cloth_denizen": "Sum of: 49287 1/2+489 (Jenks, vol. 370, p. 3307)",
+    "cloth_hanse": "Sum of: 30778+81 (Jenks, vol. 370, p. 3307)",
+    "cloth_alien": "Sum of: 4608+15 (Jenks, vol. 370, p. 3307)"
+   }
+  },
+  {
+   "year": 1538,
+   "values": {
+    "cloth_denizen": 38289.75,
+    "cloth_hanse": 31208.5,
+    "cloth_alien": 28403.5,
+    "wool_denizen": 2803,
+    "wool_alien": 183
+   },
+   "notes": {
+    "cloth_denizen": "Sum of: 37698 3/4 + 591 (Jenks, vol. 370, p. 3308)",
+    "cloth_hanse": "Sum of: 31142 1/2 + 66 (Jenks, vol. 370, p. 3308)",
+    "cloth_alien": "Sum of: 4869+23449+85 1/2 (Jenks, vol. 370, p. 3308)"
+   }
+  },
+  {
+   "year": 1539,
+   "values": {
+    "cloth_denizen": 47934,
+    "cloth_hanse": 27261,
+    "cloth_alien": 24567,
+    "wool_denizen": 3707,
+    "wool_alien": 21
+   },
+   "notes": {}
+  },
+  {
+   "year": 1540,
+   "values": {
+    "cloth_denizen": 52684,
+    "cloth_hanse": 27619,
+    "cloth_alien": 29746,
+    "wool_denizen": 3049,
+    "wool_alien": 600
+   },
+   "notes": {}
+  },
+  {
+   "year": 1541,
+   "values": {
+    "cloth_denizen": 44701,
+    "cloth_hanse": 23412,
+    "cloth_alien": 29268,
+    "wool_denizen": 3467,
+    "wool_alien": 604
+   },
+   "notes": {}
+  },
+  {
+   "year": 1542,
+   "values": {
+    "cloth_denizen": 32363,
+    "cloth_hanse": 24226,
+    "cloth_alien": 14679,
+    "wool_denizen": 2744,
+    "wool_alien": 291
+   },
+   "notes": {}
+  },
+  {
+   "year": 1543,
+   "values": {
+    "cloth_denizen": 69904,
+    "cloth_hanse": 27052,
+    "cloth_alien": 23295,
+    "wool_denizen": null,
+    "wool_alien": null
+   },
+   "notes": {
+    "wool": "No account"
+   }
+  },
+  {
+   "year": 1544,
+   "values": {
+    "cloth_denizen": 29766,
+    "cloth_hanse": 33963,
+    "cloth_alien": 50359,
+    "wool_denizen": null,
+    "wool_alien": null
+   },
+   "notes": {
+    "cloth": "Fischer (1970, p. 23)",
+    "wool": "No account"
+   }
+  },
+  {
+   "year": 1545,
+   "values": {
+    "cloth_denizen": 46130,
+    "cloth_hanse": 31050,
+    "cloth_alien": 42008,
+    "wool_denizen": null,
+    "wool_alien": null
+   },
+   "notes": {
+    "cloth_denizen": "Gould offers another figure: 45857 (Gould, 1970, p. 173)",
+    "cloth": "Fischer (1970, p. 23)",
+    "cloth_hanse": "Gould offers another figure: 31550 (Gould, 1970, p. 173)",
+    "cloth_alien": "Gould offers another figure: 42007 (Gould, 1970, p. 173)",
+    "wool": "No account"
+   }
+  },
+  {
+   "year": 1546,
+   "values": {
+    "cloth_denizen": 49480,
+    "cloth_hanse": 29689,
+    "cloth_alien": 14793,
+    "wool_denizen": null,
+    "wool_alien": null
+   },
+   "notes": {
+    "cloth": "Fischer (1970, p. 23)",
+    "wool": "No account"
+   }
+  },
+  {
+   "year": 1547,
+   "values": {
+    "cloth_denizen": 79331,
+    "cloth_hanse": 38816,
+    "cloth_alien": 1063,
+    "wool_denizen": null,
+    "wool_alien": null
+   },
+   "notes": {
+    "cloth": "Fischer (1970, p. 23)"
+   }
+  },
+  {
+   "year": 1548,
+   "values": {
+    "cloth_denizen": 80353,
+    "cloth_hanse": 43584,
+    "cloth_alien": 1361,
+    "wool_denizen": null,
+    "wool_alien": null
+   },
+   "notes": {
+    "cloth_denizen": "Estimated by Fischer (1970, p. 23)",
+    "cloth": "Fischer (1970, p. 23)",
+    "cloth_hanse": "Gould offers another figure: 43583 (Gould, 1970, p. 175)"
+   }
+  },
+  {
+   "year": 1549,
+   "values": {
+    "cloth_denizen": 87181,
+    "cloth_hanse": 44302,
+    "cloth_alien": 1183,
+    "wool_denizen": null,
+    "wool_alien": null
+   },
+   "notes": {
+    "cloth": "Fischer (1970, p. 23)",
+    "cloth_hanse": "Gould offers another figure: 44402 (Gould, 1970, p. 175)"
+   }
+  },
+  {
+   "year": 1550,
+   "values": {
+    "cloth_denizen": 69859,
+    "cloth_hanse": 39854,
+    "cloth_alien": 2979,
+    "wool_denizen": null,
+    "wool_alien": null
+   },
+   "notes": {
+    "cloth": "Fischer (1970, p. 23)",
+    "cloth_alien": "Gould offers another figure: 2997 (Gould, 1970, p. 176)"
+   }
+  },
+  {
+   "year": 1551,
+   "values": {
+    "cloth_denizen": 65690,
+    "cloth_hanse": 13829,
+    "cloth_alien": 5454,
+    "wool_denizen": null,
+    "wool_alien": null
+   },
+   "notes": {
+    "cloth": "Fischer (1970, p. 23)",
+    "cloth_hanse": "Gould offers another figure: 13824 (Gould, 1970, p. 176)"
+   }
+  },
+  {
+   "year": 1552,
+   "values": {
+    "cloth_denizen": null,
+    "cloth_hanse": null,
+    "cloth_alien": null,
+    "wool_denizen": null,
+    "wool_alien": null
+   },
+   "notes": {}
+  },
+  {
+   "year": 1553,
+   "values": {
+    "cloth_denizen": 96993,
+    "cloth_hanse": 27903,
+    "cloth_alien": 10703,
+    "wool_denizen": null,
+    "wool_alien": null
+   },
+   "notes": {
+    "cloth_denizen": "Gould offers another figure: 96988 (Gould, 1970, p. 177)",
+    "cloth": "Fischer (1970, p. 23)"
+   }
+  },
+  {
+   "year": 1554,
+   "values": {
+    "cloth_denizen": null,
+    "cloth_hanse": null,
+    "cloth_alien": null,
+    "wool_denizen": null,
+    "wool_alien": null
+   },
+   "notes": {}
+  },
+  {
+   "year": 1555,
+   "values": {
+    "cloth_denizen": null,
+    "cloth_hanse": null,
+    "cloth_alien": null,
+    "wool_denizen": null,
+    "wool_alien": null
+   },
+   "notes": {}
+  },
+  {
+   "year": 1556,
+   "values": {
+    "cloth_denizen": 87295,
+    "cloth_hanse": 11160,
+    "cloth_alien": 13583,
+    "wool_denizen": null,
+    "wool_alien": null
+   },
+   "notes": {
+    "cloth_denizen": "Gould offers another figure: 88489 (Gould, 1970, p. 179)",
+    "cloth": "Fischer (1970, p. 23)",
+    "cloth_hanse": "Gould offers another figure: 11157 (Gould, 1970, p. 179)",
+    "cloth_alien": "Gould offers another figure: 14050 (Gould, 1970, p. 179)"
+   }
+  },
+  {
+   "year": 1557,
+   "values": {
+    "cloth_denizen": null,
+    "cloth_hanse": null,
+    "cloth_alien": null,
+    "wool_denizen": null,
+    "wool_alien": null
+   },
+   "notes": {}
+  },
+  {
+   "year": 1558,
+   "values": {
+    "cloth_denizen": 79141,
+    "cloth_hanse": null,
+    "cloth_alien": 12007,
+    "wool_denizen": null,
+    "wool_alien": null
+   },
+   "notes": {
+    "cloth": "Fischer (1970, p. 23)"
+   }
+  },
+  {
+   "year": 1559,
+   "values": {
+    "cloth_denizen": 89863,
+    "cloth_hanse": 8381,
+    "cloth_alien": 11444,
+    "wool_denizen": null,
+    "wool_alien": null
+   },
+   "notes": {
+    "cloth": "Fischer (1970, p. 23)",
+    "cloth_hanse": "Gould offers another figure: 8380 (Gould, 1970, p. 180)"
+   }
+  },
+  {
+   "year": 1560,
+   "values": {
+    "cloth_denizen": 59556,
+    "cloth_hanse": 16425,
+    "cloth_alien": 5866,
+    "wool_denizen": null,
+    "wool_alien": null
+   },
+   "notes": {
+    "cloth": "Gould (1970, p. 180)"
+   }
+  }
+ ]
+}

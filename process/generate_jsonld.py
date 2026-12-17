@@ -262,8 +262,9 @@ def _build_cargo_commodities(annotations):
         best = matches[0]
         key = best.get("key", best.get("headword", ann["text"]))
         hw = best.get("headword", ann["text"])
+        # goods the account never names (wool where only sacks are given): no source text
         entry = {
-            "text": ann["text"],
+            **({"text": ann["text"]} if ann["text"] else {}),
             "headword": hw,
             "commodity": f"{BASE_URI}/glossary/{key}",
         }

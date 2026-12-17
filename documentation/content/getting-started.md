@@ -128,8 +128,11 @@ its *Follow the table filters* switch is on.
 
 - **Share a search.** The address bar holds every filter you have set: copy it, and
   anyone who opens it sees the same selection.
-- **Download it.** The buttons beside the tabs export the current selection, including
-  as a **PDF** that leaves out cargos your filters did not ask for.
+- **Download it.** The buttons beside the tabs export the current selection: as a
+  spreadsheet of cargos, as a **goods table** (one row per commodity, only the cargos your
+  filters match), as JSON, or as a **PDF** that leaves out cargos your filters did not ask
+  for. For the whole corpus as tables, and a notebook to analyse it, see
+  [Using the data in Python / Jupyter](python-jupyter.md).
 - **Cite it.** The **quotation-mark** button copies a citation for the edition. The copy
   icon on any lading or cargo copies its text with its reference and date, for example
   `Tunnage 1-5-A-0005-0001 [11 Mar 1390]: "De Nicholao Flanne …"`.

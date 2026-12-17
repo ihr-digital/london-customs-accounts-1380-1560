@@ -12,6 +12,8 @@
     <link rel="stylesheet" href="css/libs/brands.min.css"/>
     <link href="css/libs/maplibre-gl.css" rel="stylesheet"/>
     <link href="css/styles.css" rel="stylesheet">
+    <link href="css/analysis.css" rel="stylesheet">
+    <link href="css/chart.css" rel="stylesheet">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=IM+Fell+English+SC&display=swap" rel="stylesheet">
@@ -25,13 +27,10 @@
     <script src="js/libs/jquery.min.js"></script>
     <script src="js/libs/bootstrap.bundle.min.js"></script>
     <script src="js/libs/dexie.min.js"></script>
-    <script src="js/libs/chart.js"></script>
-    <script src="js/libs/moment.min.js"></script>
-    <script src="js/libs/chartjs-adapter-moment.js"></script>
-    <script src="js/libs/chartjs-plugin-zoom.min.js"></script>
     <script src="js/libs/jquery-ui.min.js"></script>
     <script src="js/libs/maplibre-gl.js"></script>
 
+    <script src="js/people_sets.js" defer></script>
     <script src="js/globals.js" defer></script>
     <script src="js/edition.js" defer></script>
     <script src="js/db_operations.js" defer></script>
@@ -39,6 +38,7 @@
     <script src="js/ui_helpers.js" defer></script>
     <script src="js/cargo_record.js" defer></script>
     <script src="js/chart_and_table.js" defer></script>
+    <script src="js/chart_view.js" defer></script>
     <script src="js/filter_and_sort.js" defer></script>
     <script src="js/qualifiers.js" defer></script>
     <script src="js/annotations.js" defer></script>
@@ -49,6 +49,9 @@
     <script src="js/tour.js" defer></script>
     <script src="js/commodity_filter.js" defer></script>
     <script src="js/export.js" defer></script>
+    <script src="js/analysis_data.js" defer></script>
+    <script src="js/analysis_charts.js" defer></script>
+    <script src="js/analysis.js" defer></script>
     <script src="js/map-keys.js" defer></script>
     <script src="js/map.js" defer></script>
     <script src="js/map_utils.js" defer></script>
@@ -90,6 +93,11 @@
         </button>
     </li>
     <li class="nav-item" role="presentation">
+        <button class="nav-link" id="analysis-tab" data-bs-toggle="tab" data-bs-target="#analysisPane" type="button"
+                role="tab" aria-controls="analysisPane">Analysis
+        </button>
+    </li>
+    <li class="nav-item" role="presentation">
         <button class="nav-link" id="tourBtn" type="button" data-bs-toggle="tooltip"
                 title="A short guided tour of the page">
             <i class="fas fa-circle-question me-1"></i>Tour
@@ -104,6 +112,7 @@
             <li><a class="dropdown-item" href="glossary.html">Glossary</a></li>
             <li><a class="dropdown-item" href="officials.html">Customs Officials</a></li>
             <li><a class="dropdown-item" href="name-clusters.html">Name Clusters</a></li>
+            <li><a class="dropdown-item" href="network.html">Merchant network</a></li>
             <li><a class="dropdown-item" href="customs-accounts.html">Particular Customs Accounts</a></li>
             <li><hr class="dropdown-divider"></li>
             <li><a class="dropdown-item" href="documentation/content/getting-started.html">Getting Started</a></li>
@@ -300,6 +309,8 @@
                                             <i class="fas fa-times"></i>
                                         </button>
                                     </div>
+                                <select id="savedPeople" class="form-select form-select-sm w-auto d-none"
+                                        aria-label="Choose a saved group of people"></select>
                                 <div id="commodityFilter" class="dropdown">
                                         <button class="btn btn-outline-secondary btn-sm dropdown-toggle" type="button"
                                                 id="commodityFilterBtn"
@@ -340,6 +351,9 @@
                                 </div>
                                 <div id="personFilterRow" class="d-none d-flex align-items-center gap-1 flex-wrap">
                                     <div id="personFilterChips" class="d-flex flex-wrap"></div>
+                                    <button type="button" id="peopleToNetwork" class="btn btn-sm btn-outline-primary d-none"
+                                            title="Make these people the members of a group on the Merchant network page">
+                                        <i class="fas fa-circle-nodes me-1"></i>Open in network</button>
                                 </div>
                                 <div id="commodityFilterRow" class="d-none d-flex align-items-center gap-1 flex-wrap">
                                     <div id="commodityFilterChips" class="d-flex flex-wrap"></div>
@@ -360,56 +374,103 @@
             </div>
         </div>
     </div>
-    <div class="tab-pane fade mt-3" id="chartPane" role="tabpanel">
-        <div id="chart-container" class="container content-hidden">
-            <div class="d-flex flex-wrap gap-1 justify-content-end">
-                <select id="dateStart" class="form-select form-select-sm w-auto" data-bs-toggle="tooltip"
-                        title="Select the start date of the accounting year.">
-                </select>
-                <select id="period" class="form-select form-select-sm w-auto" data-bs-toggle="tooltip"
-                        title="Select yearly, quarterly, or monthly aggregation.">
-                    <option value="month">monthly</option>
-                    <option value="quarter">quarterly</option>
-                    <option value="year" selected>yearly</option>
-                </select>
-                <button id="resetZoomButton" class="btn btn-sm btn-outline-secondary"
-                        data-bs-toggle="popover"
-                        data-bs-placement="bottom"
-                        data-bs-title="Chart Zoom"
-                        data-bs-content="You can zoom the chart's time axis: Use your mouse wheel, click and drag a selection, or use a pinch gesture on touch devices. Click this button to reset the view."
-                        data-bs-trigger="hover focus"
-                        type="button">
-                    Reset Zoom
+    <div class="tab-pane fade mt-3" id="chartPane" role="tabpanel" aria-labelledby="chart-tab">
+        <div id="chart-container" class="container-fluid px-0 content-hidden">
+            <p class="ch-lede">The ladings passing the Table's filters, period by period and customs type by
+                customs type, against the periods for which an account survives at all, and against the
+                enrolled national totals. Breakdowns by goods, value or merchant are on the Analysis tab.</p>
+            <div id="chControls" class="ch-controls">
+                <label>Accounting year starts
+                    <select id="dateStart" class="form-select form-select-sm w-auto"></select>
+                </label>
+                <label>Periods
+                    <select id="period" class="form-select form-select-sm w-auto">
+                        <option value="month">months</option>
+                        <option value="quarter">quarters</option>
+                        <option value="year" selected>years</option>
+                    </select>
+                </label>
+                <label id="chGhostWrap" class="form-check" style="display: none">
+                    <input class="form-check-input" type="checkbox" id="chGhost">
+                    <span>Compare with all surviving ladings of each type</span>
+                </label>
+                <button id="resetZoomButton" class="btn btn-sm btn-outline-secondary" type="button" disabled>
+                    Reset zoom
                 </button>
+                <span class="ch-hint">Drag across the chart to zoom in; double-click to zoom out.</span>
+                <span id="chZoomState" aria-live="polite"></span>
             </div>
-            <canvas id="ladingChart"></canvas>
-            <div class="text-center mt-3">
-                <span class="fst-italic small text-secondary">
-                    *Enrolled Accounts Totals compiled from
-                    <a tabindex="0" class="text-decoration-underline" role="button"
-                       data-bs-toggle="popover"
-                       data-bs-trigger="focus"
-                       data-bs-html="true"
-                       title="Sources Used"
-                       data-bs-content="
-                           <ul class='ps-3 mb-0'>
-                                <li>Carus-Wilson, E. M., and O. Coleman. <i>England's Export Trade</i>. Oxford: Clarendon Press, 1963.</li>
-                                <li>Fischer, D. <i>The Development and Organisation of English Trade to Asia: 1553-1605</i>. PhD diss., SOAS University of London, 1970.</li>
-                                <li>Gould, J. D. <i>The Great Debasement: Currency and the Economy in Mid-Tudor England</i>. New York: Oxford University Press, 1970.</li>
-                                <li>Jenks, S. <i>List & Index Society</i>, vols. 348, 370.</li>
-                            </ul>
-                           <p class='mt-2'><em>Compiled by Maria Grove-Gordillo.</em></p>
-                           ">
-                       various sources</a>.
-                </span>
-                <a href="data/enrolled/MGG_Enrolled_Customs.xlsx" title="Download Excel file" data-bs-toggle="tooltip">
-                    <i class="fas fa-file-excel"></i>
-                </a>
+            <div id="chStatus" role="status" hidden></div>
+            <div id="chNotes"></div>
+            <div id="chChart"></div>
+            <div id="chActions" class="ch-actions">
+                <button type="button" class="btn btn-sm btn-outline-secondary" data-action="csv">Download the
+                    figures (CSV)</button>
+                <button type="button" class="btn btn-sm btn-outline-secondary" data-action="enrolled-csv">Enrolled
+                    figures (CSV)</button>
+                <button type="button" class="btn btn-sm btn-outline-secondary" data-action="svg">SVG</button>
+                <button type="button" class="btn btn-sm btn-outline-secondary" data-action="png">PNG</button>
+                <button type="button" class="btn btn-sm btn-outline-secondary" data-action="table"
+                        aria-expanded="false" aria-controls="chTable">Show table</button>
             </div>
+            <div id="chTable" class="table-responsive" hidden></div>
+            <p class="ch-credit">Enrolled totals compiled by Maria Grove-Gordillo from
+                <a tabindex="0" class="text-decoration-underline" role="button"
+                   data-bs-toggle="popover"
+                   data-bs-trigger="focus"
+                   data-bs-html="true"
+                   title="Sources Used"
+                   data-bs-content="
+                       <ul class='ps-3 mb-0'>
+                            <li>Carus-Wilson, E. M., and O. Coleman. <i>England's Export Trade</i>. Oxford: Clarendon Press, 1963.</li>
+                            <li>Fischer, D. <i>The Development and Organisation of English Trade to Asia: 1553-1605</i>. PhD diss., SOAS University of London, 1970.</li>
+                            <li>Gould, J. D. <i>The Great Debasement: Currency and the Economy in Mid-Tudor England</i>. New York: Oxford University Press, 1970.</li>
+                            <li>Jenks, S. <i>List & Index Society</i>, vols. 348, 370.</li>
+                        </ul>
+                       <p class='mt-2'><em>Compiled by Maria Grove-Gordillo.</em></p>
+                       ">various sources</a>.
+                <a href="data/enrolled/MGG_Enrolled_Customs.xlsx" title="Download her spreadsheet (Excel)"
+                   data-bs-toggle="tooltip"><i class="fas fa-file-excel"></i> spreadsheet</a>
+            </p>
         </div>
     </div>
     <div class="tab-pane fade mt-3" id="mapPane" role="tabpanel">
         <div id="map"></div>
+    </div>
+    <div class="tab-pane fade mt-3" id="analysisPane" role="tabpanel" aria-labelledby="analysis-tab">
+        <p id="anFilterNote">These views follow the filters set on the Table tab (dates, customs types, direction,
+            search choices, kinds of goods, filter text). Go back there to change them.</p>
+        <aside class="an-example" role="note">
+            <strong>These are examples, not findings.</strong> They show some ways the data can be counted and drawn,
+            resting on choices you may well want to make differently. Take what is useful, then download the data
+            and do your own.
+            <span class="an-example-actions">
+                <button type="button" class="btn btn-sm btn-primary" id="anNotebook" disabled>
+                    <i class="fas fa-book me-1"></i>Jupyter notebook for this tab</button>
+                <a class="btn btn-sm btn-outline-primary" href="data/tables/london-customs-accounts-tables.zip">All the tables (zip)</a>
+                <a href="data/tables/datapackage.json" target="_blank" rel="noopener">What the columns mean</a> ·
+                <a href="https://docuracy.github.io/London_Customs_Accounts/documentation/content/analysis-tab.html" target="_blank" rel="noopener">How these views are made</a>
+            </span>
+        </aside>
+        <div id="anStatus" role="status" hidden></div>
+        <div id="anBody" hidden>
+            <section id="anSummary" aria-label="The selection"></section>
+            <div id="anControls"></div>
+            <div id="anViews">
+                <section class="an-card" id="anCoverage" aria-labelledby="coverage-title"></section>
+                <section class="an-card" id="anGoods" aria-labelledby="goods-title"></section>
+                <section class="an-card" id="anDirection" aria-labelledby="direction-title"></section>
+                <section class="an-card" id="anUnits" aria-labelledby="units-title"></section>
+                <section class="an-card" id="anQuantity" aria-labelledby="quantity-title"></section>
+                <section class="an-card" id="anValueCover" aria-labelledby="value-coverage-title"></section>
+                <section class="an-card" id="anValue" aria-labelledby="value-title"></section>
+                <section class="an-card" id="anStatus2" aria-labelledby="status-title"></section>
+                <section class="an-card" id="anEvents" aria-labelledby="ladings-title"></section>
+                <section class="an-card" id="anSeason" aria-labelledby="season-title"></section>
+                <section class="an-card" id="anTogether" aria-labelledby="together-title"></section>
+                <section class="an-card" id="anMerchants" aria-labelledby="merchants-title"></section>
+            </div>
+        </div>
     </div>
 </div>
 

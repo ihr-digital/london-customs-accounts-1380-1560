@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Networks – London Customs Accounts</title>
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link href="css/libs/bootstrap.min.css" rel="stylesheet">
+    <link href="css/network.css" rel="stylesheet">
+    <!-- listed so that the deploy stamps them (process/stamp_assets.py); network-app.js starts the worker from these -->
+    <link rel="prefetch" id="workerSrc" href="js/network-worker.js">
+    <link rel="prefetch" id="coreSrc" href="js/network-core.js">
+    <script src="js/libs/d3.v7.min.js" defer></script>
+    <script src="js/people_sets.js" defer></script>
+    <script src="js/network-graph.js" defer></script>
+    <script src="js/network-export.js" defer></script>
+    <script src="js/network-app.js" defer></script>
+    <script src="js/preview-gate.js?v=1"></script>
+</head>
+<body>
+
+<header class="nw-head">
+    <div>
+        <h1>Networks of merchants and shipmasters</h1>
+        <p class="nw-sub"><a href="index.html">London Customs Accounts, 1380–1560</a>
+            <span class="badge bg-warning text-dark">Under development</span></p>
+        <p class="nw-sub">Analysis design and initial development: María Grove-Gordillo</p>
+    </div>
+    <div class="nw-actions">
+        <button type="button" class="btn btn-primary btn-sm" id="btnExample" disabled>Worked example: cordovan importers</button>
+        <button type="button" class="btn btn-outline-secondary btn-sm" id="btnNew" disabled>Start again</button>
+        <button type="button" class="btn btn-outline-secondary btn-sm" id="btnOpen" disabled>Open saved…</button>
+        <button type="button" class="btn btn-outline-secondary btn-sm" id="btnSave" disabled>Save to file</button>
+        <button type="button" class="btn btn-outline-secondary btn-sm" id="btnLink" disabled>Copy link</button>
+        <button type="button" class="btn btn-outline-info btn-sm" id="btnHelp" aria-expanded="false">How to use this page</button>
+        <input type="file" id="fileOpen" accept=".json,application/json" hidden>
+    </div>
+</header>
+
+<aside class="nw-example" role="note">
+    <strong>This page is an example, not the last word.</strong> It shows one way of drawing connections out of the
+    accounts, resting on choices you may well want to make differently. Take what is useful, then
+    <a href="data/tables/london-customs-accounts-tables.zip">download the data</a> and do your own.
+    <a href="https://docuracy.github.io/London_Customs_Accounts/documentation/content/network-methods.html" target="_blank" rel="noopener">How everything here is calculated</a> ·
+    <a href="data/tables/datapackage.json" target="_blank" rel="noopener">What the columns mean</a>
+</aside>
+
+<section id="help" class="nw-help" hidden>
+    <ol>
+        <li><strong>Choose a cluster</strong> (left). Say which cargos you are interested in: a commodity, a stated
+            status, a surname, a shipmaster, years, and so on. Every merchant named in such a cargo becomes a
+            <em>member</em>. Conditions can be combined with <em>all</em> (and), <em>any</em> (or) and <em>is not</em>.</li>
+        <li><strong>Review it.</strong> <em>Members</em> lists who is in. <em>Suggestions</em> ranks other names that look
+            connected and says why; accept or reject each. Nothing is added unless you add it.</li>
+        <li><strong>Read the network</strong> (centre). Circles are merchants, squares are shipmasters; orange circles are
+            your members. Click a name or a line to see the ladings behind it. Drag a name to pin it; scroll to zoom.</li>
+        <li><strong>Through time.</strong> Choose a year window under the network and press play. The strip shows which
+            years have a surviving account: an empty year is missing evidence, not an absence of trade.</li>
+        <li><strong>Keep your work.</strong> <em>Save to file</em> records the rules, your decisions and your notes. The
+            address bar also holds the current view.</li>
+    </ol>
+    <p>Fuller guide: <a href="https://docuracy.github.io/London_Customs_Accounts/documentation/content/network.html" target="_blank" rel="noopener">Merchant networks</a>.
+        The algorithms: <a href="https://docuracy.github.io/London_Customs_Accounts/documentation/content/network-methods.html" target="_blank" rel="noopener">How the network page calculates</a>.</p>
+    <dl>
+        <dt>Names are not people</dt>
+        <dd>By default one “merchant” is a <em>name group</em>: one spelling within a period of years. One person spelled two
+            ways appears twice, and two people with one name may appear once. Click a name to see possible matches, merge
+            them, or separate some of its cargos.</dd>
+        <dt>A lading is not always a ship</dt>
+        <dd>Some accounts are arranged by date or journal entry, so “shared a lading” does not always mean “shared a
+            voyage”. Tick <em>only ladings that are ships</em> to be strict.</dd>
+        <dt>Line weight</dt>
+        <dd><em>Count</em>: merchant–shipmaster = number of ladings in which that merchant had goods under that master;
+            merchant–merchant = number of ladings both appear in; shipmaster–shipmaster = number of merchants who used
+            both. <em>Size-corrected</em>: each shared occasion counts 1/(n−1), where n is the number of merchants on the
+            lading (for shipmaster pairs, the number of masters that merchant used), so a crowded lading says less.</dd>
+        <dt>Measures and groups</dt>
+        <dd>Degree, betweenness, components and groups are computed on the names actually drawn, after your filters.
+            Detected groups are exploratory: they change with the filters and with how names are merged.</dd>
+    </dl>
+    <p class="text-muted small mb-0">Analysis design and initial development (the three networks and a focus group of merchants with
+        their co-shippers, first worked for the cordovan importers): <strong>María Grove-Gordillo</strong>.</p>
+</section>
+
+<div id="status" class="nw-status" role="status">Loading the data…</div>
+
+<main class="nw-main">
+    <aside class="nw-panel nw-cluster" aria-label="Cluster">
+        <label class="nw-label" for="clusterName">Cluster name</label>
+        <input type="text" id="clusterName" class="form-control form-control-sm" placeholder="e.g. Cordovan importers">
+        <div class="nw-tabs" role="tablist">
+            <button type="button" role="tab" data-tab="rules" class="active">1. Rules</button>
+            <button type="button" role="tab" data-tab="members">2. Members <span class="nw-count" id="nMembers">0</span></button>
+            <button type="button" role="tab" data-tab="suggest">3. Suggestions</button>
+            <button type="button" role="tab" data-tab="notes">Decisions &amp; notes</button>
+        </div>
+
+        <div data-pane="rules">
+            <div id="rules"></div>
+            <button type="button" class="btn btn-primary btn-sm w-100 mt-2" id="btnApply" disabled>Find members</button>
+            <div id="ruleResult" class="nw-note"></div>
+        </div>
+
+        <div data-pane="members" hidden>
+            <div class="input-group input-group-sm mb-2">
+                <input type="search" id="addName" class="form-control" placeholder="Add a merchant by name…" aria-label="Add a merchant by name">
+            </div>
+            <div id="addResults"></div>
+            <fieldset class="nw-group nw-share">
+                <legend class="nw-h">Share with the Table tab</legend>
+                <div class="input-group input-group-sm mb-1">
+                    <select id="peopleSource" class="form-select" aria-label="A group of people to add"></select>
+                    <button type="button" class="btn btn-outline-success" id="btnAddPeople" disabled>Add</button>
+                </div>
+                <p class="nw-note" id="noPeople" hidden>To bring people here, choose them on the
+                    <a href="index.html">Table tab</a> (its search box) and press <em>Open in network</em>.</p>
+                <button type="button" class="btn btn-outline-primary btn-sm w-100" id="btnToTable" disabled>Show these members on the Table</button>
+                <p class="nw-note">The Table’s Chart, Map and Analysis tabs then follow the same people.</p>
+            </fieldset>
+            <div id="memberList" class="nw-list"></div>
+        </div>
+
+        <div data-pane="suggest" hidden>
+            <p class="nw-note">Names outside the cluster, ranked by how much they resemble its members. This is a list to
+                check, not a finding.</p>
+            <div class="nw-row" id="suggestStatus">
+                <span>Only names stated as</span>
+                <label><input type="checkbox" value="alien"> alien</label>
+                <label><input type="checkbox" value="hanse"> Hanse</label>
+                <label><input type="checkbox" value="spanish"> Spanish</label>
+                <label><input type="checkbox" value="denizen"> denizen</label>
+            </div>
+            <div class="nw-row">
+                <span>Active between</span>
+                <input type="number" id="sugFrom" class="nw-num" min="1370" max="1570" aria-label="From year">
+                <span>and</span>
+                <input type="number" id="sugTo" class="nw-num" min="1370" max="1570" aria-label="To year">
+            </div>
+            <button type="button" class="btn btn-primary btn-sm w-100" id="btnSuggest" disabled>Suggest names</button>
+            <div id="weights"></div>
+            <div id="suggestList" class="nw-list"></div>
+        </div>
+
+        <div data-pane="notes" hidden>
+            <div id="decisions"></div>
+            <label class="nw-label" for="notes">Your notes (saved with the cluster)</label>
+            <textarea id="notes" class="form-control form-control-sm" rows="6"></textarea>
+        </div>
+    </aside>
+
+    <section class="nw-centre" aria-label="Network">
+        <div class="nw-toolbar">
+            <label>Network
+                <select id="vProj" class="form-select form-select-sm">
+                    <option value="ms">Merchants and shipmasters</option>
+                    <option value="mm">Merchants who shared a lading</option>
+                    <option value="ss">Shipmasters who shared a merchant</option>
+                </select></label>
+            <label>Show
+                <select id="vScope" class="form-select form-select-sm">
+                    <option value="co">Members and their co-shippers</option>
+                    <option value="members">Members only</option>
+                    <option value="all">Everyone (no cluster needed)</option>
+                </select></label>
+            <label>Links counted on
+                <select id="vLinks" class="form-select form-select-sm">
+                    <option value="all">Every shipment</option>
+                    <option value="matching">Only cargos matching the rules</option>
+                </select></label>
+            <label>Line weight
+                <select id="vWeight" class="form-select form-select-sm">
+                    <option value="count">Count</option>
+                    <option value="size">Size-corrected</option>
+                </select></label>
+        </div>
+        <details class="nw-filters" id="filters">
+            <summary>Filters and limits <span id="filterSummary" class="text-muted"></span></summary>
+            <div class="nw-row">
+                <span>Years</span>
+                <input type="number" id="vFrom" class="nw-num" min="1370" max="1570" aria-label="From year">
+                <span>to</span>
+                <input type="number" id="vTo" class="nw-num" min="1370" max="1570" aria-label="To year">
+            </div>
+            <div class="nw-row" id="vTypes"><span>Customs</span></div>
+            <div class="nw-row" id="vDirs">
+                <span>Direction</span>
+                <label><input type="checkbox" value="import"> import</label>
+                <label><input type="checkbox" value="export"> export</label>
+                <label><input type="checkbox" value="unknown"> not known</label>
+            </div>
+            <div class="nw-row" id="vStatus">
+                <span>Cargos of merchants stated</span>
+                <label><input type="checkbox" value="alien"> alien</label>
+                <label><input type="checkbox" value="hanse"> Hanse</label>
+                <label><input type="checkbox" value="spanish"> Spanish</label>
+                <label><input type="checkbox" value="denizen"> denizen</label>
+                <label><input type="checkbox" value="none"> not stated</label>
+            </div>
+            <div class="nw-row">
+                <label><input type="checkbox" id="vShip"> Only ladings that are ships</label>
+                <label>Leave out ladings with more than <input type="number" id="vCap" class="nw-num" min="0" step="5"> merchants (0 = no limit)</label>
+            </div>
+            <div class="nw-row">
+                <label>Weakest line shown <input type="number" id="vMin" class="nw-num" min="0" step="0.5"></label>
+                <label>Most names drawn <input type="number" id="vMax" class="nw-num" min="10" max="1500" step="10"></label>
+                <label><input type="checkbox" id="vIsolates"> Show members with no line</label>
+            </div>
+        </details>
+        <div class="nw-canvas">
+            <canvas id="graph" aria-label="Network drawing. The same links are listed in the table below."></canvas>
+            <div id="empty" class="nw-empty">
+                <p>No network yet.</p>
+                <p><button type="button" class="btn btn-primary" id="btnExample2" disabled>Load the worked example: cordovan importers</button></p>
+                <p class="text-muted small">or set your own rules on the left and press <em>Find members</em>,
+                    or choose <em>Show: everyone</em>.</p>
+            </div>
+        </div>
+
+        <div class="nw-toolbar nw-look">
+            <label>Size by
+                <select id="lSize" class="form-select form-select-sm">
+                    <option value="weighted">Weighted degree</option>
+                    <option value="degree">Degree (number of links)</option>
+                    <option value="betweenness">Betweenness</option>
+                    <option value="ladings">Number of ladings</option>
+                </select></label>
+            <label>Colour by
+                <select id="lColour" class="form-select form-select-sm">
+                    <option value="role">Member / role</option>
+                    <option value="status">Stated status</option>
+                    <option value="community">Detected group (exploratory)</option>
+                    <option value="component">Connected component</option>
+                </select></label>
+            <label>Spread <input type="range" id="lCharge" min="20" max="400" value="90"></label>
+            <label>Line length <input type="range" id="lDistance" min="15" max="180" value="50"></label>
+            <div class="nw-buttons">
+                <button type="button" class="btn btn-outline-secondary btn-sm" id="btnPause">Pause layout</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm" id="btnRelayout">Lay out again</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm" id="btnUnpin">Unpin all</button>
+                <button type="button" class="btn btn-outline-secondary btn-sm" id="btnFit">Fit</button>
+            </div>
+        </div>
+
+        <div class="nw-time">
+            <div class="nw-row">
+                <label>Time
+                    <select id="tMode" class="form-select form-select-sm">
+                        <option value="all">Whole period</option>
+                        <option value="year">One year at a time</option>
+                        <option value="five">Five years at a time</option>
+                        <option value="cum">Accumulating</option>
+                    </select></label>
+                <button type="button" class="btn btn-outline-primary btn-sm" id="btnPlay" disabled>▶ Play</button>
+                <input type="range" id="tYear" min="1380" max="1560" value="1380" aria-label="Year" disabled>
+                <output id="tLabel">whole period</output>
+            </div>
+            <canvas id="coverage" height="54" aria-label="Years with surviving accounts"></canvas>
+            <div class="nw-note" id="coverageNote"></div>
+        </div>
+
+        <div id="basis" class="nw-basis"></div>
+
+        <div class="nw-export">
+            <span>Export:</span>
+            <button type="button" class="btn btn-outline-secondary btn-sm" data-export="png" disabled>Picture (PNG)</button>
+            <button type="button" class="btn btn-outline-secondary btn-sm" data-export="svg" disabled>Picture (SVG)</button>
+            <button type="button" class="btn btn-outline-secondary btn-sm" data-export="video" disabled>Video of the timeline</button>
+            <button type="button" class="btn btn-outline-secondary btn-sm" data-export="gexf" disabled>Gephi (GEXF, with years)</button>
+            <button type="button" class="btn btn-outline-secondary btn-sm" data-export="nodes" disabled>Names (CSV)</button>
+            <button type="button" class="btn btn-outline-secondary btn-sm" data-export="edges" disabled>Links (CSV)</button>
+            <button type="button" class="btn btn-outline-secondary btn-sm" data-export="cargos" disabled>Members’ cargos (CSV)</button>
+        </div>
+
+        <details class="nw-tables" id="tables">
+            <summary>Tables of names and links, with measures</summary>
+            <div id="measureSummary" class="nw-note"></div>
+            <div class="nw-tablewrap"><table class="table table-sm table-hover" id="nodeTable"></table></div>
+            <div class="nw-tablewrap"><table class="table table-sm table-hover" id="edgeTable"></table></div>
+        </details>
+    </section>
+
+    <aside class="nw-panel nw-detail" aria-label="Details">
+        <div id="detail"><p class="nw-note">Click a name or a line in the network to see the ladings behind it.</p></div>
+    </aside>
+</main>
+
+<datalist id="dlConcepts"></datalist>
+<datalist id="dlGroups"></datalist>
+<datalist id="dlPorts"></datalist>
+<datalist id="dlAccounts"></datalist>
+</body>
+</html>

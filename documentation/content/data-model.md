@@ -21,6 +21,9 @@ docs/data/             Pipeline outputs and curated datasets (JSON, TSV, Parquet
 docs/data/ladings/     Per-volume ladings with annotations (tracked .json.gz; the .json intermediates are untracked)
 docs/data/records/     Per-volume cargo records (tracked .json.gz sidecars, fetched on demand)
 docs/data/discarded/   Paragraphs that are not cargos, per volume
+docs/data/tables/      Public CSV tables for notebooks (built at deploy time, never committed)
+docs/data/analysis/    Compact files the in-site analysis tools load (likewise)
+docs/notebooks/        Starter Jupyter notebooks, served with the site
 docs/symphonym/        Symphonym v8 ONNX model, as loaded by the browser (and by the name pipeline)
 docs/js/               JavaScript for browser editors and visualisations
 data/                  Source inputs: Word files, Book of Rates, customs officials spreadsheets
@@ -29,6 +32,12 @@ data/forename_seeds.json   Manual forename seed data supplementing DMNES
 documentation/         Sphinx source for this documentation site
 tools/                 Audits and test harnesses (e.g. tools/ladings/audit_losses.py, tools/pages/shot.py)
 ```
+
+## Published tables
+
+`process/build_tables.py` builds the tables described in
+[Using the data in Python / Jupyter](python-jupyter.md) from the committed ladings and
+cargo records. Its `TABLES` list is the single definition of the columns.
 
 ## Glossary entries
 

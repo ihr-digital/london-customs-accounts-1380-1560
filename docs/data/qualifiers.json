@@ -6147,8 +6147,7 @@
         "oystredge",
         "oystrege",
         "oystregge",
-        "castridge",
-        "estern"
+        "castridge"
       ],
       "gloss": "ostrich feather"
     },
@@ -9801,6 +9800,18 @@
         "hasPolygon": true,
         "osm_relation": "47806"
       }
+    },
+    "priest": {
+      "label": "priest",
+      "lang": "mul",
+      "forms": [
+        "prest",
+        "preste",
+        "pressid",
+        "presyd",
+        "priest"
+      ],
+      "gloss": "of the kind worn by priests (Jenks: \"prest cap\")"
     }
   }
 }

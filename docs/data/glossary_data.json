@@ -267491,6 +267491,64 @@
         "Containers & vessels"
       ],
       "sinceLeftovers": true
+    },
+    "diverse merchandise": {
+      "d": "Goods not named in the account: \"diverse\" or \"certain\" merchandise. (Heading agreed in the goods review, December 2026.)",
+      "q": [],
+      "x": [],
+      "f": [
+        {
+          "t": "diverse merchandise",
+          "s": [],
+          "w": 1
+        },
+        {
+          "t": "certain merchandise",
+          "s": [],
+          "w": 0
+        },
+        {
+          "t": "diversis mercandisis",
+          "s": [],
+          "w": 0
+        },
+        {
+          "t": "certis mercandisis",
+          "s": [],
+          "w": 0
+        },
+        {
+          "t": "divercis mercandisis",
+          "s": [],
+          "w": 0
+        }
+      ],
+      "aat": [],
+      "groups": [
+        "Unidentified"
+      ]
+    },
+    "satchel": {
+      "d": "A small bag, often with a shoulder strap (\"parvorum satules pro pueris\": small satchels for children).",
+      "q": [],
+      "x": [],
+      "f": [
+        {
+          "t": "satchel",
+          "s": [],
+          "w": 1
+        },
+        {
+          "t": "satules",
+          "s": [],
+          "w": 0
+        }
+      ],
+      "aat": [],
+      "groups": [
+        "Containers & vessels",
+        "Clothing, costume & accessories"
+      ]
     }
   },
   "qa_identifiers": {

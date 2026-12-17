@@ -55,8 +55,9 @@ const Tour = (() => {
          body: "Shows its cargos. Coloured words are what the tools recognised: hover for what they are, "
              + "click a name to find that person, and use <i class=\"fas fa-table\"></i> for the "
              + "tools' reading of a cargo: goods, quantity, measure, concept."},
-        {el: "#viewTabs .nav-item:nth-child(2)", title: "Table, Chart and Map",
-         body: "The same selection as a chart over time, or on a map of where the goods came from."},
+        {el: "#viewTabs .nav-item:nth-child(2)", title: "Table, Chart, Map and Analysis",
+         body: "The same selection as a chart over time, on a map of where the goods came from, "
+             + "or analysed by goods, quantity, value and merchant."},
         {el: "#exportButtons", title: "Take it with you",
          body: "Download the current selection, including as a PDF."},
         {el: "#tourBtn", title: "That's it",

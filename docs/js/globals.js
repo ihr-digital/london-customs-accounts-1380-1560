@@ -84,7 +84,7 @@ let filterState = {
 
 const accountingYears = {
     'modern': { name: 'Modern', month: 0, day: 1, tooltip: '1 January' },
-    'lady': { name: 'Lady Day', month: 2, day: 22, tooltip: '22 March' },
+    'lady': { name: 'Lady Day', month: 2, day: 25, tooltip: '25 March' },
     'mich': { name: 'Michaelmas', month: 8, day: 29, tooltip: '29 September' },
     'xmas': { name: 'Christmas', month: 11, day: 25, tooltip: '25 December' }
 };

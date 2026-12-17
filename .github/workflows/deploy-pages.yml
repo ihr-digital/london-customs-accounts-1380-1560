@@ -18,6 +18,9 @@ on:
     paths:
       - 'docs/**'
       - 'process/generate_jsonld.py'
+      - 'process/amounts.py'
+      - 'process/build_tables.py'
+      - 'process/cargo_ids.py'
       - 'documentation/**'
       - '.github/workflows/deploy-pages.yml'
   workflow_dispatch:  # allow manual trigger (always does full regeneration)
@@ -261,6 +264,15 @@ jobs:
         run: |
           rm -f docs/data/ladings/*.json
           echo "Remaining: $(ls docs/data/ladings/*.json.gz | wc -l) .json.gz files"
+
+      # ── Tables for notebooks and the in-site analysis files ──────────
+      # docs/data/tables/ and docs/data/analysis/ are never committed: built here from
+      # the committed ladings and records, then reconciled against them. A mismatch
+      # (e.g. records not rebuilt after a ladings change) fails the deploy.
+      - name: Build analysis tables
+        run: |
+          python3 -m process.build_tables
+          python3 -m process.build_tables --check
 
       # ── Build Sphinx documentation sidecar ───────────────────────────
       # Source lives in documentation/; output is placed in docs/documentation/

@@ -23,6 +23,15 @@ project: a digital humanities edition of medieval London customs accounts
 
 .. toctree::
    :maxdepth: 2
+   :caption: Analysing the data
+
+   Using the data in Python / Jupyter <content/python-jupyter.md>
+   The Analysis tab <content/analysis-tab.md>
+   Merchant networks <content/network.md>
+   How the network page calculates <content/network-methods.md>
+
+.. toctree::
+   :maxdepth: 2
    :caption: Curating the glossary
 
    Glossary Editor <content/glossary-editor.md>

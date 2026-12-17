@@ -66,6 +66,12 @@ person in an actual lading and gathers their variant spellings for you. It is
 also one click away in the search box: *similar…* on any person it offers.
 :::
 
+### Groups of people
+
+With people chosen, **Open in network** (beside their names) makes them a cluster on the
+[merchant network page](network.md). The network page can send a cluster back to the Table. Groups sent either
+way are remembered by your browser, and are offered again under **Advanced → Saved groups of people**.
+
 ## Reading the accounts
 
 ### What the dates mean
@@ -239,8 +245,8 @@ every one.
 
 ## Sharing and export
 
-The icons to the left of the tabs act on **the current filtered set**, not on
-the whole corpus.
+The icons beside the tabs act on **the current filtered set**, not on
+the whole corpus, except the last, which is a link.
 
 - **Link** — copies the page URL. The URL carries the filters *and* the open
   tab, so a link reproduces exactly what you are looking at.
@@ -252,8 +258,21 @@ the whole corpus.
   `supplied_note` say what is described under
   [Reading the accounts](#reading-the-accounts). Number signs are written into
   `cargo_text` and `heading`.
+  `direction` is `import`, `export` or `indeterminate` (not known).
+  The last columns say who and what each cargo travelled with: see
+  [Masters, ships and merchants](python-jupyter.md#masters-ships-and-merchants).
 - **JSON** — the filtered ladings as data, with the same account fields.
   *Right-click* to include annotations. Here `text` is left without number signs;
-  `number_signs` lists them as `[position, sign]`.
+  `number_signs` lists them as `[position, sign]`. `direction` is `import`,
+  `export` or `unknown`; the older `export` field (true or false) is absent where
+  the direction is not known, so do not read its absence as "import".
+- **Goods table** — a CSV with one row per commodity per cargo, keeping only the
+  cargos that meet the filter themselves, with quantities, units, concepts,
+  merchants and the cargo's money. It fetches about 16 MB the first time. Its
+  columns are described under
+  [Downloads from the table](python-jupyter.md#downloads-from-the-table).
 - **PDF** — prints the filtered table, keeping the colour coding. Cargos that
   do not name a chosen term, kind of goods or person are omitted.
+- **Full data tables** — a link to
+  [Using the data in Python / Jupyter](python-jupyter.md): the whole corpus as
+  tables, and a ready-made notebook.

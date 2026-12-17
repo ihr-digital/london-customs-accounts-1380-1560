@@ -278,19 +278,27 @@
         const $row = $("#personFilterRow");
         if (!$chips.length) return;
         const list = filterState.personFilter || [];
+        $("#peopleToNetwork").toggleClass("d-none", !list.length);
         if (list.length === 0) {
-            $chips.empty();
-            $row.addClass("d-none");
+            if (window.peopleSetMissing) {
+                $chips.html('<span class="small text-danger">The group of people in this link is saved in another browser, so no people are chosen here.</span>');
+                $row.removeClass("d-none");
+            } else {
+                $chips.empty();
+                $row.addClass("d-none");
+            }
             return;
         }
-        const html = list.map(e => {
+        const SHOWN = 12;       // a whole group from the network page can be hundreds
+        const more = list.length - SHOWN;
+        const html = list.slice(0, SHOWN).map(e => {
             const label = $('<div>').text(e.label || `pid:${e.pid}`).html();
             const pid = $('<div>').text(e.pid).html();
             return `<span class="badge person-filter-chip me-1 mb-1" data-pid="${pid}">
                 ${label}
                 <button type="button" class="btn-close btn-close-white btn-sm ms-2 person-chip-remove" aria-label="Remove"></button>
             </span>`;
-        }).join("");
+        }).join("") + (more > 0 ? `<span class="badge text-bg-secondary mb-1">and ${more} more people</span>` : "");
         $chips.html(html);
         $row.removeClass("d-none");
     }

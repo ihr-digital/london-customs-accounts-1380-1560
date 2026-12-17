@@ -33,6 +33,7 @@ Measured from the committed data files on 17 November 2026: the lading files (`d
 - **[The Chart](using-the-chart.md)** — the filtered ladings against the enrolled customs totals.
 - **[The Map](using-the-map.md)** — the corpus gazetteer, and how to make the map follow the Table's filters.
 - **[The More menu](more-resources.md)** — glossary, customs officials, name clusters, and the surviving account books.
+- **[Using the data in Python / Jupyter](python-jupyter.md)** — the whole corpus as tables, with a data dictionary, a starter notebook and the cautions that go with them.
 
 ## What's in the rest of this documentation
 

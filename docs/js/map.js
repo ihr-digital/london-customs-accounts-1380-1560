@@ -1109,14 +1109,14 @@ function applyMapFilter(map) {
 /**
  * Called by the table whenever its filters change. Safe before the map exists.
  */
-window.mlcaTableFiltered = function (ladings) {
+window.mlcaOnTableFiltered(function (ladings) {
     mapFilter.ladings = ladings;
     mapFilter.byYear = null;              // the table moved; the buckets are stale
     provenance.ids = null;
     provenance.ready = true;              // the corpus is loaded: see `provenance`
     if (timeline.on) prepareTimeline();
     if (window._map) applyMapFilter(window._map);
-};
+});
 
 
 /**

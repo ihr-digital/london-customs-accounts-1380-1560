@@ -96,6 +96,16 @@ const CargoRecord = (() => {
         }).join('') + '</ol>';
     }
 
+    // The value read from a quantity, else the words as written. `value` is a number (a
+    // string in records built before Dec 2026); thousands are grouped where the account
+    // wrote them so.
+    function quantityText(q) {
+        if (q.value == null) return String(q.w || '').trim();
+        if (typeof q.value === 'number' && /\d,\d/.test(q.w || ''))
+            return q.value.toLocaleString('en-GB', {maximumFractionDigits: 4});
+        return String(q.value).trim();
+    }
+
     // What the edition says about the account this cargo is in, and any note that part of
     // the cargo was supplied from another source.
     function accountNotes(cargo, footnotes, date) {
@@ -124,9 +134,12 @@ const CargoRecord = (() => {
         ].filter(Boolean).join(' · ');
 
         const rows = (record.rows || []).map(r => {
-            const qty = r.quantity
-                ? esc(String(r.quantity.value != null ? r.quantity.value : r.quantity.w).trim()) + signOf(r.quantity) : '';
-            const measure = r.measure ? esc(r.measure.key || r.measure.w) : '<span class="cr-none">counted</span>';
+            const qty = r.quantity ? esc(quantityText(r.quantity)) + signOf(r.quantity) : '';
+            // "~" marks a measure with no glossary entry. "~half pecia" reads as it stands (the
+            // written word alone would lose the half); otherwise show the words written
+            const unit = r.measure && r.measure.key;
+            const measure = r.measure ? esc(unit && unit.startsWith('~half ') ? unit.slice(1)
+                : unit && unit[0] !== '~' ? unit : r.measure.w) : '<span class="cr-none">counted</span>';
             // The container it travelled in, where the cargo named one: "1 cista cum 29
             // peciis tele lini" is ONE lot of cloth in a chest, not a chest and some cloth.
             const container = (r.container || []).map(c =>
@@ -149,7 +162,9 @@ const CargoRecord = (() => {
             const materials = (concept.materials || []).length
                 ? `<div class="cr-materials">material: ${(concept.materials || []).map(idLink).join(', ')}</div>` : '';
             return `<tr>
-                <td class="cr-goods">${esc((r.span || {}).w)}${r.carrier !== undefined
+                <td class="cr-goods">${(r.concept || {}).match_quality === 'implied' && !(r.span || {}).w
+                    ? '<span class="cr-none" title="the entry does not name the goods">implied</span>'
+                    : esc((r.span || {}).w)}${r.carrier !== undefined
                     ? ` <span class="cr-from" title="the numbered ship above">(ship ${r.carrier + 1})</span>` : ''}${quals ? `<div class="cr-quals">${quals}</div>` : ''}</td>
                 <td class="cr-qty">${qty}${extra ? `<div>${extra}</div>` : ''}</td>
                 <td class="cr-measure">${measure}${container

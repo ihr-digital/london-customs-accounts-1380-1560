@@ -106,13 +106,6 @@ $(() => {
         sanitize: false,
     });
 
-    $('#resetZoomButton').on('click', function () {
-        $(this).popover('hide');
-        if (chart) {
-            chart.resetZoom();
-        }
-    });
-
     $("#dateSelectors select").on("focus click", function (event) {
         $(this).tooltip('hide');
     });
@@ -255,22 +248,37 @@ $(() => {
         applyFilters();
     });
 
-    $('#chart-tab').on('shown.bs.tab', function () {
-        renderChart();
-    })
-
-    populateAccountingYearOptions();
-
-    $('#dateStart, #period').on('change', function() {
-        renderChart();
-    }).on('click', function () {
-        $(this).tooltip('hide');
+    // Groups of people shared with the network page (people_sets.js).
+    $("#peopleToNetwork").on("click", () => {
+        const set = PeopleSets.save({source: "table", people: filterState.personFilter});
+        if (set) location.href = "network.html#set=" + set.id;
+        else alert("This browser would not store the group (private window, or storage full).");
     });
+    const listSavedPeople = () => {
+        const sets = PeopleSets.list();
+        $("#savedPeople").toggleClass("d-none", !sets.length).empty()
+            .append(new Option("Saved groups of people…", ""))
+            .append(sets.map(s => new Option(`${s.name} (${s.people.length})`, s.id)));
+    };
+    $("#advancedToggle").on("click", listSavedPeople);
+    $("#savedPeople").on("change", async function () {
+        const set = PeopleSets.get(this.value);
+        this.value = "";
+        if (!set) return;
+        window.peopleSetMissing = false;
+        filterState.personFilter = set.people.map(p => ({pid: String(p.pid), label: p.label}));
+        renderPersonChips();
+        updateURLFromFilterState();
+        await applyFilters();
+    });
+
+    // The Chart tab wires its own controls and its shown.bs.tab handler (chart_view.js).
+    ChartView.init();
 
     // The open tab is URL state: record it when it changes, and restore it on
     // arrival, so a link to the map opens the map.
-    const VIEWS = {'table-tab': 'table', 'chart-tab': 'chart', 'map-tab': 'map'};
-    $('#table-tab, #chart-tab, #map-tab').on('shown.bs.tab', function () {
+    const VIEWS = {'table-tab': 'table', 'chart-tab': 'chart', 'map-tab': 'map', 'analysis-tab': 'analysis'};
+    $('#table-tab, #chart-tab, #map-tab, #analysis-tab').on('shown.bs.tab', function () {
         window.mlcaView = VIEWS[this.id] || 'table';
         if (typeof updateURLFromFilterState === 'function') updateURLFromFilterState();
     });

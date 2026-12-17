@@ -1,0 +1,117 @@
+/* chart.css -- the Chart tab (js/chart_view.js). The marks carry their own presentation
+   attributes, so that the SVG and PNG downloads look like the screen; this file styles
+   only the HTML around the chart. */
+
+#chartPane {
+    --ch-border: #e2e0da;
+    --ch-muted: #55524d;
+}
+
+.ch-lede, #chNotes p, .ch-note, .ch-credit {
+    font-size: 0.85rem;
+    color: var(--ch-muted);
+    margin-bottom: 0.35rem;
+}
+
+.ch-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    align-items: flex-end;
+    padding: 0.4rem 0;
+    border-bottom: 1px solid var(--ch-border);
+    margin-bottom: 0.5rem;
+}
+
+.ch-controls label {
+    font-size: 0.8rem;
+    color: var(--ch-muted);
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+}
+
+.ch-controls .form-check {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.35rem;
+    margin: 0 0 0.3rem;
+}
+
+.ch-hint, #chZoomState {
+    font-size: 0.8rem;
+    color: var(--ch-muted);
+    align-self: center;
+}
+
+#chStatus {
+    padding: 0.5rem 0;
+    color: var(--bs-primary);
+}
+
+#chChart {
+    width: 100%;
+    margin: 0.35rem 0;
+}
+
+#chChart svg {
+    display: block;
+    user-select: none;
+}
+
+#chChart .ch-hit {
+    cursor: crosshair;
+}
+
+#chChart .ch-hit:focus {
+    outline: none;
+}
+
+#chChart .ch-hit:focus-visible {
+    outline: 2px solid var(--bs-primary);
+}
+
+.ch-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+}
+
+#chTable {
+    max-height: 22rem;
+    overflow: auto;
+    margin-top: 0.5rem;
+    font-size: 0.8rem;
+}
+
+.ch-tip {
+    position: fixed;
+    z-index: 2000;
+    background: #fff;
+    color: #191919;
+    border: 1px solid #bbb;
+    border-radius: 5px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+    padding: 0.35rem 0.55rem;
+    font-size: 0.8rem;
+    line-height: 1.35;
+    max-width: min(24rem, 92vw);
+    pointer-events: none;
+}
+
+.ch-tip .ch-tip-dates, .ch-tip .ch-note {
+    color: #5f5f5f;
+    font-size: 0.75rem;
+}
+
+.ch-tip .ch-key {
+    display: inline-block;
+    width: 12px;
+    height: 3px;
+    margin-right: 0.35rem;
+    vertical-align: middle;
+}
+
+.ch-credit {
+    margin-top: 0.75rem;
+}

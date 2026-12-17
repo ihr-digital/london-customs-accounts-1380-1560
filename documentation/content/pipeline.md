@@ -31,6 +31,9 @@ python -m process.cargo_records --write       # -> docs/data/records/<volume>.js
 # Search (re-run after ANY glossary, qualifier, lading, gazetteer or person change):
 python3 -m process.build_search               # vocab -> encoder -> name vectors, + parity check
 python3 -m process.build_search --check       # exit 1 if anything is stale
+# Tables for notebooks and the Analysis tab (the deploy runs both; nothing is committed):
+python3 -m process.build_tables               # -> docs/data/tables/ and docs/data/analysis/
+python3 -m process.build_tables --check       # reconcile them against the ladings
 ```
 
 Notes on the order:
@@ -75,6 +78,7 @@ Notes on the order:
 | `process/cargo_structure.py`, `process/cargo_structure_apply.py` | The cargo structure model (a CRF over the rules' and taggers' readings) and its application to the corpus |
 | `process/build_search.py` | Rebuilds everything the site's search reads (`build_search_vocab`, `build_search_encoder`, `build_name_phonetic`); `--check` reports staleness |
 | `process/recover_lost_cargos.py`, `process/discard_noncargos.py`, `process/reannotate_recovered.py` | One-off, re-runnable corrections applied to the committed ladings (restoring cargos the old parser lost; moving non-cargos to `discarded/`) |
+| `process/build_tables.py` | The public CSV tables ([Using the data in Python / Jupyter](python-jupyter.md)) and the files the in-site analysis tools load; standard library only |
 | `process/generate_jsonld.py` | Produces per-entity JSON-LD for the Linked Data API |
 | `process/publish_ihr.py` | Snapshots the public site into the IHR publication repository |
 | `process/statistics.py` | `CustomsStatisticsAnalyzer` for merchant/master/cargo stats |
