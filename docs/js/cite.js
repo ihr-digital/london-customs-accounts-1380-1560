@@ -4,7 +4,7 @@
 //   Cite.bibtex()  a BibTeX @misc entry
 //   Cite.ris()     an RIS record (Zotero, EndNote, Mendeley)
 //
-// AUTHORS, TITLE AND DOI MIRROR CITATION.cff at the repository root, which is what
+// AUTHORS, TITLE AND DOI MIRROR CITATION.cff at the repository root (the IHR copy is the authoritative one; publish_ihr must NOT overwrite it), which is what
 // GitHub's "Cite this repository" reads. Change one, change the other. The DOI is the
 // CONCEPT doi, which always resolves to the newest release.
 //
