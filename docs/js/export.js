@@ -2,6 +2,14 @@
 
 const exportButtonOptions = [
     {
+        // First, and blue, so it reads as a signpost rather than another export. tour.js
+        // listens for the click on #tourBtn; this module only draws the button.
+        iconClass: "fas fa-signs-post",
+        title: "A short guided tour of the page",
+        action: "tour",
+        id: "tourBtn"
+    },
+    {
         iconClass: "fas fa-link",
         title: "Copy URL to clipboard",
         action: "copy-url" // Custom data attribute for action
@@ -59,7 +67,8 @@ function initializeExportButtons() {
 
         buttonsHtml += `
             <span tabindex="0"
-                  class="export"
+                  ${option.id ? `id="${option.id}"` : ''}
+                  class="export${option.action === 'tour' ? ' export-tour' : ''}"
                   data-bs-toggle="tooltip"
                   title="${option.title}"
                   data-action="${option.action}"
@@ -122,6 +131,9 @@ function buildCitation() {
         $clickedSpan.tooltip('hide');
 
         switch (action) {
+            case 'tour':
+                break;      // handled by tour.js, which listens on #tourBtn
+
             case 'copy-url':
                 copyToClipboard(window.location.href, $clickedSpan.find('i.fas'));
                 break;

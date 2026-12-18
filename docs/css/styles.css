@@ -243,6 +243,14 @@ h1 .date-range {
     color: var(--bs-danger) !important;
 }
 
+/* The Tour signpost: blue, to set it apart from the green export links. */
+.export-tour i {
+    color: var(--bs-primary) !important;
+}
+.export-tour:hover i {
+    color: var(--bs-info) !important;
+}
+
 .btn-check:checked + .btn-outline-secondary {
     background-color: rgba(108, 117, 125, 0.5);
     color: rgba(0, 0, 0, 0.7);

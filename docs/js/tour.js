@@ -23,9 +23,9 @@ const Tour = (() => {
         {el: "h1", title: "Welcome",
          body: "The London customs accounts, 1380&ndash;1560: every lading and cargo, searchable. "
              + "This short tour shows where things are. <strong>Next</strong> to continue, "
-             + "<strong>Esc</strong> to leave; the <strong>Tour</strong> button brings it back."},
+             + "<strong>Esc</strong> to leave; the blue signpost brings it back."},
         {el: "#progressBarContainer, #loadingSpinner", onlyWhileLoading: true, title: "The first visit takes a few minutes",
-         body: "Your browser is downloading the whole corpus, about 33,500 ladings, so that everything after this "
+         body: "Your browser is downloading the whole corpus, tens of thousands of ladings, so that everything after this "
              + "is instant and works offline. It happens once; later visits start straight away. "
              + "The tour carries on meanwhile.",
          // Shown instead if the download finishes before the reader reaches this step: the
@@ -47,7 +47,8 @@ const Tour = (() => {
         {el: "#dateSelectors", title: "Years",
          body: "Narrow to a span of customs years; the arrow between them reverses the order."},
         {el: "#customsTypes", title: "Which accounts",
-         body: "Wool, tunnage, petty and miscellaneous accounts, and imports or exports."},
+         body: "Wool, tunnage, petty and miscellaneous accounts, and the butler's wine accounts, "
+             + "with imports or exports below. Letters mark each account type in the list."},
         {el: "#advancedToggle", title: "Advanced",
          body: "<strong>Filter text</strong> searches the words of the transcription itself, with wildcards, "
              + "phrases and AND / OR / NOT; and you can browse every kind of goods as a tree."},
@@ -55,13 +56,28 @@ const Tour = (() => {
          body: "Shows its cargos. Coloured words are what the tools recognised: hover for what they are, "
              + "click a name to find that person, and use <i class=\"fas fa-table\"></i> for the "
              + "tools' reading of a cargo: goods, quantity, measure, concept."},
-        {el: "#viewTabs .nav-item:nth-child(2)", title: "Table, Chart, Map and Analysis",
-         body: "The same selection as a chart over time, on a map of where the goods came from, "
-             + "or analysed by goods, quantity, value and merchant."},
+        {el: "#chart-tab", title: "Chart",
+         body: "The same selection over time, period by period and account by account, set against the "
+             + "years for which an account survives and the enrolled national totals. Drag to zoom; "
+             + "the figures download as CSV."},
+        {el: "#map-tab", title: "Map",
+         body: "Where the goods came from, and where merchants and ships were based, for the same selection."},
+        {el: "#analysis-tab", title: "Analysis",
+         body: "Breakdowns of the selection by goods, quantity, value, merchant status, season and "
+             + "goods that travel together, with merchants at the end. These are worked examples, not "
+             + "findings: each can be downloaded, as can the full tables and a starter Jupyter notebook."},
+        {el: "#resourcesDropdown", title: "More: network, glossary, officials",
+         body: "<strong>Merchant network</strong> draws who traded with whom, from the same data. "
+             + "The <strong>Glossary</strong> lists every kind of goods with its spellings and Getty AAT "
+             + "identifier; <strong>Name Clusters</strong> and <strong>Customs Officials</strong> are here too, "
+             + "and so are the Documentation and the Getting Started guide."},
         {el: "#exportButtons", title: "Take it with you",
-         body: "Download the current selection, including as a PDF."},
+         body: "Copy a link to this exact view, or a citation; download the selection as CSV, JSON or PDF, "
+             + "or its goods as a table; and open the full data tables, with notes on using them in "
+             + "Python or Jupyter. Everything follows the filters you have set."},
         {el: "#tourBtn", title: "That's it",
-         body: `Run the tour again at any time from here. For worked examples, read the `
+         body: `The blue signpost brings this tour back at any time, from whichever tab you are on. `
+             + `For worked examples, read the `
              + `<a href="${DOCS}" target="_blank" rel="noopener">Getting Started</a> guide.`},
     ];
 
@@ -168,6 +184,9 @@ const Tour = (() => {
 
     function start() {
         try { localStorage.setItem(SEEN_KEY, new Date().toISOString()); } catch (e) { /* per-visit */ }
+        // The steps point at the Table tab's controls, so begin there whichever tab is open.
+        const tableTab = document.getElementById("table-tab");
+        if (tableTab && !tableTab.classList.contains("active")) bootstrap.Tab.getOrCreateInstance(tableTab).show();
         _veilOn();
         steps = STEPS.filter(s => !s.onlyWhileLoading || loading());
         i = 0;

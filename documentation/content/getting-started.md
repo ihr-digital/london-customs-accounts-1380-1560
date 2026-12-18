@@ -1,7 +1,7 @@
 # Getting Started
 
 **[Open the site](https://ihr-digital.github.io/london-customs-accounts-1380-1560/)** — then come back
-here, or press **Tour** in the site's top right-hand corner for a two-minute guided tour.
+here, or press the blue **signpost** icon at the left of the green download links above the table for a two-minute guided tour (it runs from whichever tab you are on).
 
 This page is for researchers who want to **find things in the customs accounts**: a
 commodity, a merchant, goods from a place, a period. Each section is one task, done in a
@@ -118,11 +118,15 @@ Open a lading with the green button on its row.
 The readings are made automatically and are not always right: the transcription is the
 authority. If you find a mistake, please report it (see below).
 
-## See the same selection as a chart or a map
+## See the same selection as a chart, a map or an analysis
 
 The **Chart** and **Map** tabs at the top show the ladings the table currently holds: over
 time, and on a map of where goods came from. The Map follows the table's filters only when
-its *Follow the table filters* switch is on.
+its *Follow the table filters* switch is on. The **Analysis** tab breaks the same selection
+down by goods, quantity, value, merchant status, season and goods that travel together;
+its views are examples rather than findings, and each can be downloaded
+([how they are made](analysis-tab.md)). Who traded with whom is on the
+[merchant network](network.md) page, under **More**.
 
 ## Keep, share and cite what you found
 
@@ -146,6 +150,7 @@ lading's reference.
 ## Further reading
 
 - [The Table](using-the-table.md), [The Chart](using-the-chart.md),
-  [The Map](using-the-map.md) — each view in detail.
+  [The Map](using-the-map.md), [The Analysis tab](analysis-tab.md),
+  [The merchant network](network.md) — each view in detail.
 - [The More menu](more-resources.md) — the glossary, customs officials and the surviving
   account books.

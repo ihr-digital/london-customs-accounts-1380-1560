@@ -86760,7 +86760,7 @@
       ],
       "groups": [
         "Plants & plant products",
-        "Live animals, birds & livestock"
+        "Food, spices & comestibles"
       ]
     },
     "horn": {
@@ -139469,8 +139469,7 @@
       ],
       "groups": [
         "Medicines & drugs",
-        "Plants & plant products",
-        "Live animals, birds & livestock"
+        "Plants & plant products"
       ]
     },
     "virehed": {
@@ -217605,12 +217604,6 @@
             31
           ],
           "w": 0
-        },
-        {
-          "t": "every",
-          "p": "euri",
-          "s": [],
-          "w": 0
         }
       ],
       "memo": "Both used as a concept and a qualifier here \"paternosters de yvere\" etc. May need checking to see if that is properly delineated. EB 16/07/2026",
@@ -249800,8 +249793,7 @@
       ],
       "groups": [
         "Plants & plant products",
-        "Wood & wood products",
-        "Live animals, birds & livestock"
+        "Wood & wood products"
       ]
     },
     "iron rod": {

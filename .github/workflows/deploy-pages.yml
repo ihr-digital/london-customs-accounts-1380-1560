@@ -289,6 +289,14 @@ jobs:
           sphinx-build -b html -W --keep-going documentation docs/documentation
           echo "Documentation files: $(find docs/documentation -type f | wc -l)"
 
+      # ── Sitemap (issue #57) ──────────────────────────────────────────
+      # After the documentation and the JSON-LD exist: it lists what is really there, and
+      # --check fails the deploy if a listed file is missing or a public page is not listed.
+      - name: Build sitemap
+        run: |
+          python3 -m process.build_sitemap --dir docs
+          python3 -m process.build_sitemap --dir docs --check
+
       # ── Deploy ────────────────────────────────────────────────────────
       # Version every local script and stylesheet by its content, so a reader
       # with the site open stops running yesterday's JavaScript against today's
