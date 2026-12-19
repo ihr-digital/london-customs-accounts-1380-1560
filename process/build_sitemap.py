@@ -11,7 +11,8 @@ that docs/documentation/ and docs/api/ exist. Nothing here is committed.
                        glossary concept), as the Linked Data layer w3id.org/mlca/ points at
 
 WHAT IS LEFT OUT: the curation tools (publish_ihr.TOOL_PAGES), any page that says
-noindex, entity.html (it is empty without a ?pid=), and api/context.json.
+noindex, entity.html (it is empty without a ?pid=), Search Console's google<hex>.html
+ownership file, and api/context.json.
 
 THE HOST comes from --base, else from GITHUB_REPOSITORY ("owner/repo" ->
 https://owner.github.io/repo/), so the one script serves both the docuracy and the
@@ -46,6 +47,7 @@ MAX_BYTES = 50 * 1024 * 1024
 NS = "http://www.sitemaps.org/schemas/sitemap/0.9"
 NOINDEX = re.compile(r'<meta[^>]+name=["\']robots["\'][^>]*noindex', re.I)
 NOT_CONTENT = {"entity.html"}
+GOOGLE_VERIFY = re.compile(r"google[0-9a-f]{8,}\.html")   # Search Console's ownership file: a file, not a page
 DOC_SKIP = {"genindex.html", "search.html", "py-modindex.html"}
 
 
@@ -63,7 +65,7 @@ def public_pages(site: Path) -> list[str]:
     """Paths relative to the site root, in a stable order."""
     out = []
     for f in sorted(site.glob("*.html")):
-        if f.name in TOOL_PAGES or f.name in NOT_CONTENT:
+        if f.name in TOOL_PAGES or f.name in NOT_CONTENT or GOOGLE_VERIFY.fullmatch(f.name):
             continue
         if NOINDEX.search(f.read_text(encoding="utf-8", errors="replace")[:4000]):
             continue

@@ -1,0 +1,11 @@
+name = "lca-counter"
+main = "worker.js"
+compatibility_date = "2025-09-01"
+
+[vars]
+ALLOWED_ORIGINS = "https://ihr-digital.github.io,https://docuracy.github.io"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "lca-counter"
+database_id = "65451408-c458-4881-a6c1-26992c9eb19d"

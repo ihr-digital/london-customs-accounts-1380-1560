@@ -1,0 +1,6 @@
+{
+  "name": "lca-counter",
+  "private": true,
+  "description": "Cookieless counter for the London Customs Accounts site (Cloudflare Worker + D1)",
+  "devDependencies": {"wrangler": "^4"}
+}

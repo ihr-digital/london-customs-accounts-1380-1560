@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Use of this site – London Customs Accounts</title>
+    <meta name="description" content="Counts of page views, tab shows and downloads on the London Customs Accounts site, with an account of what they do and do not measure.">
+    <link rel="canonical" href="https://ihr-digital.github.io/london-customs-accounts-1380-1560/stats.html">
+    <link rel="sitemap" type="application/xml" href="sitemap.xml">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+    <link href="css/libs/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {max-width: 1100px; margin: 0 auto; padding: 1.2rem 1rem 3rem;}
+        .st-card {border: 1px solid #dee2e6; border-radius: .5rem; padding: .8rem 1rem; text-align: center;}
+        .st-card b {display: block; font-size: 1.8rem; line-height: 1.1;}
+        .st-chart {position: relative; height: 280px;}
+        .st-chart.short {height: 220px;}
+        td.num, th.num {text-align: right; font-variant-numeric: tabular-nums;}
+        #stNoData {display: none;}
+    </style>
+    <script src="js/libs/chart.umd.min.js" defer></script>
+    <script src="js/counter-config.js"></script>
+    <script src="js/counter.js" defer></script>
+    <script src="js/stats.js" defer></script>
+    <script src="js/preview-gate.js?v=1"></script>
+</head>
+<body>
+
+<header class="mb-3">
+    <h1 class="h3">Use of this site</h1>
+    <p class="text-muted mb-1"><a href="index.html">London Customs Accounts, 1380–1560</a></p>
+    <p class="mb-0"><span id="stStatus" class="badge bg-secondary">Loading…</span>
+        <span id="stWhen" class="small text-muted ms-2"></span></p>
+</header>
+
+<div class="alert alert-info small">
+    <b>What these figures are, and are not.</b>
+    They are counts reported by this site's own pages: each time a page is opened, a tab is shown, or
+    a file is downloaded, one is added to that day's total. <b>No visitor is identified or tracked</b>:
+    nothing is stored in the browser, no address is kept, and so the numbers cannot say how many
+    <i>people</i> there were, only how many <i>events</i>.
+    They <b>include</b> robots that run scripts, and <b>exclude</b> anyone who blocks scripts or sends
+    “Do Not Track”, and every request for the data files and linked-data URIs (JSON) made by programs
+    rather than by people reading pages. They are not a measure of scholarly use: for that, look at
+    citations of the dataset and of its <code>w3id.org/mlca</code> identifiers.
+</div>
+
+<div id="stNoData" class="alert alert-warning">
+    <b>No data.</b> The counter cannot be reached and no saved copy of its figures is held with the site.
+    <span id="stNoDataWhy"></span>
+</div>
+
+<div id="stBody">
+    <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+        <span class="small text-muted">Show</span>
+        <div class="btn-group btn-group-sm" role="group" id="stRange">
+            <button type="button" class="btn btn-outline-primary" data-days="30">30 days</button>
+            <button type="button" class="btn btn-outline-primary" data-days="90">90 days</button>
+            <button type="button" class="btn btn-outline-primary" data-days="365">1 year</button>
+            <button type="button" class="btn btn-outline-primary active" data-days="0">All</button>
+        </div>
+        <button type="button" class="btn btn-sm btn-outline-secondary ms-auto" id="stCsv">Download daily figures (CSV)</button>
+    </div>
+
+    <div class="row g-3 mb-3">
+        <div class="col-4"><div class="st-card"><b id="stViews">–</b>page views</div></div>
+        <div class="col-4"><div class="st-card"><b id="stTabs">–</b>tab shows</div></div>
+        <div class="col-4"><div class="st-card"><b id="stDls">–</b>downloads</div></div>
+    </div>
+
+    <h2 class="h6">Per day</h2>
+    <div class="st-chart mb-4"><canvas id="chDaily" role="img" aria-label="Page views and downloads per day"></canvas></div>
+
+    <div class="row g-4">
+        <div class="col-md-6"><h2 class="h6">Page views, by page</h2>
+            <div class="st-chart short"><canvas id="chPages" role="img" aria-label="Page views by page"></canvas></div></div>
+        <div class="col-md-6"><h2 class="h6">Tab shows (main page)</h2>
+            <div class="st-chart short"><canvas id="chTabs" role="img" aria-label="Tab shows"></canvas></div></div>
+        <div class="col-md-6"><h2 class="h6">Downloads, by file type</h2>
+            <div class="st-chart short"><canvas id="chDls" role="img" aria-label="Downloads by file type"></canvas></div></div>
+        <div class="col-md-6"><h2 class="h6">Where visitors came from</h2>
+            <table class="table table-sm small mb-1"><tbody id="stRefs"></tbody></table>
+            <h2 class="h6 mt-3">Country (a coarse guess made by the network)</h2>
+            <table class="table table-sm small mb-0"><tbody id="stCountries"></tbody></table></div>
+    </div>
+</div>
+
+<p class="small text-muted mt-4 mb-0">
+    Counter: a small Cloudflare Worker that adds to a day's totals (source in <code>counter/</code> in the repository).
+    When it can no longer be reached, this page shows the last saved copy of its figures, marked as such.
+</p>
+
+</body>
+</html>

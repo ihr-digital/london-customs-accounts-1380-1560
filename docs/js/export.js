@@ -839,6 +839,7 @@ async function exportFilteredPDF(ladings) {
         <\/script>
         </body></html>`;
 
+    if (window.LCACounter) LCACounter.download('pdf');
     const w = window.open('', '_blank');
     if (!w) { alert('Pop-up blocked — please allow pop-ups for this site, then click Download PDF again.'); return; }
     w.document.open();
